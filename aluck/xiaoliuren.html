@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>幸运A · 小六壬速断</title>
+<script src="./iztro.min.js"></script>
+<style>
+  :root{--paper:#faf6ee;--ink:#2b2620;--ink-soft:#6b6255;--gold:#b8860b;--gold-deep:#8a6508;--line:#e6dcc8;--card:#fffdf8;--lock-bg:#efe7d6}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:640px;margin:0 auto;padding:0 20px 80px}
+  .topnav{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 -20px 36px;padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+  .nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Songti SC","STSong",serif;font-size:19px;letter-spacing:2px;font-weight:700}
+  .nav-seal{width:32px;height:32px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;border-radius:6px;font-size:18px}
+  .nav-links{display:flex;gap:6px}
+  .nav-links a{font-size:14px;color:var(--ink-soft);text-decoration:none;padding:6px 14px;border-radius:18px;transition:all .15s}
+  .nav-links a:hover{color:var(--ink);background:var(--lock-bg)}
+  .nav-links a.active{background:var(--ink);color:var(--paper)}
+  .page-head{margin-bottom:26px}
+  .page-head h1{font-family:"Songti SC","STSong",serif;font-size:26px;letter-spacing:2px;margin-bottom:6px}
+  .tagline{color:var(--ink-soft);font-size:14px}
+  .tagline b{color:var(--gold-deep)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;margin-bottom:22px}
+  .now-box{text-align:center;padding:6px 0 2px}
+  .now-solar{font-family:"Songti SC","STSong",serif;font-size:24px;letter-spacing:1px}
+  .now-lunar{font-size:14px;color:var(--ink-soft);margin-top:4px}
+  .now-lunar b{color:var(--gold-deep);font-size:16px}
+  .now-tip{font-size:12px;color:var(--ink-soft);margin-top:10px}
+  .btn{display:inline-block;background:var(--ink);color:var(--paper);border:none;cursor:pointer;padding:13px 32px;border-radius:8px;font-size:16px;letter-spacing:4px;margin-top:16px;font-family:inherit}
+  .btn:hover{background:#443c32}
+  .btn-full{width:100%}
+  .hidden{display:none !important}
+  .err{color:#b03a2e;font-size:14px;margin-top:10px;text-align:center}
+
+  .result-card{border:2px solid var(--gold);border-radius:14px;background:#fffaf0;padding:26px;text-align:center}
+  .result-glyph{font-family:"Songti SC","STSong",serif;font-size:56px;color:var(--gold-deep);line-height:1.2}
+  .result-tag{display:inline-block;border-radius:16px;padding:2px 14px;font-size:13px;margin:8px 0 14px}
+  .tag-ji{background:#e3f2e3;color:#2e7d32}
+  .tag-xiong{background:#fbe9e7;color:#b03a2e}
+  .tag-zhong{background:var(--lock-bg);color:var(--gold-deep)}
+  .process{font-size:13px;color:var(--ink-soft);background:var(--paper);border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin-bottom:16px;text-align:left}
+  .r-block{text-align:left;margin-bottom:14px}
+  .r-block h4{font-size:14px;color:var(--gold-deep);margin-bottom:4px}
+  .r-block p{font-size:14px;margin:0 0 4px}
+  .advice{font-family:"Songti SC","STSong",serif;font-size:15px;border-top:1px dashed var(--line);padding-top:14px;margin-top:4px;text-align:left;color:var(--ink)}
+  footer{margin-top:36px;text-align:center;color:var(--ink-soft);font-size:12px;line-height:1.9}
+  footer .brand{font-family:"Songti SC","STSong",serif;letter-spacing:3px;color:var(--gold-deep)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav">
+    <a class="nav-brand" href="./index.html"><span class="nav-seal">幸</span>幸运A</a>
+    <div class="nav-links">
+      <a href="./index.html">首页</a>
+      <a href="./ziwei.html">紫微斗数</a>
+      <a href="./xiaoliuren.html" class="active">小六壬</a>
+    </div>
+  </nav>
+
+  <div class="page-head">
+    <h1>小六壬 · 速断吉凶</h1>
+    <p class="tagline">倪海厦所传掌诀：<b>大安起月，月上起日，日上起时</b>，三传落宫定吉凶。取当前时辰一键起课，一事一测。</p>
+  </div>
+
+  <div class="card">
+    <div class="now-box">
+      <div class="now-solar" id="nowSolar">——</div>
+      <div class="now-lunar" id="nowLunar">——</div>
+      <div class="now-tip">起课取当前时辰，心念专一、一事一问</div>
+    </div>
+    <button class="btn btn-full" id="goBtn">起 课 断 事</button>
+    <p class="err hidden" id="err"></p>
+  </div>
+
+  <div id="resultArea" class="hidden"></div>
+
+  <div class="ad-slot" data-slot="xiaoliuren"></div>
+
+  <footer>
+    <span class="brand">幸 运 A</span> · aluck.cn<br>
+    小六壬属传统民俗文化，仅供娱乐参考，不作人生决策依据。
+  </footer>
+</div>
+
+<script>
+const SIX = [
+  { name:'大安', tag:'吉', tagClass:'tag-ji',
+    general:'大安主大安大通，事有根基、平稳顺遂。得此课者宜稳推进，不宜贪快赌变，静中自有进展。',
+    items:{ '求事':'顺遂，有贵人扶持，按计划推进即可。', '财运':'正财稳，无横财，落袋为安。', '婚姻感情':'和睦可成，细水长流之象。', '疾病':'无大碍，安心调养即愈。', '出行外出':'平安顺利，宜行。', '失物':'未真失，近处可寻回。' },
+    advice:'大安之时，求稳不求快：把该做的做扎实，结果自然来。'},
+  { name:'留连', tag:'迟滞', tagClass:'tag-zhong',
+    general:'留连主纠缠拖延，事反复、难一次定局。得此课者最忌心急烦躁，宜缓不宜急。',
+    items:{ '求事':'拖延反复，需多次跟进，短期难定。', '财运':'回款慢，资金易被套，不宜追加。', '婚姻感情':'纠缠拉锯，易冷战，多沟通少较劲。', '疾病':'缠绵慢愈，宜耐心调养。', '出行外出':'行程易改期延误，留余地。', '失物':'一时难寻，过段时间方有消息。' },
+    advice:'留连之时，慢就是快：把每一步理清再走，急只会更乱。'},
+  { name:'速喜', tag:'吉', tagClass:'tag-ji',
+    general:'速喜主喜讯将至、事速成。得此课者宜趁热打铁，当日之事当日办，机会不等人。',
+    items:{ '求事':'速成，有好消息，宜主动出击。', '财运':'进财快，短线有利，见好就收。', '婚姻感情':'缘分将至，宜表白、提亲、定事。', '疾病':'遇医即愈，恢复快。', '出行外出':'宜即刻动身，外出顺利。', '失物':'未失，自回或有人告知。' },
+    advice:'速喜之时，趁热打铁：好时机不重来，该出手时就出手。'},
+  { name:'赤口', tag:'凶', tagClass:'tag-xiong',
+    general:'赤口主口舌争执、是非官非。得此课者谨防祸从口出，签约谈判易生分歧，宜守不宜攻。',
+    items:{ '求事':'易生争执，先厘清条款再谈。', '财运':'防因口舌破财，合同文书细看。', '婚姻感情':'易吵嘴，少争理多倾听。', '疾病':'注意呼吸道、口腔、炎症上火。', '出行外出':'外易起纷争，低调少言。', '失物':'易因失物起纠纷，难完璧。' },
+    advice:'赤口之时，守口如瓶：少争一句理，多留一分余地，是非自散。'},
+  { name:'小安', tag:'平吉', tagClass:'tag-zhong',
+    general:'小安主小安小顺，事偏小不偏大。得此课者宜守成整理、做小不做大，不宜大动扩张。',
+    items:{ '求事':'小事顺，大事需再议，勿贪大。', '财运':'小财不断，大财未到时机。', '婚姻感情':'平稳温馨，缺火花但长久。', '疾病':'小恙自愈，忌拖成大病。', '出行外出':'短途吉，长途需周密计划。', '失物':'未失，在家中或近处。' },
+    advice:'小安之时，守福知足：把小事做好，大机会随后就来。'},
+  { name:'空亡', tag:'凶', tagClass:'tag-xiong',
+    general:'空亡主落空无果，努力易付之东流。得此课者防受骗破失，不宜启动大事，宜止损观望。',
+    items:{ '求事':'落空，宜改期或换路径。', '财运':'防骗防破，不借钱、不担保、不重仓。', '婚姻感情':'缘薄莫强求，强求多伤。', '疾病':'病情易隐匿，早查早治。', '出行外出':'不宜远行，易空跑。', '失物':'难寻，放下止损。' },
+    advice:'空亡之时，止损为盈：不新增承诺、不追加投入，等时运转再动。'}
+];
+const HOUR_NAMES = {1:'子',2:'丑',3:'寅',4:'卯',5:'辰',6:'巳',7:'午',8:'未',9:'申',10:'酉',11:'戌',12:'亥'};
+const MONTH_NAMES = ['正月','二月','三月','四月','五月','六月','七月','八月','九月','十月','冬月','腊月'];
+const CN_NUM = {'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};
+const MONTH_CN = {'正':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9,'十':10,'冬':11,'腊':12};
+const WEEK = ['日','一','二','三','四','五','六'];
+
+function dayName(n){
+  const u = ['一','二','三','四','五','六','七','八','九','十'];
+  if (n <= 10) return '初' + u[n-1];
+  if (n < 20) return '十' + (n === 10 ? '' : u[n-11]);
+  if (n === 20) return '二十';
+  if (n < 30) return '廿' + u[n-21];
+  return '三十';
+}
+function parseLunarMD(str){
+  const m = str.match(/年(闰)?(.+)月(.+)$/);
+  if (!m) return null;
+  const month = MONTH_CN[m[2]] || 0;
+  const d = m[3];
+  let day = 0;
+  if (d === '三十') day = 30;
+  else if (d === '二十') day = 20;
+  else if (d.startsWith('初')) day = CN_NUM[d[1]] || 0;
+  else if (d.startsWith('十')) day = 10 + (CN_NUM[d[1]] || 0);
+  else if (d.startsWith('廿')) day = 20 + (CN_NUM[d[1]] || 0);
+  return (month && day) ? { month, day } : null;
+}
+function hourNumOf(h){ return Math.floor(((h + 1) % 24) / 2) + 1; } // 23,0→子(1) … 21,22→亥(12)
+
+function currentInfo(){
+  const now = new Date();
+  const hourNum = hourNumOf(now.getHours());
+  const ds = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
+  const chart = iztro.astro.bySolar(ds, hourNum - 1, '男');
+  const md = parseLunarMD(chart.lunarDate);
+  return {
+    now, hourNum,
+    month: md.month, day: md.day,
+    solarText: now.getFullYear() + '年' + (now.getMonth() + 1) + '月' + now.getDate() + '日 星期' + WEEK[now.getDay()] + ' ' + String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0'),
+    lunarText: '农历' + chart.lunarDate + ' · ' + HOUR_NAMES[hourNum] + '时',
+    zodiac: chart.zodiac
+  };
+}
+
+function refreshNow(){
+  try {
+    const info = currentInfo();
+    document.getElementById('nowSolar').textContent = info.solarText;
+    document.getElementById('nowLunar').innerHTML = info.lunarText.replace(/·\s*(.)时/, '· <b>$1时</b>') + ' · 属' + info.zodiac;
+  } catch(e) {
+    document.getElementById('nowSolar').textContent = '时间换算失败，请刷新重试';
+  }
+}
+refreshNow();
+setInterval(refreshNow, 30000);
+
+document.getElementById('goBtn').addEventListener('click', () => {
+  const errEl = document.getElementById('err');
+  errEl.classList.add('hidden');
+  let info;
+  try { info = currentInfo(); } catch(e) { errEl.textContent = '时间换算失败，请刷新重试'; errEl.classList.remove('hidden'); return; }
+  const { month, day, hourNum } = info;
+  const i1 = (0 + month - 1) % 6;
+  const i2 = (i1 + day - 1) % 6;
+  const i3 = (i2 + hourNum - 1) % 6;
+  const g = SIX[i3];
+  const process = info.lunarText.split(' · ')[0] + '　' + HOUR_NAMES[hourNum] + '时：'
+    + MONTH_NAMES[month-1] + '从大安起数至「' + SIX[i1].name + '」；'
+    + dayName(day) + '从' + SIX[i1].name + '起数至「' + SIX[i2].name + '」；'
+    + HOUR_NAMES[hourNum] + '时从' + SIX[i2].name + '起数至「' + SIX[i3].name + '」。末传落宫：' + g.name + '。';
+  const items = Object.keys(g.items).map(k => '<p><b>' + k + '</b>：' + g.items[k] + '</p>').join('');
+  const area = document.getElementById('resultArea');
+  area.innerHTML = '<div class="result-card">'
+    + '<div class="result-glyph">' + g.name + '</div>'
+    + '<span class="result-tag ' + g.tagClass + '">' + g.tag + '</span>'
+    + '<div class="process">' + process + '</div>'
+    + '<div class="r-block"><h4>总断</h4><p>' + g.general + '</p></div>'
+    + '<div class="r-block"><h4>分类断</h4>' + items + '</div>'
+    + '<div class="advice">行事建议：' + g.advice + '</div>'
+    + '</div>';
+  area.classList.remove('hidden');
+  area.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+</script>
+<script src="./ads.js"></script>
+</body>
+</html>

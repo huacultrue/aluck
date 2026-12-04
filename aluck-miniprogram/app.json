@@ -1,0 +1,15 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/ziwei/ziwei",
+    "pages/xiaoliuren/xiaoliuren"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#faf6ee",
+    "navigationBarTitleText": "幸运A",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#faf6ee"
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

@@ -1,0 +1,33 @@
+<view class="wrap">
+  <view class="card center">
+    <view style="font-size:44rpx;letter-spacing:2rpx">{{solarText}}</view>
+    <view class="tagline" style="margin-top:8rpx">{{lunarText}}</view>
+    <view style="font-size:22rpx;color:#6b6255;margin-top:14rpx">起课取当前时辰，心念专一、一事一问</view>
+    <button class="btn" bindtap="onCast">起 课 断 事</button>
+  </view>
+
+  <view class="result-card" wx:if="{{result}}" style="border:4rpx solid #b8860b;border-radius:28rpx;background:#fffaf0;padding:44rpx;text-align:center">
+    <view style="font-size:96rpx;color:#8a6508;line-height:1.2">{{result.name}}</view>
+    <view class="badge {{result.cls==='ji'?'':result.cls==='xiong'?'':''}}" style="background:{{result.cls==='ji'?'#e3f2e3':result.cls==='xiong'?'#fbe9e7':'#efe7d6'}};color:{{result.cls==='ji'?'#2e7d32':result.cls==='xiong'?'#b03a2e':'#8a6508'}};margin:14rpx 0 24rpx">{{result.tag}}</view>
+    <view style="font-size:24rpx;color:#6b6255;background:#faf6ee;border:2rpx dashed #e6dcc8;border-radius:16rpx;padding:16rpx 20rpx;margin-bottom:26rpx;text-align:left">{{result.process}}</view>
+    <view style="text-align:left;margin-bottom:22rpx">
+      <view style="font-size:28rpx;color:#8a6508;font-weight:600;margin-bottom:6rpx">总断</view>
+      <view style="font-size:28rpx;line-height:1.8">{{result.general}}</view>
+    </view>
+    <view style="text-align:left;margin-bottom:22rpx">
+      <view style="font-size:28rpx;color:#8a6508;font-weight:600;margin-bottom:6rpx">分类断</view>
+      <view style="font-size:28rpx;line-height:1.9" wx:for="{{result.items}}" wx:key="*this">{{item}}</view>
+    </view>
+    <view style="text-align:left;border-top:2rpx dashed #e6dcc8;padding-top:22rpx;font-size:30rpx;line-height:1.9">行事建议：{{result.advice}}</view>
+  </view>
+
+  <view class="ad-slot" wx:if="{{result}}">
+    <view class="ad-tag">广告</view>
+    <view class="ad-body">
+      <view class="ad-glyph">广告位</view>
+      <view><view class="ad-title">广告位招商</view><view class="ad-desc">命理用品 / 课程 / 书籍合作</view></view>
+    </view>
+  </view>
+
+  <view class="footer">小六壬属传统民俗文化，仅供娱乐参考，不作人生决策依据。</view>
+</view>

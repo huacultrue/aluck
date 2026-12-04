@@ -1,0 +1,95 @@
+<view class="wrap">
+  <block wx:if="{{!report}}">
+    <view class="card">
+      <view class="row">
+        <view class="field">
+          <view class="label">性别</view>
+          <picker range="{{genders}}" value="{{genderIdx}}" bindchange="onGender">
+            <view class="picker">{{genders[genderIdx]}}</view>
+          </picker>
+        </view>
+        <view class="field">
+          <view class="label">历法</view>
+          <view class="seg">
+            <view class="seg-item {{calType==='solar'?'active':''}}" data-cal="solar" bindtap="onCal">阳历</view>
+            <view class="seg-item {{calType==='lunar'?'active':''}}" data-cal="lunar" bindtap="onCal">农历</view>
+          </view>
+        </view>
+      </view>
+      <view class="row" wx:if="{{calType==='solar'}}">
+        <view class="field">
+          <view class="label">出生日期（阳历）</view>
+          <picker mode="date" value="{{solarDate}}" start="1900-01-01" end="2030-12-31" bindchange="onSolar">
+            <view class="picker">{{solarDate}}</view>
+          </picker>
+        </view>
+      </view>
+      <view class="row" wx:if="{{calType==='lunar'}}">
+        <view class="field">
+          <view class="label">农历年</view>
+          <picker range="{{years}}" value="{{yearIdx}}" bindchange="onYear"><view class="picker">{{years[yearIdx]}}</view></picker>
+        </view>
+        <view class="field">
+          <view class="label">月份</view>
+          <picker range="{{monthNames}}" value="{{monthIdx}}" bindchange="onMonth"><view class="picker">{{monthNames[monthIdx]}}</view></picker>
+        </view>
+        <view class="field">
+          <view class="label">日期</view>
+          <picker range="{{days}}" value="{{dayIdx}}" bindchange="onDay"><view class="picker">{{days[dayIdx]}}</view></picker>
+        </view>
+      </view>
+      <view class="row" wx:if="{{calType==='lunar'}}">
+        <view class="field">
+          <view class="label">闰月</view>
+          <switch checked="{{leap}}" bindchange="onLeap" color="#b8860b" style="transform:scale(.8)" />
+        </view>
+      </view>
+      <view class="row">
+        <view class="field">
+          <view class="label">出生时辰</view>
+          <picker range="{{hours}}" value="{{hourIdx}}" bindchange="onHour"><view class="picker">{{hours[hourIdx]}}</view></picker>
+        </view>
+      </view>
+      <button class="btn" bindtap="onSubmit">开 始 排 盘</button>
+      <view class="err" wx:if="{{err}}">{{err}}</view>
+    </view>
+    <view class="footer">输入生辰后生成完整命盘解读\n传统民俗文化，仅供娱乐参考。</view>
+  </block>
+
+  <block wx:else>
+    <view class="card">
+      <view class="center title" style="font-size:40rpx">你的紫微命盘</view>
+      <view class="center tagline">{{report.sub}}</view>
+      <view class="badges">
+        <view class="badge" wx:for="{{report.badges}}" wx:key="*this">{{item}}</view>
+      </view>
+      <view class="center" style="font-size:24rpx;color:#8a6508;letter-spacing:6rpx;margin-top:32rpx">命 宫 主 星</view>
+      <view class="ming-stars" wx:if="{{!report.emptyMing}}">
+        <block wx:for="{{report.mingStars}}" wx:key="name">{{item.name}}<text class="br" wx:if="{{item.br}}">·{{item.br}}</text><text class="mut" wx:if="{{item.mut}}">({{item.mut}})</text>　</block>
+      </view>
+      <view class="ming-stars" wx:else><text class="br">空宫（借对宫星曜）</text></view>
+      <rich-text nodes="{{report.reviewHtml}}"></rich-text>
+      <view class="luck">{{report.luck}}</view>
+    </view>
+
+    <rich-text nodes="{{report.freeHtml}}"></rich-text>
+
+    <view class="gate" wx:if="{{!unlocked}}">
+      <view class="gate-title">详 解 章</view>
+      <view class="gate-desc">适合方向与避坑 · 感情小结 · 流年简批 · 总结与批语</view>
+      <button class="btn" bindtap="onUnlock">{{adReady ? '观看视频解锁详解章' : '解锁详解章（测试期免费）'}}</button>
+    </view>
+    <rich-text wx:if="{{unlocked}}" nodes="{{report.paidHtml}}"></rich-text>
+
+    <view class="ad-slot" wx:if="{{unlocked}}">
+      <view class="ad-tag">广告</view>
+      <view class="ad-body">
+        <view class="ad-glyph">广告位</view>
+        <view><view class="ad-title">广告位招商</view><view class="ad-desc">命理用品 / 课程 / 书籍合作</view></view>
+      </view>
+    </view>
+
+    <button class="btn btn-outline" bindtap="onReset" style="margin-top:32rpx">重 新 测 算</button>
+    <view class="footer">传统民俗文化，仅供娱乐参考，不作人生决策依据。\n部分星曜断语引自紫微斗数开源解读数据集 v4.0（CC BY 4.0）。</view>
+  </block>
+</view>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>幸运A · 传统命理娱乐参考</title>
+<style>
+  :root{--paper:#faf6ee;--ink:#2b2620;--ink-soft:#6b6255;--gold:#b8860b;--gold-deep:#8a6508;--line:#e6dcc8;--card:#fffdf8}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+  .wrap{max-width:760px;margin:0 auto;padding:64px 20px 40px;flex:1;width:100%}
+  .brand-row{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:10px}
+  .seal{width:56px;height:56px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;border-radius:8px;font-family:"Songti SC","STSong",serif;font-size:32px;font-weight:700}
+  h1{font-family:"Songti SC","STSong",serif;font-size:34px;letter-spacing:4px}
+  .slogan{text-align:center;color:var(--ink-soft);font-size:15px;margin-bottom:48px}
+  .slogan b{color:var(--gold-deep)}
+  .entries{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:640px){.entries{grid-template-columns:1fr}}
+  .entry{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 26px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+  .entry:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(43,38,32,.08)}
+  .entry::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold)}
+  .entry .glyph{font-family:"Songti SC","STSong",serif;font-size:40px;color:var(--gold-deep);margin-bottom:10px}
+  .entry h2{font-family:"Songti SC","STSong",serif;font-size:22px;letter-spacing:2px;margin-bottom:8px}
+  .entry p{font-size:14px;color:var(--ink-soft);flex:1}
+  .entry .meta{margin-top:18px;display:flex;align-items:center;justify-content:space-between}
+  .entry .price{font-size:13px;color:var(--gold-deep);background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:2px 12px}
+  .entry .go{font-size:14px;color:var(--ink);letter-spacing:2px}
+  .free-tag{font-size:12px;color:#2e7d32}
+  .topnav{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:-64px -20px 40px;padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+  .nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Songti SC","STSong",serif;font-size:19px;letter-spacing:2px;font-weight:700}
+  .nav-seal{width:32px;height:32px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;border-radius:6px;font-size:18px}
+  .nav-links{display:flex;gap:6px}
+  .nav-links a{font-size:14px;color:var(--ink-soft);text-decoration:none;padding:6px 14px;border-radius:18px;transition:all .15s}
+  .nav-links a:hover{color:var(--ink);background:var(--lock-bg)}
+  .nav-links a.active{background:var(--ink);color:var(--paper)}
+  .page-head{margin-bottom:28px}
+  .page-head h1{font-family:"Songti SC","STSong",serif;font-size:26px;letter-spacing:2px;margin-bottom:6px}
+
+  footer{padding:28px 20px 36px;text-align:center;color:var(--ink-soft);font-size:12px;line-height:1.9}
+  footer .brand{font-family:"Songti SC","STSong",serif;letter-spacing:3px;color:var(--gold-deep)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav">
+    <a class="nav-brand" href="./index.html"><span class="nav-seal">幸</span>幸运A</a>
+    <div class="nav-links">
+      <a href="./index.html" class="active">首页</a>
+      <a href="./ziwei.html">紫微斗数</a>
+      <a href="./xiaoliuren.html">小六壬</a>
+    </div>
+  </nav>
+  <p class="slogan" style="margin-bottom:40px">aluck.cn · <b>一个幸运，从看懂自己开始</b></p>
+
+  <div class="ad-slot" data-slot="home"></div>
+
+  <div class="entries">
+    <a class="entry" href="./ziwei.html">
+      <div class="glyph">紫</div>
+      <h2>紫微斗数 · 命盘详解</h2>
+      <p>输入生辰自动排盘：十二宫逐宫详批、格局鉴定、四化主线、十年大限、适合与避坑、感情小结、三年流年简批、总结批语，全部免费。</p>
+      <div class="meta">
+        <span class="price">免费</span>
+        <span class="go">进入 →</span>
+      </div>
+    </a>
+    <a class="entry" href="./xiaoliuren.html">
+      <div class="glyph">壬</div>
+      <h2>小六壬 · 速断吉凶</h2>
+      <p>倪海厦所传掌诀：以大安起月、月上起日、日上起时，三传落宫定吉凶。取当前时间一键起课，附六神详解与行事建议。</p>
+      <div class="meta">
+        <span class="price">免费</span>
+        <span class="go">进入 →</span>
+      </div>
+    </a>
+  </div>
+</div>
+<footer>
+  <span class="brand">幸 运 A</span> · aluck.cn<br>
+  本站内容属传统民俗文化，仅供娱乐参考，不作人生决策依据。
+</footer>
+<script src="./ads.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<view class="wrap">
+  <view class="center" style="margin:40rpx 0 56rpx">
+    <view class="tagline">aluck.cn · <b>一个幸运，从看懂自己开始</b></view>
+  </view>
+
+  <view class="ad-slot">
+    <view class="ad-tag">广告</view>
+    <view class="ad-body">
+      <view class="ad-glyph">广告位</view>
+      <view>
+        <view class="ad-title">广告位招商</view>
+        <view class="ad-desc">命理用品 / 课程 / 书籍合作</view>
+      </view>
+    </view>
+  </view>
+
+  <navigator url="/pages/ziwei/ziwei" class="card" hover-class="none">
+    <view style="font-size:64rpx;color:#8a6508;margin-bottom:16rpx">紫</view>
+    <view class="title" style="font-size:38rpx">紫微斗数 · 命盘详解</view>
+    <view class="tagline" style="margin:12rpx 0 20rpx">输入生辰自动排盘：十二宫逐宫详批、格局鉴定、四化主线、十年大限、适合与避坑、感情小结、流年简批、总结批语。</view>
+    <view style="display:flex;justify-content:space-between;align-items:center">
+      <view class="badge">免费 · 详解章看广告解锁</view>
+      <view style="font-size:28rpx;letter-spacing:4rpx">进入 →</view>
+    </view>
+  </navigator>
+
+  <navigator url="/pages/xiaoliuren/xiaoliuren" class="card" hover-class="none">
+    <view style="font-size:64rpx;color:#8a6508;margin-bottom:16rpx">壬</view>
+    <view class="title" style="font-size:38rpx">小六壬 · 速断吉凶</view>
+    <view class="tagline" style="margin:12rpx 0 20rpx">倪海厦所传掌诀：大安起月、月上起日、日上起时，三传落宫定吉凶。取当前时辰一键起课。</view>
+    <view style="display:flex;justify-content:space-between;align-items:center">
+      <view class="badge">免费</view>
+      <view style="font-size:28rpx;letter-spacing:4rpx">进入 →</view>
+    </view>
+  </navigator>
+
+  <view class="footer">幸 运 A · aluck.cn\n传统民俗文化，仅供娱乐参考，不作人生决策依据。</view>
+</view>

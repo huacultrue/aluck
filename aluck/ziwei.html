@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>幸运A · 紫微斗数命盘</title>
+<script src="./iztro.min.js"></script>
+<script src="./knowledge.js"></script>
+<style>
+  :root{
+    --paper:#faf6ee; --ink:#2b2620; --ink-soft:#6b6255;
+    --gold:#b8860b; --gold-deep:#8a6508; --line:#e6dcc8;
+    --card:#fffdf8; --lock-bg:#efe7d6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+  header{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+  .seal{width:52px;height:52px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;border-radius:6px;font-family:"Songti SC","STSong",serif;font-size:30px;font-weight:700}
+  h1{font-family:"Songti SC","STSong",serif;font-size:30px;letter-spacing:2px;font-weight:700}
+  .tagline{color:var(--ink-soft);font-size:14px;margin-bottom:36px}
+  .tagline b{color:var(--gold-deep)}
+  .topnav{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:-48px -20px 36px;padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+  .nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Songti SC","STSong",serif;font-size:19px;letter-spacing:2px;font-weight:700}
+  .nav-seal{width:32px;height:32px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;border-radius:6px;font-size:18px}
+  .nav-links{display:flex;gap:6px}
+  .nav-links a{font-size:14px;color:var(--ink-soft);text-decoration:none;padding:6px 14px;border-radius:18px;transition:all .15s}
+  .nav-links a:hover{color:var(--ink);background:var(--lock-bg)}
+  .nav-links a.active{background:var(--ink);color:var(--paper)}
+  .page-head{margin-bottom:28px}
+  .page-head h1{font-family:"Songti SC","STSong",serif;font-size:26px;letter-spacing:2px;margin-bottom:6px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;margin-bottom:24px}
+  .form-row{display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .field{flex:1;min-width:180px}
+  label{display:block;font-size:13px;color:var(--ink-soft);margin-bottom:6px}
+  input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#fff;color:var(--ink);outline:none}
+  input:focus,select:focus{border-color:var(--gold)}
+  .btn{display:inline-block;background:var(--ink);color:var(--paper);border:none;cursor:pointer;padding:12px 32px;border-radius:8px;font-size:16px;letter-spacing:4px;margin-top:8px;font-family:inherit;transition:background .2s}
+  .btn:hover{background:#443c32}
+  .btn-full{width:100%}
+  .btn-outline{background:transparent;color:var(--ink);border:1px solid var(--ink);padding:11px 24px;font-size:14px}
+  .btn-outline:hover{background:var(--ink);color:var(--paper)}
+  .seg{display:flex;background:var(--lock-bg);border-radius:8px;padding:3px}
+  .seg button{flex:1;border:none;background:transparent;padding:8px;border-radius:6px;font-size:14px;color:var(--ink-soft);cursor:pointer;font-family:inherit;transition:all .15s}
+  .seg button.active{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .lunar-row{display:flex;gap:8px}
+  .lunar-row select{padding:9px 6px;font-size:14px}
+  .leap-check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink)}
+  .leap-check input{width:auto}
+  .pay-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+  .hidden{display:none !important}
+  .err{color:#b03a2e;font-size:14px;margin-top:10px}
+
+  .report-head{text-align:center;margin-bottom:24px}
+  .report-head h2{font-family:"Songti SC","STSong",serif;font-size:24px;margin-bottom:6px}
+  .report-head .sub{color:var(--ink-soft);font-size:14px}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+  .badge{background:var(--lock-bg);border:1px solid var(--line);border-radius:20px;padding:4px 14px;font-size:13px;color:var(--ink-soft)}
+  .badge b{color:var(--ink)}
+  .ming-title{font-size:13px;color:var(--gold-deep);letter-spacing:3px;margin-bottom:6px;text-align:center}
+  .ming-stars{text-align:center;font-family:"Songti SC","STSong",serif;font-size:22px;letter-spacing:2px;margin-bottom:20px}
+  .ming-stars .mut{color:#b03a2e;font-size:14px}
+  .ming-stars .br{color:var(--ink-soft);font-size:14px}
+  .review{font-size:15px;color:var(--ink);margin-bottom:8px}
+  .review + .review{margin-top:10px}
+  .review em{font-style:normal;color:var(--gold-deep);font-weight:600}
+  .luck-line{margin-top:20px;padding:14px 18px;background:var(--lock-bg);border-radius:8px;font-size:14px;color:var(--ink-soft);text-align:center}
+  .luck-line b{color:var(--gold-deep)}
+
+  .paid{position:relative;margin-top:28px}
+  .paid-title{font-size:15px;letter-spacing:3px;color:var(--gold-deep);margin-bottom:14px;text-align:center}
+  .blur-box{filter:blur(10px);pointer-events:none;user-select:none;opacity:.7}
+  .sec-title{font-family:"Songti SC","STSong",serif;font-size:18px;letter-spacing:3px;color:var(--gold-deep);margin:30px 0 14px;text-align:center}
+  .sec-title:first-child{margin-top:0}
+  .pd{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px;background:#fff}
+  .pd h4{font-size:15px;margin-bottom:4px}
+  .pd h4 small{font-size:12px;color:var(--ink-soft);font-weight:400;margin-left:6px}
+  .pd .chips{margin:6px 0 8px}
+  .pd p{font-size:14px;color:var(--ink);margin:0 0 6px}
+  .pd p.frame{color:var(--ink-soft);font-size:13px;margin-bottom:6px}
+  .pd p.pros{color:#2e7d32;font-size:13px;background:#f1f8f1;border-radius:6px;padding:6px 10px}
+  .pd p.cons{color:#b0562e;font-size:13px;background:#fdf3ec;border-radius:6px;padding:6px 10px}
+  .pd p.note{background:#faf6ee;border-left:3px solid var(--gold);padding:8px 12px;border-radius:0 6px 6px 0;font-size:13px;color:var(--ink-soft);margin:8px 0 0}
+  .mine{font-size:13px;color:var(--ink-soft);background:#f6f2e8;border-radius:4px;padding:2px 8px;display:inline-block;margin-top:4px}
+  .star-chip{display:inline-block;background:var(--lock-bg);border-radius:4px;padding:0 6px;margin:1px 2px;font-size:12px}
+  .mut{color:#b03a2e}
+  .key-tag{background:var(--gold);color:#fff;border-radius:4px;font-size:11px;padding:0 6px;margin-left:6px;vertical-align:2px}
+  .dec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:560px){.dec-grid{grid-template-columns:1fr}}
+  .dec{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+  .dec.current{border-color:var(--gold);background:#fffaf0;box-shadow:0 0 0 1px var(--gold)}
+  .dec .d-range{font-size:14px;font-weight:600;margin-bottom:2px}
+  .dec .d-pal{font-size:12px;color:var(--ink-soft);font-weight:400;margin-left:6px}
+  .dec .d-line{font-size:12px;color:var(--ink-soft);margin-top:4px}
+  .now-tag{background:var(--gold);color:#fff;border-radius:4px;font-size:11px;padding:0 6px;margin-left:6px;vertical-align:2px}
+  .dec .chips{margin:4px 0 0}
+  .synth{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:12px 16px;margin-bottom:12px;background:#fff}
+  .synth h4{font-size:14px;color:var(--gold-deep);margin-bottom:6px}
+  .synth p{font-size:14px;margin:0 0 4px}
+  .synth p:last-child{margin-bottom:0}
+  .pd.pat{border-left-width:3px}
+  .pd.pat.吉{border-left-color:#2e7d32}
+  .pd.pat.凶{border-left-color:#b03a2e}
+  .pat-badge{font-size:11px;border-radius:4px;padding:0 6px;margin-left:8px;vertical-align:2px;font-weight:400}
+  .pat-badge.吉{background:#e3f2e3;color:#2e7d32}
+  .pat-badge.凶{background:#fbe9e7;color:#b03a2e}
+  .adv-ok{color:#2e7d32}
+  .adv-no{color:#b03a2e}
+
+  .summary-box{border:2px solid var(--gold);border-radius:12px;padding:24px;background:#fffaf0;margin-top:20px}
+  .summary-box h3{font-family:"Songti SC","STSong",serif;font-size:20px;letter-spacing:3px;color:var(--gold-deep);text-align:center;margin-bottom:16px}
+  .summary-box .su-section{margin-bottom:16px}
+  .summary-box .su-section:last-child{margin-bottom:0}
+  .summary-box .su-label{font-size:13px;color:var(--gold-deep);font-weight:600;margin-bottom:4px;letter-spacing:1px}
+  .summary-box .su-text{font-size:15px;color:var(--ink);line-height:1.9}
+  .summary-box .piyu{font-family:"Songti SC","STSong",serif;font-size:16px;line-height:2;color:var(--ink);border-top:1px dashed var(--line);padding-top:16px;margin-top:16px;text-align:justify}
+  .summary-box .piyu-label{text-align:center;font-size:14px;color:var(--gold-deep);margin-bottom:8px;letter-spacing:3px}
+
+  .lock-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+  .lock-icon{font-size:34px}
+  .lock-overlay p{font-size:14px;color:var(--ink-soft);max-width:320px}
+  .price{font-family:"Songti SC","STSong",serif;font-size:26px;color:var(--ink)}
+  .price small{font-size:13px;color:var(--ink-soft)}
+  .pay-note{font-size:12px;color:var(--ink-soft);margin-top:10px}
+  .unlock-banner{background:#eef6ee;border:1px solid #b7d4b7;color:#2e6b2e;border-radius:8px;padding:10px 16px;font-size:14px;margin-bottom:14px;text-align:center}
+  footer{margin-top:40px;text-align:center;color:var(--ink-soft);font-size:12px;line-height:1.8}
+  .brand{font-family:"Songti SC","STSong",serif;letter-spacing:3px;color:var(--gold-deep)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav">
+    <a class="nav-brand" href="./index.html"><span class="nav-seal">幸</span>幸运A</a>
+    <div class="nav-links">
+      <a href="./index.html">首页</a>
+      <a href="./ziwei.html" class="active">紫微斗数</a>
+      <a href="./xiaoliuren.html">小六壬</a>
+    </div>
+  </nav>
+  <div class="page-head">
+    <h1>紫微斗数 · 命盘详解</h1>
+    <p class="tagline">输入生辰自动排盘：十二宫逐宫详批、格局鉴定、四化主线、十年大限、适合与避坑、感情小结、流年简批、总结批语——<b>全部免费</b></p>
+  </div>
+
+  <div class="card" id="formCard">
+    <div class="form-row">
+      <div class="field">
+        <label>姓名 / 昵称（仅用于保存，报告以「你」称呼）</label>
+        <input type="text" id="name" placeholder="例如：小A" maxlength="12">
+      </div>
+      <div class="field">
+        <label>性别</label>
+        <select id="gender">
+          <option value="男">男</option>
+          <option value="女">女</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field">
+        <label>历法</label>
+        <div class="seg" id="calSeg">
+          <button type="button" data-cal="solar" class="active">阳历</button>
+          <button type="button" data-cal="lunar">农历</button>
+        </div>
+      </div>
+    </div>
+    <div class="form-row" id="solarRow">
+      <div class="field">
+        <label>出生日期（阳历）</label>
+        <input type="date" id="birthDate" min="1900-01-01" max="2030-12-31">
+      </div>
+    </div>
+    <div class="form-row hidden" id="lunarRow">
+      <div class="field">
+        <label>出生日期（农历）</label>
+        <div class="lunar-row">
+          <select id="lunarYear" style="flex:1.2"></select>
+          <select id="lunarMonth" style="flex:1"></select>
+          <select id="lunarDay" style="flex:1"></select>
+        </div>
+      </div>
+    </div>
+    <div class="form-row hidden" id="leapRow">
+      <div class="field">
+        <label class="leap-check"><input type="checkbox" id="leapMonth"> 出生月为闰月（如闰五月）</label>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field">
+        <label>出生时辰</label>
+        <select id="hour">
+          <option value="-1">不确定（按午时估算）</option>
+          <option value="0">早子时 00:00–00:59</option>
+          <option value="1">丑时 01:00–02:59</option>
+          <option value="2">寅时 03:00–04:59</option>
+          <option value="3">卯时 05:00–06:59</option>
+          <option value="4">辰时 07:00–08:59</option>
+          <option value="5">巳时 09:00–10:59</option>
+          <option value="6" selected>午时 11:00–12:59</option>
+          <option value="7">未时 13:00–14:59</option>
+          <option value="8">申时 15:00–16:59</option>
+          <option value="9">酉时 17:00–18:59</option>
+          <option value="10">戌时 19:00–20:59</option>
+          <option value="11">亥时 21:00–22:59</option>
+          <option value="12">晚子时 23:00–23:59</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-full" id="goBtn">开 始 排 盘</button>
+    <p class="err hidden" id="err"></p>
+  </div>
+
+  <div class="card hidden" id="reportCard">
+    <div class="report-head">
+      <h2 id="rTitle"></h2>
+      <div class="sub" id="rSub"></div>
+      <div class="badges" id="rBadges"></div>
+    </div>
+
+    <div class="ming-title">命 宫 主 星</div>
+    <div class="ming-stars" id="rMingStars"></div>
+    <div id="rReview"></div>
+    <div class="luck-line" id="rLuck"></div>
+
+    <div id="freeContent"></div>
+
+    <div id="paidArea">
+      <div class="paid-title">详 解 章</div>
+      <div id="paidContent"></div>
+    </div>
+    <div style="text-align:center;margin-top:20px">
+      <button class="btn" id="againBtn" style="letter-spacing:2px">重新测算</button>
+    </div>
+  </div>
+
+  <div class="ad-slot" data-slot="ziwei"></div>
+
+  <footer>
+    <span class="brand">幸 运 A</span> · aluck.cn<br>
+    紫微斗数属传统民俗文化，本报告仅供娱乐参考，不作人生决策依据。<br>
+    部分星曜断语引自「紫微斗数开源解读数据集 v4.0」（Renhuai123/ziwei-doushu），依 CC BY 4.0 授权注明出处。
+  </footer>
+</div>
+
+<script>
+// ============ 工具 ============
+const BRANCHES = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+const BR_RANK = {'庙':6,'旺':5,'得':4,'利':3,'平':2,'不':1,'陷':0};
+const OPPOSITE = {'子':'午','午':'子','丑':'未','未':'丑','寅':'申','申':'寅','卯':'酉','酉':'卯','辰':'戌','戌':'辰','巳':'亥','亥':'巳'};
+function palaceName(n){ return n === '命宫' ? '命宫' : n + '宫'; }
+function brightLabel(b){ return ({'庙':'庙','旺':'旺','得':'利','利':'利','平':'平','不':'陷','陷':'陷'})[b] || '平'; }
+function chip(s){
+  let t = s.name + (s.brightness ? '·' + s.brightness : '');
+  if (s.mutagen) t += '<span class="mut">(' + s.mutagen + ')</span>';
+  return '<span class="star-chip">' + t + '</span>';
+}
+function findOpposite(chart, palace){
+  const ob = OPPOSITE[palace.earthlyBranch];
+  return chart.palaces.find(x => x.earthlyBranch === ob);
+}
+function allStarNames(p){ return [...p.majorStars, ...p.minorStars, ...p.adjectiveStars].map(x => x.name); }
+const PALACE_SHORT = {'命宫':'性格与底色','兄弟':'手足与合伙缘','夫妻':'婚姻与亲密关系','子女':'子女与晚辈缘','财帛':'财运与赚钱方式','疾厄':'体质与内耗','迁移':'外出与异地运','仆役':'朋友圈与合作对象','官禄':'事业与社会舞台','田宅':'家宅与不动产','福德':'心态与福气','父母':'长辈与贵人缘'};
+function governShort(n){ return PALACE_SHORT[n] || (TIANJI.palaceGovern[n] || '').split('、')[0]; }
+
+// ============ 主星总论（免费区）============
+const STAR_TEXT = {
+  '紫微': ['帝星临命', '天生自带气场，喜欢做主、不甘居人下，天生具备领导与统筹的气质'],
+  '天机': ['智多星临命', '头脑灵活、点子极多，善于谋划与分析，适合动脑多于卖力气的路子'],
+  '太阳': ['光热之星临命', '热情外放、乐于助人，说干就干，人缘常来自你的坦荡与付出'],
+  '武曲': ['财星临命', '执行力强、务实重果，天生对钱和资源敏感，是实干派的命'],
+  '天同': ['福星临命', '性情随和、知足常乐，一生福气偏厚，擅于把日子过得舒服'],
+  '廉贞': ['囚星临命', '外圆内方，有原则也有审美，认真起来六亲不认，是清冷的理想主义者'],
+  '天府': ['库星临命', '稳重大气、胸有城府，善于积累与管理，是能守住局面的掌舵型命格'],
+  '太阴': ['月华临命', '温柔细腻、共情力强，重视内在与私密，是安静而有力量的命'],
+  '贪狼': ['欲望之星临命', '多才多艺、好奇心旺盛，人生副本很多，乐趣与成就都来自探索'],
+  '巨门': ['口舌之星临命', '口才出众、爱钻研真相，适合表达、研究类的工作，凡事先问个明白'],
+  '天相': ['印星临命', '稳重可靠、天生协调者，习惯把事情安排妥帖，是值得托付的命'],
+  '天梁': ['荫星临命', '老成持重、爱照顾人，自带长辈缘与贵人运，遇事常能逢凶化吉'],
+  '七杀': ['将星临命', '冲劲十足、敢闯敢拼，人生偏好硬仗，成就多在开拓中得来'],
+  '破军': ['耗星临命', '先破后立、不走寻常路，敢为天下先，人生转折即转机'],
+};
+// 领域短语（用于大限/事业/财运/感情模块）
+const SD = {
+  '紫微': {character:'帝星坐守，气度宏大，天生主事', wealth:'善掌大财，格局大，不喜蝇头小利', career:'领导格局，宜管理、决策类岗位', love:'感情中占主导，配偶条件不俗', social:'天然聚人，众人以你为中心', family:'家中话语权强，有担当家风', health:'注意脾胃与压力带来的毛病'},
+  '天机': {character:'聪慧善谋，心思灵巧多变', wealth:'财靠头脑，宜策划、中介、智囊类生财', career:'宜企划、技术、咨询，以动脑取胜', love:'择偶重精神交流，爱聪明人', social:'交际灵活，朋友圈多智囊型朋友', family:'与家人相处多心思，需多点耐心', health:'思虑过度易失眠，注意肝胆'},
+  '太阳': {character:'热情光明，精力旺盛，说做就做', wealth:'财来自名声与人脉，越亮相越旺', career:'宜公众事务、管理、传播类行业', love:'感情坦荡主动，是付出型', social:'朋友圈广，是聚会里的光源', family:'关照家人，家里有担当', health:'心血管、眼睛、血压要多留意'},
+  '武曲': {character:'果决刚毅，执行力强，说一不二', wealth:'财星入位，善理财聚财，手头不空', career:'宜金融、技术、实业等硬核行业', love:'感情务实少浪漫，行动代替情话', social:'交友重义气，直来直去', family:'持家有方，对家人管得实际', health:'注意呼吸道与筋骨劳损'},
+  '天同': {character:'随和乐天，福气偏厚', wealth:'财运平顺，不贪快财反而稳', career:'宜氛围轻松、福利稳定的行业', love:'感情温和甜蜜，享受陪伴', social:'人缘极好，谁都愿意亲近', family:'家庭氛围温馨，恋家顾家', health:'注意发福、代谢与情绪化饮食'},
+  '廉贞': {character:'有原则有审美，外圆内方', wealth:'财求干净精致，不赚糊涂钱', career:'宜专业、法务、设计类，越专越值钱', love:'感情认真挑剔，爱恨分明', social:'朋友圈重质量不重数量', family:'对家人要求高，家里规矩感强', health:'注意气血、炎症与情绪郁结'},
+  '天府': {character:'稳重大气，库星守成', wealth:'善积攒，财库稳，越老越厚', career:'宜管理、行政、资源整合', love:'感情求稳，重门当户对', social:'是朋友圈的定海针，人人信你', family:'家是重心，置产守业有道', health:'注意脾胃消化，不宜过胖'},
+  '太阴': {character:'温柔细腻，内心丰盈', wealth:'财细水长流，善储蓄置产', career:'宜文教、艺术、后勤策应类', love:'感情深藏于心，重心灵契合', social:'温暖低调，知己型朋友', family:'顾家恋家，家宅缘分深', health:'注意阴虚、眼睛与睡眠'},
+  '贪狼': {character:'多才多艺，好奇心与欲望旺盛', wealth:'财路广，应酬人缘皆可生财', career:'宜业务、市场、娱乐等开拓性行业', love:'桃花旺，感情多姿多彩', social:'应酬之王，饭局场上如鱼得水', family:'家庭观念偏淡，需刻意经营陪伴', health:'注意肝肾功能与生活节制'},
+  '巨门': {character:'善辩好究，思辨力强', wealth:'财靠口才与专业深度', career:'宜法律、教培、传播、销售表达类', love:'感情里爱讲理，少争辩多体谅', social:'言语犀利，损友益友分明', family:'与家人易有口角，聚少离多之象', health:'注意口腔、肠胃与神经紧张'},
+  '天相': {character:'稳重可靠，天生协调者', wealth:'财稳，善管钱，不冒无谓风险', career:'宜辅佐幕僚、行政、协调类岗位', love:'感情认真负责，一诺千金', social:'场面上的润滑剂，口碑极好', family:'孝顺顾家，是家中支柱', health:'注意淋巴、皮肤与饮食规律'},
+  '天梁': {character:'老成持重，荫庇之星', wealth:'财来得慢但稳，多贵人带财', career:'宜教育、医疗、监察、顾问类', love:'感情成熟，像长辈般照顾对方', social:'常做别人的主心骨与和事佬', family:'与父母缘分厚，家中长者缘', health:'注意脾胃、骨骼与慢性小疾'},
+  '七杀': {character:'冲劲十足，敢闯敢拼', wealth:'财在开拓，越拼越有，忌投机', career:'宜创业、销售、攻坚型行业', love:'感情来得快且烈，需收敛脾气', social:'朋友遍天下，聚散皆快', family:'与家人聚少离多，独立早', health:'注意外伤、筋骨与过度劳累'},
+  '破军': {character:'先破后立，敢为天下先', wealth:'财起大落，忌赌博式投机', career:'宜开创、变革、新兴行业', love:'感情经历起伏，破而后立', social:'不走寻常路，圈子换得快', family:'早年离家发展的信息明显', health:'注意耗损性疾病与意外磕碰'},
+};
+const DOMAIN_OF = {'命宫':'character','福德':'character','财帛':'wealth','田宅':'wealth','官禄':'career','迁移':'career','夫妻':'love','子女':'family','父母':'family','兄弟':'social','仆役':'social','疾厄':'health'};
+const DOMAIN_WORD = {character:'性格与格局', wealth:'财富与资产', career:'事业与发展', love:'感情与婚姻', social:'人际与贵人', family:'家庭与亲人', health:'健康与体质'};
+const AUX_TAG = {'文昌':'文才文书','文曲':'才艺口才','左辅':'贵人助力','右弼':'贵人扶携','天魁':'长辈贵人','天钺':'贵人提携','擎羊':'竞争压力','陀罗':'拖延纠缠','火星':'急躁突发','铃星':'暗火烦扰','地空':'想法多于行动','地劫':'破耗流失','天刑':'自律刑伤','天姚':'桃花人缘','破碎':'波折损耗','天马':'奔波走动','禄存':'财禄稳定'};
+const GOOD_AUX = ['左辅','右弼','天魁','天钺','文昌','文曲','禄存'];
+const BAD_AUX = ['擎羊','陀罗','火星','铃星','地空','地劫'];
+
+// ============ 十二宫详批 ============
+function starParagraph(s, p){
+  const nature = TIANJI.starNature[s.name] || '';
+  const bl = brightLabel(s.brightness);
+  let txt = '<b>' + s.name + '</b>（' + (s.brightness || '平') + '）：' + nature + '。' + TIANJI.brightText[bl] + '。';
+  const note = TIANJI.starPalaceNote[s.name + '|' + p.name];
+  if (note) txt += note;
+  else txt += '它落到你的' + palaceName(p.name) + '，意味着这份特质直接作用在「' + governShort(p.name) + '」这块。';
+  if (s.mutagen) txt += TIANJI.mutText[s.mutagen];
+  const minedB = TIANJI.starBright && TIANJI.starBright[s.name];
+  if (minedB){
+    const mainLine = minedB['庙旺'] || minedB['落陷'];
+    let extra = '';
+    if (brightLabel(s.brightness) === '陷' && minedB['落陷'] && minedB['落陷'] !== mainLine) extra = '落陷时：' + minedB['落陷'];
+    txt += '<br><span class="mine">数据集断：' + mainLine + (extra ? '；' + extra : '') + '</span>';
+  }
+  return '<p>' + txt + '</p>';
+}
+function prosCons(p){
+  const pros = [], cons = [];
+  p.majorStars.forEach(s => {
+    const bl = brightLabel(s.brightness);
+    if (bl === '庙' || bl === '旺') pros.push(s.name + '得地（' + s.brightness + '），发挥稳');
+    if (bl === '陷') cons.push(s.name + '落陷，负面特质易被放大');
+    if (s.mutagen === '禄') pros.push(s.name + '化禄，这块路比较好走');
+    if (s.mutagen === '权') pros.push(s.name + '化权，这块你能拿主导');
+    if (s.mutagen === '科') pros.push(s.name + '化科，这块带名声与贵人');
+    if (s.mutagen === '忌') cons.push(s.name + '化忌，这块是你的执念功课');
+  });
+  p.minorStars.concat(p.adjectiveStars).forEach(s => {
+    if (GOOD_AUX.includes(s.name)) pros.push(s.name + '来帮，有贵人助力');
+    if (BAD_AUX.includes(s.name)) cons.push(s.name + '干扰，带波动与消耗');
+  });
+  let html = '';
+  if (pros.length) html += '<p class="pros">✅ 优势：' + pros.join('；') + '。</p>';
+  if (cons.length) html += '<p class="cons">⚠️ 短板：' + cons.join('；') + '。</p>';
+  return html;
+}
+function palaceClosing(p){
+  const g = governShort(p.name);
+  const hasJi = p.majorStars.some(s => s.mutagen === '忌');
+  const bright = p.majorStars.filter(s => ['庙','旺'].includes(s.brightness)).length;
+  const allXian = p.majorStars.length && p.majorStars.every(s => ['不','陷'].includes(s.brightness));
+  const badAux = p.minorStars.concat(p.adjectiveStars).filter(s => BAD_AUX.includes(s.name)).length;
+  if (!p.majorStars.length) return '一句话总结：你这宫没有主星，「' + g + '」这块很大程度受环境与对宫影响，可塑性强，选对圈子尤其重要。';
+  if (hasJi) return '一句话总结：你这宫有化忌坐守，「' + g + '」是你最放不下的功课——踩坑比别人多，但想通了成长也比别人快。';
+  if (allXian) return '一句话总结：你这宫主星落陷，「' + g + '」这块容易消耗你，要多花心思经营，别硬扛。';
+  if (bright && !badAux) return '一句话总结：你这宫配置不错，「' + g + '」是你的加分项，顺势而为容易出成果。';
+  if (bright && badAux) return '一句话总结：你这宫底子好但带煞星干扰，「' + g + '」有机会也有折腾，成事需多一分耐心。';
+  return '一句话总结：你这宫配置中等，「' + g + '」这块更看你后天经营，星曜只给底色。';
+}
+function palaceDetailCard(p, chart){
+  const titleTag = (p.isBodyPalace ? '<span class="key-tag">身宫</span>' : '') + (p.isOriginalPalace ? '<span class="key-tag">来因</span>' : '');
+  let body = '<p class="frame">这宫管的是：' + TIANJI.palaceGovern[p.name] + '。</p>';
+  if (p.majorStars.length){
+    body += p.majorStars.map(s => starParagraph(s, p)).join('');
+  } else {
+    const opp = findOpposite(chart, p);
+    body += '<p>你这宫没有主星，借对宫（' + palaceName(opp.name) + '）的星来看：</p>';
+    body += opp.majorStars.map(s => starParagraph(s, p)).join('');
+  }
+  body += prosCons(p);
+  const aux = p.minorStars.concat(p.adjectiveStars).filter(s => AUX_TAG[s.name]);
+  if (aux.length) body += '<p class="frame">辅弼杂曜：' + aux.map(s => s.name + '（' + AUX_TAG[s.name] + '）').join('、') + '。</p>';
+  if (p.name === '疾厄' && TIANJI.organByBranch[p.earthlyBranch]){
+    body += '<p class="frame">子午流注参考：' + p.earthlyBranch + '宫对应「' + TIANJI.organByBranch[p.earthlyBranch] + '」，这块脏腑是你的先天敏感区。</p>';
+  }
+  body += '<p class="note">' + palaceClosing(p) + '</p>';
+  return '<div class="pd"><h4>' + palaceName(p.name) + '<small>' + p.heavenlyStem + p.earthlyBranch + '</small>' + titleTag + '</h4>'
+    + '<div class="chips">' + p.majorStars.map(chip).join('') + p.minorStars.map(chip).join('')
+    + (p.majorStars.length ? '' : '<span class="star-chip">空宫</span>') + '</div>' + body + '</div>';
+}
+
+// ============ 格局检测 ============
+function detectPatterns(chart){
+  const ming = chart.palaces.find(p => p.name === '命宫');
+  const bi = BRANCHES.indexOf(ming.earthlyBranch);
+  const prev = chart.palaces.find(p => p.earthlyBranch === BRANCHES[(bi+11)%12]);
+  const next = chart.palaces.find(p => p.earthlyBranch === BRANCHES[(bi+1)%12]);
+  const has = (p, n) => p.majorStars.some(x => x.name === n);
+  const sideHas = names => allStarNames(prev).some(n => names.includes(n)) && allStarNames(next).some(n => names.includes(n));
+  const sf = [0,4,8,6].map(o => chart.palaces.find(p => p.earthlyBranch === BRANCHES[(bi+o)%12]));
+  const sfNames = sf.flatMap(p => p.majorStars.map(x => x.name));
+  const out = [];
+  if (sideHas(['太阳','太阴'])) out.push('rijue');
+  if (sideHas(['紫微','天府'])) out.push('zifu');
+  if (sideHas(['天魁','天钺'])) out.push('kuiyue');
+  if (sideHas(['擎羊','陀罗'])) out.push('yangtuo');
+  const sun = ming.majorStars.find(x => x.name === '太阳');
+  const ju = ming.majorStars.find(x => x.name === '巨门');
+  if (sun && ju && (BR_RANK[sun.brightness] ?? 2) >= 5 && (BR_RANK[ju.brightness] ?? 2) >= 5) out.push('juri');
+  if (has(ming,'廉贞') && ['寅','申'].includes(ming.earthlyBranch)) out.push('xiongsu');
+  if (has(ming,'太阴') && ming.earthlyBranch === '亥') out.push('yuelang');
+  if (has(ming,'太阳') && ming.earthlyBranch === '卯') out.push('rizhao');
+  const hai = chart.palaces.find(p => p.earthlyBranch === '亥');
+  const mao = chart.palaces.find(p => p.earthlyBranch === '卯');
+  if (ming.earthlyBranch === '未' && has(hai,'太阴') && has(mao,'太阳')) out.push('mingzhu');
+  if (sfNames.includes('武曲') && sfNames.includes('破军')) out.push('jiangxing');
+  const luPalaces = sf.concat([chart.palaces.find(p => p.name === '财帛')]);
+  if (luPalaces.some(p => (allStarNames(p).includes('禄存') || p.majorStars.some(x => x.mutagen === '禄')) && allStarNames(p).includes('天马'))) out.push('luma');
+  if (['天机','太阴','天同','天梁'].every(n => sfNames.includes(n))) out.push('jiyue');
+  if (ming.majorStars.some(x => ['太阳','太阴'].includes(x.name) && (BR_RANK[x.brightness] ?? 2) <= 1)) out.push('fanbei');
+  if (sf.some(p => {
+    const lz = p.majorStars.find(x => x.name === '廉贞');
+    const tl = p.majorStars.find(x => x.name === '贪狼');
+    return lz && tl && (BR_RANK[lz.brightness] ?? 2) <= 1 && (BR_RANK[tl.brightness] ?? 2) <= 1;
+  })) out.push('bankong');
+  if (['辰','戌'].includes(ming.earthlyBranch)) out.push('tianluo');
+  return out;
+}
+function patternsBlock(chart){
+  const keys = detectPatterns(chart);
+  let html = '';
+  if (!keys.length){
+    html = '<div class="pd"><p>你的盘没有构成典型格局。格局是命里的「特例加成」——吉格要行运配合才兑现，凶格知命改命可化解。你的吉凶主要看十二宫星曜与四化，下面逐宫讲。</p></div>';
+  } else {
+    html = keys.map(k => {
+      const p = TIANJI.patterns[k];
+      return '<div class="pd pat ' + p.type + '"><h4>' + p.name
+        + '<span class="pat-badge ' + p.type + '">' + p.type + '格</span></h4>'
+        + '<p class="frame">' + p.desc + '</p></div>';
+    }).join('');
+  }
+  return html;
+}
+
+// ============ 四化主线 ============
+function sihuaBlock(chart){
+  let html = '<p class="frame" style="text-align:center;margin-bottom:10px">生年四化是你全盘的「主线剧情」：禄是顺遂处，权是掌控处，科是名声处，忌是功课处。</p>';
+  ['禄','权','科','忌'].forEach(k => {
+    const spots = [];
+    chart.palaces.forEach(p => p.majorStars.forEach(x => { if (x.mutagen === k) spots.push({star: x.name, pal: p.name}); }));
+    let body;
+    if (spots.length){
+      body = spots.map(s => '<b>' + s.star + '化' + k + '（' + palaceName(s.pal) + '）</b>：' + (TIANJI.mutText[k] || '')).join(' ');
+    } else {
+      body = '本盘命宫主星无化' + k + '，这条线在你盘上不突出。';
+    }
+    html += '<div class="synth"><h4>化' + k + '</h4><p>' + body + '</p></div>';
+  });
+  return html;
+}
+
+// ============ 十年大限 ============
+function decadalBlock(chart, birthYear){
+  const nowAge = new Date().getFullYear() - birthYear + 1;
+  const list = chart.palaces.slice().sort((a,b) => a.decadal.range[0] - b.decadal.range[0]);
+  const current = list.find(p => nowAge >= p.decadal.range[0] && nowAge <= p.decadal.range[1]);
+  let html = '<div class="dec-grid">';
+  html += list.map(p => {
+    const isNow = current === p;
+    const stars = p.majorStars;
+    const line = stars.length
+      ? stars.map(s => (TIANJI.starNature[s.name] || s.name).split('，')[0].replace(s.name,'')).join('、')
+      : '空宫，借对宫看';
+    return '<div class="dec' + (isNow ? ' current' : '') + '">'
+      + '<div class="d-range">' + p.decadal.range[0] + '–' + p.decadal.range[1] + '岁'
+      + '<span class="d-pal">' + palaceName(p.name) + '大限</span>'
+      + (isNow ? '<span class="now-tag">现行</span>' : '') + '</div>'
+      + '<div class="chips">' + (stars.map(chip).join('') || '<span class="star-chip">空宫</span>') + '</div>'
+      + '<div class="d-line">主题：' + DOMAIN_WORD[DOMAIN_OF[p.name]] + '</div>'
+      + '</div>';
+  }).join('');
+  html += '</div>';
+  if (current){
+    const domain = DOMAIN_OF[current.name];
+    const stars = current.majorStars.length ? current.majorStars : findOpposite(chart, current).majorStars;
+    const pros = [], cons = [];
+    current.majorStars.forEach(s => {
+      const bl = brightLabel(s.brightness);
+      if (bl === '庙' || bl === '旺') pros.push(s.name + '得地，这十年' + governShort(current.name) + '顺势');
+      if (bl === '陷') cons.push(s.name + '落陷，这十年' + governShort(current.name) + '费力');
+      if (s.mutagen === '禄') pros.push(s.name + '化禄，这十年路好走、有甜头');
+      if (s.mutagen === '权') pros.push(s.name + '化权，这十年你能拿主导权');
+      if (s.mutagen === '科') pros.push(s.name + '化科，这十年名声与贵人运佳');
+      if (s.mutagen === '忌') cons.push(s.name + '化忌，这十年' + governShort(current.name) + '是修炼功课');
+    });
+    current.minorStars.concat(current.adjectiveStars).forEach(s => {
+      if (GOOD_AUX.includes(s.name)) pros.push(s.name + '照限，有贵人帮');
+      if (BAD_AUX.includes(s.name)) cons.push(s.name + '入限，多波动消耗');
+    });
+    html += '<div class="synth"><h4>你当下的大限：' + current.decadal.range[0] + '–' + current.decadal.range[1] + '岁 · ' + palaceName(current.name) + '（现年虚岁' + nowAge + '）</h4>'
+      + '<p>这十年你的重心在「' + TIANJI.palaceGovern[current.name] + '」。'
+      + (stars.length ? stars.map(s => (TIANJI.starPalaceNote[s.name + '|' + current.name] || (TIANJI.starNature[s.name] || ''))).map(t => t + '。').join('') : '本限无主星，走势借对宫星曜。') + '</p>'
+      + (pros.length ? '<p class="adv-ok">✅ 这十年的助力：' + pros.join('；') + '。</p>' : '')
+      + (cons.length ? '<p class="adv-no">⚠️ 这十年的隐患：' + cons.join('；') + '。</p>' : '')
+      + '</div>';
+  }
+  return html;
+}
+
+// ============ 适合与避坑 ============
+function adviceBlock(chart){
+  const ming = chart.palaces.find(p => p.name === '命宫');
+  const guanlu = chart.palaces.find(p => p.name === '官禄');
+  const caibo = chart.palaces.find(p => p.name === '财帛');
+  const suit = [];
+  const avoid = [];
+  ming.majorStars.forEach(s => { if (SD[s.name]) suit.push(SD[s.name].career); });
+  guanlu.majorStars.forEach(s => { if (SD[s.name] && !suit.includes(SD[s.name].career)) suit.push(SD[s.name].career); });
+  if (caibo.majorStars.some(s => ['太阴','天府','武曲'].includes(s.name)) || allStarNames(caibo).includes('禄存'))
+    suit.push('长线积累型财路：储蓄、置产、稳健理财，慢慢滚雪球');
+  if (ming.majorStars.some(s => ['天机','天梁','巨门'].includes(s.name)))
+    suit.push('研究、分析、专业壁垒型工作，靠认知和口碑吃饭');
+  // 避坑规则
+  if (caibo.majorStars.some(s => ['破军','七杀','贪狼'].includes(s.name)) || caibo.majorStars.some(s => s.mutagen === '忌'))
+    avoid.push('短期投机、高杠杆博弈、听消息跟风重仓');
+  if (allStarNames(caibo).some(n => ['地空','地劫'].includes(n)))
+    avoid.push('重资产押注与冲动消费，财库有漏要先堵漏');
+  const juJi = chart.palaces.find(p => p.majorStars.some(s => s.name === '巨门' && s.mutagen === '忌'));
+  if (juJi) avoid.push('与人争辩、管不住口舌——' + palaceName(juJi.name) + '的巨门化忌最怕祸从口出');
+  const jiE = chart.palaces.find(p => p.name === '疾厄' && p.majorStars.some(s => s.mutagen === '忌'));
+  if (jiE) avoid.push('熬夜、生闷气、情绪内耗——你的身体账都记在' + palaceName(jiE.name) + '的化忌上');
+  const puSha = chart.palaces.find(p => p.name === '仆役' && p.minorStars.concat(p.adjectiveStars).some(s => BAD_AUX.includes(s.name)));
+  if (puSha) avoid.push('与朋友合伙做生意、借贷担保——外人圈带煞，利益面前易翻脸');
+  const mingJi = ming.majorStars.some(s => s.mutagen === '忌');
+  if (mingJi) avoid.push('在执念上死磕——命宫化忌处越想抓紧越容易漏，学会换赛道');
+  if (!avoid.length) avoid.push('暂无明显大坑，但仍忌贪快、忌赌性，稳字当头');
+  let html = '<div class="synth"><h4>✅ 适合你的方向</h4>';
+  html += suit.slice(0,4).map(s => '<p>· ' + s + '</p>').join('');
+  html += '</div><div class="synth"><h4>❌ 尽量避开</h4>';
+  html += avoid.slice(0,5).map(s => '<p>· ' + s + '</p>').join('');
+  html += '</div>';
+  return html;
+}
+
+// ============ 感情小结 ============
+function loveBlock(chart){
+  const ming = chart.palaces.find(p => p.name === '命宫');
+  const fq = chart.palaces.find(p => p.name === '夫妻');
+  const mStars = ming.majorStars, fStars = fq.majorStars.length ? fq.majorStars : findOpposite(chart, fq).majorStars;
+  let txt = '你命宫' + (mStars.map(s => s.name).join('、') || '空宫') + '：' + (mStars.map(s => (SD[s.name] || {}).love || '').filter(Boolean).join('；') || '感情模式可塑性强') + '。';
+  txt += '夫妻宫' + (fStars.map(s => s.name).join('、') || '空宫') + '，你容易被' + (fStars.map(s => (TIANJI.starNature[s.name] || '').split('、')[0]).filter(Boolean).join('、') || '随缘型') + '这类特质的人吸引；';
+  txt += (fStars.map(s => (SD[s.name] || {}).love || '').filter(Boolean).join('；') || '感情模式随缘') + '。';
+  const fqJi = fq.majorStars.some(s => s.mutagen === '忌');
+  const fqSha = fq.minorStars.concat(fq.adjectiveStars).some(s => BAD_AUX.includes(s.name));
+  if (fqJi) txt += '夫妻宫带化忌：感情里最怕冷战和憋着不说，有事直接讲，别让对方猜。';
+  else if (fqSha) txt += '夫妻宫带煞星：亲密关系易有摩擦与急脾气，给彼此留缓冲空间反而更长久。';
+  else txt += '夫妻宫星曜平稳：感情底子不错，用心经营即可细水长流。';
+  return '<div class="synth"><h4>感情小结</h4><p>' + txt + '</p></div>';
+}
+
+// ============ 流年简批（今年+后两年）============
+function yearlyBlock(chart){
+  const nowY = new Date().getFullYear();
+  let html = '';
+  [nowY, nowY+1, nowY+2].forEach(y => {
+    const branch = BRANCHES[(y - 4) % 12];
+    const p = chart.palaces.find(x => x.earthlyBranch === branch);
+    const stars = p.majorStars;
+    const gan = ['庚','辛','壬','癸','甲','乙','丙','丁','戊','己'][(y - 4) % 10];
+    let overall, money, caution, kw;
+    if (stars.length){
+      overall = stars.map(s => (TIANJI.starNature[s.name] || '') + '（' + (s.brightness || '平') + '）').join('；');
+      money = stars.map(s => (SD[s.name] || {}).wealth || '').filter(Boolean).join('；');
+      caution = stars.filter(s => s.mutagen === '忌' || brightLabel(s.brightness) === '陷')
+        .map(s => s.name + (s.mutagen === '忌' ? '化忌发力，防执念内耗' : '落陷，防力不从心')).join('；');
+      kw = stars.map(s => (TIANJI.starNature[s.name] || '').split('、')[0].replace(s.name, '')).join('、');
+    } else {
+      overall = '流年命宫空宫，借对宫星曜，这一年受环境影响大';
+      money = '财运随环境起伏，宜守不宜攻';
+      caution = '空宫之年忌自作主张，多听靠谱的人';
+      kw = '顺势、借力';
+    }
+    const sha = p.minorStars.concat(p.adjectiveStars).filter(s => BAD_AUX.includes(s.name));
+    if (sha.length) caution += (caution ? '；' : '') + sha.map(s => s.name + '干扰，防突发波折').join('、');
+    html += '<div class="synth"><h4>' + y + ' ' + gan + branch + '年 · 流年命宫在' + palaceName(p.name) + '</h4>'
+      + '<p>整体：' + overall + '。</p>'
+      + '<p>财运：' + money + '。</p>'
+      + '<p>注意：' + (caution || '无明显大坑，稳扎稳打即可') + '。</p>'
+      + '<p>关键词：' + (kw || '稳') + '。</p></div>';
+  });
+  return html;
+}
+
+// ============ 总结与批语 ============
+function summaryBlock(chart, birthYear, pats){
+  const ming = chart.palaces.find(p => p.name === '命宫');
+  const bodyPalace = chart.palaces.find(p => p.isBodyPalace);
+  const stars = ming.majorStars;
+  const starNames = stars.length ? stars.map(s => s.name).join('、') : '空宫（借对宫星曜）';
+
+  let zonglun = '此命' + chart.fiveElementsClass + '，命宫坐' + starNames;
+  if (stars.length) zonglun += '（' + stars.map(s => s.name + (s.brightness ? s.brightness : '')).join('、') + '）';
+  zonglun += '，命主' + chart.soul + '，身主' + chart.body + '。';
+  zonglun += '身宫落在' + palaceName(bodyPalace.name) + '：这一生你的重心会围绕「' + governShort(bodyPalace.name) + '」展开，比较看重这块的落袋成果。';
+  if (pats.length){
+    const ji = pats.filter(k => TIANJI.patterns[k].type === '吉').map(k => TIANJI.patterns[k].name);
+    const xiong = pats.filter(k => TIANJI.patterns[k].type === '凶').map(k => TIANJI.patterns[k].name);
+    if (ji.length) zonglun += '命逢' + ji.join('、') + '，是先天加分项。';
+    if (xiong.length) zonglun += '同时' + xiong.join('、') + '须留意——知命改命，趋吉避凶。';
+  } else {
+    zonglun += '命盘未构成典型格局，一生走势以行运与四化为转移，灵活应对即可。';
+  }
+
+  let xingge = '';
+  if (stars.length){
+    xingge = stars.map(s => TIANJI.starNature[s.name] || '').filter(Boolean).join('；') + '。';
+    xingge += stars.map(s => {
+      const bl = brightLabel(s.brightness);
+      return s.name + (bl === '庙' || bl === '旺' ? '得地，这份特质发挥充分' : bl === '陷' ? '落陷，这份特质易走极端' : '力量中等，这份特质靠后天打磨');
+    }).join('；') + '。';
+  } else {
+    const opp = findOpposite(chart, ming);
+    xingge = '命宫空宫，性格可塑性强，借对宫' + (opp.majorStars.map(s => s.name).join('、') || '星曜') + '之力：' + (opp.majorStars.map(s => TIANJI.starNature[s.name] || '').filter(Boolean).join('；') || '随缘而化') + '。';
+  }
+
+  const nowAge = new Date().getFullYear() - birthYear + 1;
+  const decList = chart.palaces.slice().sort((a,b) => a.decadal.range[0] - b.decadal.range[0]);
+  const current = decList.find(p => nowAge >= p.decadal.range[0] && nowAge <= p.decadal.range[1]);
+  const nextDec = decList.find(p => p.decadal.range[0] > nowAge);
+  let dashi = '';
+  if (current){
+    dashi += '当前虚岁' + nowAge + '，正走' + palaceName(current.name) + '大限（' + current.decadal.range[0] + '–' + current.decadal.range[1] + '岁），重心在「' + governShort(current.name) + '」。';
+  }
+  if (nextDec){
+    dashi += nextDec.decadal.range[0] + '岁起转入' + palaceName(nextDec.name) + '大限，重心转向「' + governShort(nextDec.name) + '」，可提前布局。';
+  }
+  const cg = chart.palaces.find(p => p.name === '官禄');
+  const cb = chart.palaces.find(p => p.name === '财帛');
+  const cgStars = cg.majorStars.length ? cg.majorStars : findOpposite(chart, cg).majorStars;
+  const cbStars = cb.majorStars.length ? cb.majorStars : findOpposite(chart, cb).majorStars;
+  dashi += '事业方面：' + (cgStars.map(s => (SD[s.name] || {}).career || '').filter(Boolean).join('；') || '方向随缘') + '；进财方面：' + (cbStars.map(s => (SD[s.name] || {}).wealth || '').filter(Boolean).join('；') || '财随缘') + '。';
+
+  let piyu = '';
+  if (stars.length){
+    const isJi = stars.some(s => ['禄','权','科'].includes(s.mutagen));
+    const isJi4 = stars.some(s => s.mutagen === '忌');
+    piyu += '你命宫' + stars.map(s => s.name).join('、');
+    if (isJi) piyu += '逢化吉，先天根基稳，顺势而为多有助力';
+    else if (isJi4) piyu += '逢化忌，执念所在即成长最快之处，越挫越勇';
+    else piyu += '气机平顺，底色干净';
+    piyu += '。';
+  }
+  piyu += '身宫在' + palaceName(bodyPalace.name) + '，后天发展重心在「' + governShort(bodyPalace.name) + '」，宜顺势而为。';
+  const cgStar = cgStars[0], cbStar = cbStars[0];
+  if (cgStar && SD[cgStar.name]) piyu += '事业方面' + SD[cgStar.name].career + '；';
+  if (cbStar && SD[cbStar.name]) piyu += '进财方面' + SD[cbStar.name].wealth + '。';
+  const allMut = [];
+  chart.palaces.forEach(p => p.majorStars.forEach(x => { if (x.mutagen) allMut.push(x.mutagen + '（' + x.name + '在' + palaceName(p.name) + '）'); }));
+  if (allMut.length) piyu += '你盘中' + allMut.join('、') + '——四化落点即一生吉凶开关：化禄处进益、化权处掌权、化科处成名、化忌处修行。';
+  if (pats.length){
+    const hasJi = pats.some(k => TIANJI.patterns[k].type === '吉');
+    const hasXiong = pats.some(k => TIANJI.patterns[k].type === '凶');
+    if (hasJi && !hasXiong) piyu += '命逢吉格，先天有余，切忌骄怠——格是底子，运是时机。';
+    else if (hasXiong && !hasJi) piyu += '命逢凶格非绝路——知命改命，化被动为主动方为上策。';
+    else piyu += '吉凶并存，一生起伏分明：顺境积蓄力量，逆境韬光养晦，方能转危为安。';
+  }
+  const fd = chart.palaces.find(p => p.name === '福德');
+  if (fd.majorStars.some(s => s.mutagen === '忌')) piyu += '福德化忌，精神层面易累，养心重于养身，学会放下执念。';
+  else if (fd.majorStars.length) piyu += '福德宫' + fd.majorStars.map(s => s.name).join('、') + '，精神世界' + ((SD[fd.majorStars[0].name] || {}).character || '') + '，内心有自留地。';
+  piyu += '紫微斗数非宿命之学，而在知命顺势：命盘如地图，行路在人。愿你明己之长、知己之短，择善而从，一生平安顺遂。';
+
+  return '<div class="summary-box">'
+    + '<h3>总 结 与 批 语</h3>'
+    + '<div class="su-section"><div class="su-label">命格总论</div><div class="su-text">' + zonglun + '</div></div>'
+    + '<div class="su-section"><div class="su-label">性格特质</div><div class="su-text">' + xingge + '</div></div>'
+    + '<div class="su-section"><div class="su-label">一生大势</div><div class="su-text">' + dashi + '</div></div>'
+    + '<div class="piyu-label">批 语</div><div class="piyu">' + piyu + '</div>'
+    + '</div>';
+}
+
+function renderPaid(chart, birthYear, pats){
+  let free = '<div class="sec-title">一 · 十二宫详批</div>';
+  free += chart.palaces.map(p => palaceDetailCard(p, chart)).join('');
+  free += '<div class="sec-title">二 · 格局鉴定</div>';
+  free += patternsBlock(chart);
+  free += '<div class="sec-title">三 · 四化主线</div>';
+  free += sihuaBlock(chart);
+  free += '<div class="sec-title">四 · 十年大限</div>';
+  free += decadalBlock(chart, birthYear);
+  document.getElementById('freeContent').innerHTML = free;
+
+  let paid = '<div class="sec-title">五 · 适合方向与避坑</div>';
+  paid += adviceBlock(chart);
+  paid += '<div class="sec-title">六 · 感情小结</div>';
+  paid += loveBlock(chart);
+  paid += '<div class="sec-title">七 · 流年简批</div>';
+  paid += yearlyBlock(chart);
+  paid += '<div class="sec-title">八 · 总结与批语</div>';
+  paid += summaryBlock(chart, birthYear, pats);
+  document.getElementById('paidContent').innerHTML = paid;
+}
+
+// ============ 每日幸运签 ============
+function dailyLuck(seedStr){
+  const seed = [...(seedStr||'A')].reduce((s,ch)=>s+ch.codePointAt(0),0) + new Date().getDate();
+  const yi = ['早起','规划','社交','运动','学习','整理','表达','复盘'][seed%8];
+  const ji = ['拖延','冲动消费','熬夜','口舌之争','多想少做'][seed%5];
+  const color = ['金色','青色','白色','红色','黄色','蓝色'][seed%6];
+  const num = seed%9+1;
+  return '今日宜'+yi+'，忌'+ji+'；幸运色：'+color+'，幸运数字：'+num+'。';
+}
+
+// ============ 农历下拉 ============
+const MONTH_NAMES = ['正月','二月','三月','四月','五月','六月','七月','八月','九月','十月','冬月','腊月'];
+function dayName(n){
+  const units = ['一','二','三','四','五','六','七','八','九','十'];
+  if (n <= 10) return '初' + units[n-1];
+  if (n < 20) return '十' + (n===10 ? '' : units[n-11]);
+  if (n === 20) return '二十';
+  if (n < 30) return '廿' + units[n-21];
+  return '三十';
+}
+(function initLunarSelects(){
+  const yEl = document.getElementById('lunarYear');
+  const mEl = document.getElementById('lunarMonth');
+  const dEl = document.getElementById('lunarDay');
+  for (let y = 1900; y <= 2030; y++) {
+    const o = document.createElement('option'); o.value = y; o.textContent = y + '年';
+    if (y === 1990) o.selected = true; yEl.appendChild(o);
+  }
+  MONTH_NAMES.forEach((name, i) => {
+    const o = document.createElement('option'); o.value = i + 1; o.textContent = name;
+    if (i === 5) o.selected = true; mEl.appendChild(o);
+  });
+  for (let d = 1; d <= 30; d++) {
+    const o = document.createElement('option'); o.value = d; o.textContent = dayName(d);
+    if (d === 26) o.selected = true; dEl.appendChild(o);
+  }
+})();
+
+let calType = 'solar';
+document.querySelectorAll('#calSeg button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    calType = btn.dataset.cal;
+    document.querySelectorAll('#calSeg button').forEach(b => b.classList.toggle('active', b === btn));
+    document.getElementById('solarRow').classList.toggle('hidden', calType !== 'solar');
+    document.getElementById('lunarRow').classList.toggle('hidden', calType !== 'lunar');
+    document.getElementById('leapRow').classList.toggle('hidden', calType !== 'lunar');
+  });
+});
+
+const HOURS = {0:'早子时',1:'丑时',2:'寅时',3:'卯时',4:'辰时',5:'巳时',6:'午时',7:'未时',8:'申时',9:'酉时',10:'戌时',11:'亥时',12:'晚子时'};
+
+document.getElementById('goBtn').addEventListener('click', () => {
+  const errEl = document.getElementById('err');
+  errEl.classList.add('hidden');
+  const name = document.getElementById('name').value.trim() || '缘主';
+  const gender = document.getElementById('gender').value;
+  const dateStr = document.getElementById('birthDate').value;
+  let timeIndex = parseInt(document.getElementById('hour').value, 10);
+  if (timeIndex === -1) timeIndex = 6;
+
+  let chart, dateDesc;
+  try {
+    if (calType === 'solar') {
+      if (!dateStr) { errEl.textContent = '请先选择出生日期'; errEl.classList.remove('hidden'); return; }
+      chart = iztro.astro.bySolar(dateStr, timeIndex, gender);
+      dateDesc = { mode: 'solar', solar: dateStr };
+    } else {
+      const y = parseInt(document.getElementById('lunarYear').value, 10);
+      const m = parseInt(document.getElementById('lunarMonth').value, 10);
+      const d = parseInt(document.getElementById('lunarDay').value, 10);
+      const leap = document.getElementById('leapMonth').checked;
+      chart = iztro.astro.byLunar(y + '-' + m + '-' + d, timeIndex, gender, leap);
+      const rt = iztro.astro.bySolar(chart.solarDate, timeIndex, gender);
+      const expect = (leap ? '闰' : '') + MONTH_NAMES[m-1] + dayName(d);
+      const actual = rt.lunarDate.split('年')[1];
+      if (actual !== expect) {
+        errEl.textContent = '该日期不存在（' + y + '年没有' + (leap?'闰':'') + MONTH_NAMES[m-1] + '），请检查后重试';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      dateDesc = { mode: 'lunar', label: y + '年' + (leap?'闰':'') + MONTH_NAMES[m-1] + dayName(d), solar: chart.solarDate };
+    }
+  } catch(e) {
+    errEl.textContent = e.message && e.message.includes('invalid lunar date')
+      ? '该农历日期不存在，请检查后重试'
+      : '排盘失败：' + e.message;
+    errEl.classList.remove('hidden');
+    return;
+  }
+  renderReport(name, gender, dateDesc, timeIndex, chart);
+});
+
+function renderReport(name, gender, dateDesc, timeIndex, chart){
+  const ming = chart.palaces.find(p => p.name === '命宫');
+  const bodyPalace = chart.palaces.find(p => p.isBodyPalace);
+  const stars = ming.majorStars;
+  const hourName = HOURS[timeIndex] || '';
+  const birthYear = parseInt(dateDesc.solar, 10);
+  const pats = detectPatterns(chart);
+
+  document.getElementById('rTitle').textContent = '你的紫微命盘';
+  document.getElementById('rSub').textContent = dateDesc.mode === 'solar'
+    ? '阳历 ' + dateDesc.solar + ' · ' + hourName + ' · ' + gender + '命 · 农历 ' + chart.lunarDate
+    : '农历 ' + dateDesc.label + ' · 阳历 ' + dateDesc.solar + ' · ' + hourName + ' · ' + gender + '命';
+  document.getElementById('rBadges').innerHTML = [
+    '<b>'+chart.fiveElementsClass+'</b>',
+    '命主 <b>'+chart.soul+'</b>',
+    '身主 <b>'+chart.body+'</b>',
+    chart.zodiac+'年 · '+chart.sign,
+    '身宫在 <b>'+palaceName(bodyPalace.name)+'</b>',
+  ].map(b=>'<span class="badge">'+b+'</span>').join('');
+
+  document.getElementById('rMingStars').innerHTML = stars.length
+    ? stars.map(s => s.name + (s.brightness ? '<span class="br">·'+s.brightness+'</span>' : '') + (s.mutagen ? '<span class="mut">('+s.mutagen+')</span>' : '')).join('　')
+    : '<span class="br">空宫（借对宫星曜）</span>';
+
+  const rv = document.getElementById('rReview');
+  if (stars.length){
+    rv.innerHTML = stars.map(s => {
+      const t = STAR_TEXT[s.name];
+      if (!t) return '';
+      return '<p class="review"><em>「'+t[0]+'」</em>—— '+t[1]+'。</p>';
+    }).join('') +
+    (TIANJI.starCore && TIANJI.starCore[stars[0].name] ? '<p class="review"><em>「一句话定调」</em>—— '+TIANJI.starCore[stars[0].name]+'</p>' : '') +
+    '<p class="review"><em>综合来看</em>—— 你命宫坐 '+stars.map(s=>s.name).join('、')+
+    '，性格主线清晰，人生课题也围绕这些特质展开。'+(stars.some(s=>s.mutagen==='忌')?'命宫有化忌，容易在某件事上反复较劲，这正是你成长最快的方向。':'命宫气机顺畅，顺势而为多得助力。')+'</p>';
+  } else {
+    const opp = findOpposite(chart, ming);
+    rv.innerHTML = '<p class="review"><em>「空宫借星」</em>—— 命宫无主星，借对宫（迁移宫）'+
+      (opp.majorStars.map(s=>s.name).join('、')||'星曜')+'之力。可塑性强，人生舞台更依赖环境与机遇，选对圈子尤其重要。</p>';
+  }
+  document.getElementById('rLuck').innerHTML = '<b>你的今日签：</b>'+dailyLuck(name + dateDesc.solar);
+
+  renderPaid(chart, birthYear, pats);
+
+  document.getElementById('formCard').classList.add('hidden');
+  document.getElementById('reportCard').classList.remove('hidden');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+
+document.getElementById('againBtn').addEventListener('click', () => {
+  document.getElementById('reportCard').classList.add('hidden');
+  document.getElementById('formCard').classList.remove('hidden');
+  document.getElementById('err').classList.add('hidden');
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+</script>
+<script src="./ads.js"></script>
+</body>
+</html>
