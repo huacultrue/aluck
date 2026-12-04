@@ -72,7 +72,18 @@
       <view class="luck">{{report.luck}}</view>
     </view>
 
-    <rich-text nodes="{{report.freeHtml}}"></rich-text>
+    <rich-text nodes="{{report.freeHtml1}}"></rich-text>
+
+    <ad wx:if="{{bannerAdUnitId}}" unit-id="{{bannerAdUnitId}}" ad-type="banner" ad-theme="white" style="margin:32rpx 0"></ad>
+    <view class="ad-slot" wx:else>
+      <view class="ad-tag">广告</view>
+      <view class="ad-body">
+        <view class="ad-glyph">广告位</view>
+        <view><view class="ad-title">广告位招商</view><view class="ad-desc">命理用品 / 课程 / 书籍合作</view></view>
+      </view>
+    </view>
+
+    <rich-text nodes="{{report.freeHtml2}}"></rich-text>
 
     <view class="gate" wx:if="{{!unlocked}}">
       <view class="gate-title">详 解 章</view>

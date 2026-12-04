@@ -419,8 +419,10 @@ function summaryBlock(chart, birthYear, pats){
 
 function buildReport(chart, birthYear){
   const pats = detectPatterns(chart);
-  let free = '<div style="' + S.sec + '">一 · 十二宫详批</div>';
-  free += chart.palaces.map(p => palaceDetailCard(p, chart)).join('');
+  const palaceCards = chart.palaces.map(p => palaceDetailCard(p, chart));
+  const half = Math.ceil(palaceCards.length / 2);
+  const freeHtml1 = '<div style="' + S.sec + '">一 · 十二宫详批（上）</div>' + palaceCards.slice(0, half).join('');
+  let free = '<div style="' + S.sec + '">一 · 十二宫详批（下）</div>' + palaceCards.slice(half).join('');
   free += '<div style="' + S.sec + '">二 · 格局鉴定</div>' + patternsBlock(chart);
   free += '<div style="' + S.sec + '">三 · 四化主线</div>' + sihuaBlock(chart);
   free += '<div style="' + S.sec + '">四 · 十年大限</div>' + decadalBlock(chart, birthYear);
@@ -428,7 +430,7 @@ function buildReport(chart, birthYear){
   paid += '<div style="' + S.sec + '">六 · 感情小结</div>' + loveBlock(chart);
   paid += '<div style="' + S.sec + '">七 · 流年简批</div>' + yearlyBlock(chart);
   paid += '<div style="' + S.sec + '">八 · 总结与批语</div>' + summaryBlock(chart, birthYear, pats);
-  return { freeHtml: free, paidHtml: paid };
+  return { freeHtml1: freeHtml1, freeHtml2: free, paidHtml: paid };
 }
 
 module.exports = { buildReport, detectPatterns, STAR_TEXT, SD, palaceName, brightLabel };
