@@ -1,8 +1,8 @@
 {
   "pages": [
     "pages/index/index",
-    "pages/ziwei/ziwei",
-    "pages/xiaoliuren/xiaoliuren"
+    "pages/xiaoliuren/xiaoliuren",
+    "pages/ziwei/ziwei"
   ],
   "window": {
     "navigationBarBackgroundColor": "#f5f2eb",

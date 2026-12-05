@@ -8,13 +8,13 @@
   </view>
 
   <view class="hero">
-    <view class="eyebrow">传统命理 · 免费参考</view>
-    <view class="hero-title">看懂一张命盘，认识一次自己</view>
-    <view class="hero-text">紫微斗数排盘与小六壬速断，全部在手机本地完成。不上传生日、不需要注册，报告用大白话逐宫讲解。</view>
+    <view class="eyebrow">古法掌诀 · 一事一测</view>
+    <view class="hero-title">遇事不决，可问A幸运运</view>
+    <view class="hero-text">小六壬取当前时辰一键起课，30 秒出结果；六宫落断配吉凶与建议，问求事、财运、感情、出行都合适。</view>
     <view class="stats">
-      <view class="stat"><view class="num">12</view><view class="lab">宫逐宫详批</view></view>
-      <view class="stat"><view class="num">15</view><view class="lab">格局自动鉴定</view></view>
-      <view class="stat"><view class="num">3</view><view class="lab">年流年简批</view></view>
+      <view class="stat"><view class="num">6</view><view class="lab">宫落断</view></view>
+      <view class="stat"><view class="num">3</view><view class="lab">传起课</view></view>
+      <view class="stat"><view class="num">30</view><view class="lab">秒出结果</view></view>
       <view class="stat"><view class="num">0</view><view class="lab">次数据上传</view></view>
     </view>
   </view>
@@ -44,7 +44,7 @@
       <view class="entry-glyph">壬</view>
     </view>
     <view class="title">小六壬 · 速断吉凶</view>
-    <view class="tagline">遇事不决，可问A幸。取当前时辰一键起课，三传落宫后给出总断、分类断和行事建议。</view>
+    <view class="tagline">遇事不决，可问A幸运。取当前时辰一键起课，三传落宫后给出总断、分类断和行事建议。</view>
     <view class="entry-list">
       <view class="entry-item">当前时辰自动起课，无需填表</view>
       <view class="entry-item">六神结果配吉凶与建议</view>

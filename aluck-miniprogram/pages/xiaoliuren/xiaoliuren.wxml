@@ -1,8 +1,8 @@
 <view class="wrap">
   <view class="hero">
-    <view class="eyebrow">倪海厦掌诀 · 一事一测</view>
-    <view class="hero-title">遇事不决，可问A幸</view>
-    <view class="hero-text">小六壬取<text class="hl">当前时辰</text>起课，大安起月、月上起日、日上起时，三传落宫即出结果。心里想着要问的那件事，点一下就能断。</view>
+    <view class="eyebrow">古法掌诀 · 一事一测</view>
+    <view class="hero-title">遇事不决，可问A幸运</view>
+    <view class="hero-text">小六壬取<text class="hl">当前时辰</text>起课，心里想着要问的那件事，点一下就能断。六宫落断配吉凶与建议，30 秒出结果。</view>
     <view class="six-grid">
       <view class="six {{hitIdx===0?'hit':''}}"><view class="n">大安</view><view class="t">吉</view></view>
       <view class="six {{hitIdx===1?'hit':''}}"><view class="n">留连</view><view class="t">迟滞</view></view>
@@ -49,6 +49,6 @@
 
   <view class="footer">
     <view class="footer-brand"><view class="footer-logo">luck</view>幸运A · aluck.cn</view>
-    小六壬属传统民俗文化，仅供娱乐参考，不作人生决策依据。
+    小六壬属传统民俗文化，仅供娱乐参考，不作人生决策依据。断语为白话改写。
   </view>
 </view>
