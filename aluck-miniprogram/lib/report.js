@@ -430,7 +430,32 @@ function buildReport(chart, birthYear){
   paid += '<div style="' + S.sec + '">六 · 感情小结</div>' + loveBlock(chart);
   paid += '<div style="' + S.sec + '">七 · 流年简批</div>' + yearlyBlock(chart);
   paid += '<div style="' + S.sec + '">八 · 总结与批语</div>' + summaryBlock(chart, birthYear, pats);
+  paid += glossaryBlock();
   return { freeHtml1: freeHtml1, freeHtml2: free, paidHtml: paid };
 }
 
-module.exports = { buildReport, detectPatterns, STAR_TEXT, SD, palaceName, brightLabel };
+
+function glossaryBlock(){
+  const items = [
+    ['命宫','整张盘的核心，代表你的先天性格、底色和一生总格局。'],
+    ['身宫','后天发展重心。命宫看「生来如何」，身宫看「这辈子往哪走」。'],
+    ['主星','每宫的主要星曜（紫微、天同、武曲等14颗），决定这一宫的基本性质。'],
+    ['庙·旺·利·平·陷','星曜的亮度等级。庙最强、陷最弱；利和平要靠自己努力才出效果。'],
+    ['四化（禄权科忌）','化禄主顺遂进益，化权主掌控强势，化科主名声贵人，化忌主执念功课。落在哪个宫，哪个领域就被「通电」。'],
+    ['三方四正','命宫、财帛、官禄加对宫组成的四宫联动，看格局与整体运势的重要参考。'],
+    ['大限','十年一段的运程。每十年走一个宫位，决定这十年的主题与顺逆。'],
+    ['流年','某一年的运程。流年命宫落在哪个宫，当年的氛围和主题就跟着走。'],
+    ['格局','特定星曜组合形成的命盘特例，吉格加分、凶格提醒，都要行运配合才应验。'],
+    ['命主/身主','命主看先天禀赋，身主看后天身心，是两张个人标签。'],
+    ['五行局','水二局、金四局等，决定大限从几岁开始走，是整盘的节拍器。'],
+    ['空宫','该宫无主星，借对宫星曜来论，可塑性强但更依赖环境机遇。'],
+    ['辅弼杂曜','文昌文曲（才学）、左辅右弼（助力）、擎羊陀罗（压力）、地空地劫（消耗）等配角星。'],
+    ['虚岁','出生即1岁、过年加1岁的传统计龄；大限流年都按虚岁推算。']
+  ];
+  let html = '<div style="' + S.sec + '">九 · 术语速查</div>';
+  html += '<div style="' + S.frame + ';text-align:center;margin-bottom:14px">报告里的名词都可在此查到释义。</div>';
+  html += items.map(it => '<div style="' + S.card + '"><div style="' + S.h4 + '">' + it[0] + '</div><p style="' + S.frame + '">' + it[1] + '</p></div>').join('');
+  return html;
+}
+
+module.exports = { buildReport, detectPatterns, glossaryBlock, STAR_TEXT, SD, palaceName, brightLabel };

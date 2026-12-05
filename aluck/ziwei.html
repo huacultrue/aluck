@@ -122,6 +122,20 @@
   .summary-box .piyu-label{text-align:center;font-size:14px;color:var(--accent-ink);margin-bottom:10px;letter-spacing:3px;font-weight:700}
 
   .unlock-banner{background:#eef4ec;border:1px solid #c9d9c7;color:#2e7d32;border-radius:var(--radius-s);padding:10px 16px;font-size:14px;margin-bottom:14px;text-align:center}
+
+  .glossary{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);margin-top:32px;overflow:hidden}
+  .glossary summary{list-style:none;cursor:pointer;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:700}
+  .glossary summary::-webkit-details-marker{display:none}
+  .glossary summary::after{content:"+";font-size:20px;color:var(--accent-ink);line-height:1}
+  .glossary[open] summary::after{content:"−"}
+  .glossary-summary{padding:0 24px 18px;font-size:13px;color:var(--muted)}
+  .glossary-list{display:grid;grid-template-columns:1fr 1fr;gap:2px 28px;padding:0 24px 24px;border-top:1px solid var(--line-soft)}
+  @media(max-width:560px){.glossary-list{grid-template-columns:1fr}}
+  .g-item{padding:14px 0;border-bottom:1px dashed var(--line-soft)}
+  .g-item:last-child,.g-item:nth-last-child(2){border-bottom:none}
+  @media(max-width:560px){.g-item:last-child{border-bottom:none}}
+  .g-item dt{font-size:14px;font-weight:700;color:var(--accent-ink);margin-bottom:3px}
+  .g-item dd{font-size:13px;color:var(--muted);margin:0;line-height:1.7}
   footer{margin-top:44px;border-top:1px solid var(--line-soft);padding-top:28px;text-align:center;color:var(--muted);font-size:12px;line-height:1.9}
   footer .brand{display:inline-flex;align-items:center;gap:8px;font-family:"Songti SC","STSong",serif;letter-spacing:2px;color:var(--ink)}
   footer .brand img{width:22px;height:22px}
@@ -255,6 +269,28 @@
   </div>
 
   <div class="ad-slot" data-slot="ziwei"></div>
+
+
+  <details class="glossary" id="glossary">
+    <summary>术语速查 · 报告里的名词都是什么意思</summary>
+    <p class="glossary-summary">点击对应条目即可展开/收起；报告正文遇到的术语都可以在这里查到。</p>
+    <dl class="glossary-list">
+      <div class="g-item"><dt>命宫</dt><dd>整张盘的核心，代表你的先天性格、底色和一生总格局。</dd></div>
+      <div class="g-item"><dt>身宫</dt><dd>后天发展重心。命宫看「生来如何」，身宫看「这辈子往哪走」，两者结合才是完整的你。</dd></div>
+      <div class="g-item"><dt>主星</dt><dd>每宫的主要星曜（如紫微、天同、武曲等14颗），决定这一宫的基本性质。</dd></div>
+      <div class="g-item"><dt>庙 · 旺 · 利 · 平 · 陷</dt><dd>星曜的「亮度」等级。庙最舒服、力量最强；陷最弱、负面易放大；利和平需要靠自己努力才出效果。</dd></div>
+      <div class="g-item"><dt>四化（禄权科忌）</dt><dd>四颗带电的星：化禄主顺遂进益，化权主掌控强势，化科主名声贵人，化忌主执念功课。落在哪个宫，哪个领域就被「通电」。</dd></div>
+      <div class="g-item"><dt>三方四正</dt><dd>命宫、财帛宫、官禄宫加对宫（迁移宫）组成的四宫联动，看格局和整体运势的重要参考。</dd></div>
+      <div class="g-item"><dt>大限</dt><dd>十年一段的运程。每十年走一个宫位，决定这十年的主题是什么、顺或逆。</dd></div>
+      <div class="g-item"><dt>流年</dt><dd>某一年的运程。流年命宫落在哪个宫，当年的氛围和主题就跟着那个宫走。</dd></div>
+      <div class="g-item"><dt>格局</dt><dd>特定星曜组合形成的「命盘特例」，吉格是加分项，凶格是提醒项，都要行运配合才应验。</dd></div>
+      <div class="g-item"><dt>命主 / 身主</dt><dd>命主看先天禀赋倾向，身主看后天身体与精神状态，是两张「个人标签」。</dd></div>
+      <div class="g-item"><dt>五行局</dt><dd>水二局、金四局等，决定大限从几岁开始走，是整盘的「节拍器」。</dd></div>
+      <div class="g-item"><dt>空宫</dt><dd>该宫没有主星，借对宫星曜来论，可塑性强但更依赖环境与机遇。</dd></div>
+      <div class="g-item"><dt>辅弼杂曜</dt><dd>文昌文曲（才学）、左辅右弼（助力）、擎羊陀罗（压力拖延）、地空地劫（消耗落空）等配角星，给主星加分或减分。</dd></div>
+      <div class="g-item"><dt>虚岁</dt><dd>出生即 1 岁、过年加 1 岁的传统计龄方式；紫微的大限、流年都按虚岁推算。</dd></div>
+    </dl>
+  </details>
 
   <footer>
     <span class="brand"><img src="./assets/luck.svg" alt="luck"> 幸运A · aluck.cn</span><br>
