@@ -20,11 +20,11 @@ page {
 .brand-copy .domain { font-size: 20rpx; color: #736b60; }
 
 /* 首页 hero */
-.hero { padding: 48rpx 0 40rpx; }
-.eyebrow { display: flex; align-items: center; gap: 16rpx; font-size: 24rpx; color: #8e3421; font-weight: 600; }
+.hero { padding: 48rpx 0 40rpx; text-align: center; }
+.eyebrow { display: flex; align-items: center; justify-content: center; gap: 16rpx; font-size: 24rpx; color: #8e3421; font-weight: 600; }
 .eyebrow::before { content: ""; width: 44rpx; height: 4rpx; background: #b5442b; }
-.hero-title { font-size: 60rpx; font-weight: 700; line-height: 1.25; margin: 20rpx 0 16rpx; letter-spacing: 2rpx; }
-.hero-text { font-size: 28rpx; color: #383632; }
+.hero-title { font-size: 60rpx; font-weight: 700; line-height: 1.25; margin: 20rpx auto 16rpx; letter-spacing: 2rpx; }
+.hero-text { font-size: 28rpx; color: #383632; max-width: 620rpx; margin: 0 auto; }
 .hero-text .hl { color: #8e3421; font-weight: 600; }
 
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16rpx; margin-top: 40rpx; }
@@ -124,3 +124,5 @@ page {
 .ad-glyph { width: 80rpx; height: 80rpx; border-radius: 16rpx; background: #faf7f0; color: #9d7326; display: flex; align-items: center; justify-content: center; font-size: 34rpx; }
 .ad-title { font-size: 28rpx; font-weight: 600; }
 .ad-desc { font-size: 24rpx; color: #736b60; }
+
+.mark { color: #8e3421; box-shadow: inset 0 -0.28em 0 rgba(181,68,43,.14); padding: 0 2rpx; }

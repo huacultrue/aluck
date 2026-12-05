@@ -9,7 +9,7 @@
 
   <view class="hero">
     <view class="eyebrow">古法掌诀 · 一事一测</view>
-    <view class="hero-title">遇事不决，可问A幸运运</view>
+    <view class="hero-title">遇事不决，可问<text class="mark">A幸</text></view>
     <view class="hero-text">小六壬取当前时辰一键起课，30 秒出结果；六宫落断配吉凶与建议，问求事、财运、感情、出行都合适。</view>
     <view class="stats">
       <view class="stat"><view class="num">6</view><view class="lab">宫落断</view></view>
@@ -44,7 +44,7 @@
       <view class="entry-glyph">壬</view>
     </view>
     <view class="title">小六壬 · 速断吉凶</view>
-    <view class="tagline">遇事不决，可问A幸运。取当前时辰一键起课，三传落宫后给出总断、分类断和行事建议。</view>
+    <view class="tagline">遇事不决，可问A幸。取当前时辰一键起课，三传落宫后给出总断、分类断和行事建议。</view>
     <view class="entry-list">
       <view class="entry-item">当前时辰自动起课，无需填表</view>
       <view class="entry-item">六神结果配吉凶与建议</view>

@@ -31,15 +31,16 @@
   .nav-links a:hover{color:var(--ink);background:var(--panel-soft)}
   .nav-links a.active{color:var(--paper);background:var(--ink)}
 
-  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:72px 0 64px}
-  .eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--accent-ink);font-weight:600}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;padding:64px 0 56px}
+  .eyebrow{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;color:var(--accent-ink);font-weight:600}
   .eyebrow::before{content:"";width:28px;height:2px;background:var(--accent)}
-  h1{font-family:"Songti SC","STSong",serif;font-size:clamp(36px,5vw,54px);line-height:1.2;letter-spacing:1px;margin:16px 0 20px}
-  .hero p{font-size:16px;color:var(--ink-2);max-width:560px}
-  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  h1{font-family:"Songti SC","STSong",serif;font-size:clamp(38px,5.4vw,56px);line-height:1.2;letter-spacing:1px;margin:18px 0 20px;text-align:center}
+  .hero p{font-size:16px;color:var(--ink-2);max-width:560px;text-align:center;margin:0 auto}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;justify-content:center}
   .btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);text-decoration:none;border:none;cursor:pointer;padding:13px 26px;border-radius:999px;font-size:15px;font-weight:600;font-family:inherit}
   .btn:hover{background:#2c2a26}
   .btn-outline{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+  .mark{padding:0 2px;color:var(--accent-ink);box-shadow:inset 0 -0.32em 0 rgba(181,68,43,.16)}
   .btn-outline:hover{background:var(--ink);color:var(--paper)}
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius-s);overflow:hidden;margin-top:40px}
   .stat{background:var(--panel);padding:16px 18px}
@@ -120,7 +121,7 @@
   <section class="hero">
     <div>
       <div class="eyebrow">古法掌诀 · 一事一测</div>
-      <h1>遇事不决，<br>可问A幸运</h1>
+      <h1>遇事不决，<br>可问<span class="mark">A幸</span></h1>
       <p>小六壬取当前时辰一键起课，30 秒出结果；六宫落断配吉凶与建议，问求事、财运、感情、出行都合适。</p>
       <div class="hero-actions">
         <a class="btn" href="./xiaoliuren.html">立即起课</a>
@@ -150,7 +151,7 @@
         <h3>小六壬 · 速断吉凶</h3>
         <p>古法掌诀，取当前时辰一键起课。三传落宫后给出总断、分类断和行事建议，30 秒出结果。</p>
         <ul>
-          <li>遇事不决，可问A幸运</li>
+          <li>遇事不决，可问A幸</li>
           <li>当前时辰自动起课，无需填表</li>
           <li>六神结果配吉凶与建议</li>
           <li>一事一问，口诀过程全程展示</li>
