@@ -1,7 +1,60 @@
 <view class="wrap">
-  <view class="center" style="margin:40rpx 0 56rpx">
-    <view class="tagline">aluck.cn · <b>一个幸运，从看懂自己开始</b></view>
+  <view class="brand-row">
+    <view class="logo">luck</view>
+    <view class="brand-copy">
+      <view class="name">幸运A</view>
+      <view class="domain">aluck.cn</view>
+    </view>
   </view>
+
+  <view class="hero">
+    <view class="eyebrow">传统命理 · 免费参考</view>
+    <view class="hero-title">看懂一张命盘，认识一次自己</view>
+    <view class="hero-text">紫微斗数排盘与小六壬速断，全部在手机本地完成。不上传生日、不需要注册，报告用大白话逐宫讲解。</view>
+    <view class="stats">
+      <view class="stat"><view class="num">12</view><view class="lab">宫逐宫详批</view></view>
+      <view class="stat"><view class="num">15</view><view class="lab">格局自动鉴定</view></view>
+      <view class="stat"><view class="num">3</view><view class="lab">年流年简批</view></view>
+      <view class="stat"><view class="num">0</view><view class="lab">次数据上传</view></view>
+    </view>
+  </view>
+
+  <navigator url="/pages/ziwei/ziwei" class="card entry" hover-class="none">
+    <view class="entry-top">
+      <view class="entry-no">01</view>
+      <view class="entry-glyph">紫</view>
+    </view>
+    <view class="title">紫微斗数 · 命盘详解</view>
+    <view class="tagline">输入生辰自动排盘，从命宫到父母宫逐宫讲透。每颗主星带亮度、四化与白话批注，再给你格局、大限与三年流年。</view>
+    <view class="entry-list">
+      <view class="entry-item">十二宫详批：优势与短板并列</view>
+      <view class="entry-item">格局鉴定：吉格加分，凶格提示</view>
+      <view class="entry-item">四化主线：禄权科忌各自落点</view>
+      <view class="entry-item">总结批语：一段话定调一生大势</view>
+    </view>
+    <view class="entry-foot">
+      <view class="entry-free">免费 · 详解章看广告解锁</view>
+      <view class="entry-go">进入 →</view>
+    </view>
+  </navigator>
+
+  <navigator url="/pages/xiaoliuren/xiaoliuren" class="card entry" hover-class="none">
+    <view class="entry-top">
+      <view class="entry-no">02</view>
+      <view class="entry-glyph">壬</view>
+    </view>
+    <view class="title">小六壬 · 速断吉凶</view>
+    <view class="tagline">遇事不决，可问A幸。取当前时辰一键起课，三传落宫后给出总断、分类断和行事建议。</view>
+    <view class="entry-list">
+      <view class="entry-item">当前时辰自动起课，无需填表</view>
+      <view class="entry-item">六神结果配吉凶与建议</view>
+      <view class="entry-item">一事一问，口诀过程全程展示</view>
+    </view>
+    <view class="entry-foot">
+      <view class="entry-free">免费 · 一事一测</view>
+      <view class="entry-go">进入 →</view>
+    </view>
+  </navigator>
 
   <view class="ad-slot">
     <view class="ad-tag">广告</view>
@@ -14,25 +67,26 @@
     </view>
   </view>
 
-  <navigator url="/pages/ziwei/ziwei" class="card" hover-class="none">
-    <view style="font-size:64rpx;color:#8a6508;margin-bottom:16rpx">紫</view>
-    <view class="title" style="font-size:38rpx">紫微斗数 · 命盘详解</view>
-    <view class="tagline" style="margin:12rpx 0 20rpx">输入生辰自动排盘：十二宫逐宫详批、格局鉴定、四化主线、十年大限、适合与避坑、感情小结、流年简批、总结批语。</view>
-    <view style="display:flex;justify-content:space-between;align-items:center">
-      <view class="badge">免费 · 详解章看广告解锁</view>
-      <view style="font-size:28rpx;letter-spacing:4rpx">进入 →</view>
+  <view class="steps">
+    <view class="step">
+      <view class="step-no">Step 1</view>
+      <view class="step-title">填生辰</view>
+      <view class="step-text">阳历或农历、精确到时辰，都可以自动换算。</view>
     </view>
-  </navigator>
-
-  <navigator url="/pages/xiaoliuren/xiaoliuren" class="card" hover-class="none">
-    <view style="font-size:64rpx;color:#8a6508;margin-bottom:16rpx">壬</view>
-    <view class="title" style="font-size:38rpx">小六壬 · 速断吉凶</view>
-    <view class="tagline" style="margin:12rpx 0 20rpx">倪海厦所传掌诀：大安起月、月上起日、日上起时，三传落宫定吉凶。取当前时辰一键起课。</view>
-    <view style="display:flex;justify-content:space-between;align-items:center">
-      <view class="badge">免费</view>
-      <view style="font-size:28rpx;letter-spacing:4rpx">进入 →</view>
+    <view class="step">
+      <view class="step-no">Step 2</view>
+      <view class="step-title">看命盘</view>
+      <view class="step-text">星曜落宫、庙旺利陷、四化路径自动生成。</view>
     </view>
-  </navigator>
+    <view class="step">
+      <view class="step-no">Step 3</view>
+      <view class="step-title">读白话</view>
+      <view class="step-text">每个术语都翻译成大白话，看懂就能用。</view>
+    </view>
+  </view>
 
-  <view class="footer">幸 运 A · aluck.cn\n传统民俗文化，仅供娱乐参考，不作人生决策依据。</view>
+  <view class="footer">
+    <view class="footer-brand"><view class="footer-logo">luck</view>幸运A · aluck.cn</view>
+    传统民俗文化，仅供娱乐参考，不作人生决策依据。
+  </view>
 </view>

@@ -1,5 +1,10 @@
 <view class="wrap">
   <block wx:if="{{!report}}">
+    <view class="hero" style="padding:32rpx 0 24rpx">
+      <view class="eyebrow">全盘细看 · 免费排盘</view>
+      <view class="hero-title" style="font-size:48rpx">紫微斗数 · 命盘详解</view>
+      <view class="hero-text">输入生辰自动排盘，十二宫逐宫详批、格局、四化、大限全部免费，详解章看广告解锁。</view>
+    </view>
     <view class="card">
       <view class="row">
         <view class="field">
@@ -53,17 +58,20 @@
       <button class="btn" bindtap="onSubmit">开 始 排 盘</button>
       <view class="err" wx:if="{{err}}">{{err}}</view>
     </view>
-    <view class="footer">输入生辰后生成完整命盘解读\n传统民俗文化，仅供娱乐参考。</view>
+    <view class="footer">
+  <view class="footer-brand"><view class="footer-logo">luck</view>幸运A · aluck.cn</view>
+  输入生辰后生成完整命盘解读；传统民俗文化，仅供娱乐参考。
+</view>
   </block>
 
   <block wx:else>
     <view class="card">
-      <view class="center title" style="font-size:40rpx">你的紫微命盘</view>
-      <view class="center tagline">{{report.sub}}</view>
+      <view class="report-title">你的紫微命盘</view>
+      <view class="center tagline muted">{{report.sub}}</view>
       <view class="badges">
         <view class="badge" wx:for="{{report.badges}}" wx:key="*this">{{item}}</view>
       </view>
-      <view class="center" style="font-size:24rpx;color:#8a6508;letter-spacing:6rpx;margin-top:32rpx">命 宫 主 星</view>
+      <view class="ming-title">命 宫 主 星</view>
       <view class="ming-stars" wx:if="{{!report.emptyMing}}">
         <block wx:for="{{report.mingStars}}" wx:key="name">{{item.name}}<text class="br" wx:if="{{item.br}}">·{{item.br}}</text><text class="mut" wx:if="{{item.mut}}">({{item.mut}})</text>　</block>
       </view>
@@ -101,6 +109,9 @@
     </view>
 
     <button class="btn btn-outline" bindtap="onReset" style="margin-top:32rpx">重 新 测 算</button>
-    <view class="footer">传统民俗文化，仅供娱乐参考，不作人生决策依据。\n部分星曜断语引自紫微斗数开源解读数据集 v4.0（CC BY 4.0）。</view>
+    <view class="footer">
+  <view class="footer-brand"><view class="footer-logo">luck</view>幸运A · aluck.cn</view>
+  传统民俗文化，仅供娱乐参考，不作人生决策依据；部分星曜断语引自紫微斗数开源解读数据集 v4.0（CC BY 4.0）。
+</view>
   </block>
 </view>

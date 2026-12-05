@@ -1,33 +1,54 @@
 <view class="wrap">
-  <view class="card center">
-    <view style="font-size:44rpx;letter-spacing:2rpx">{{solarText}}</view>
-    <view class="tagline" style="margin-top:8rpx">{{lunarText}}</view>
-    <view style="font-size:22rpx;color:#6b6255;margin-top:14rpx">起课取当前时辰，心念专一、一事一问</view>
+  <view class="hero">
+    <view class="eyebrow">倪海厦掌诀 · 一事一测</view>
+    <view class="hero-title">遇事不决，可问A幸</view>
+    <view class="hero-text">小六壬取<text class="hl">当前时辰</text>起课，大安起月、月上起日、日上起时，三传落宫即出结果。心里想着要问的那件事，点一下就能断。</view>
+    <view class="six-grid">
+      <view class="six {{hitIdx===0?'hit':''}}"><view class="n">大安</view><view class="t">吉</view></view>
+      <view class="six {{hitIdx===1?'hit':''}}"><view class="n">留连</view><view class="t">迟滞</view></view>
+      <view class="six {{hitIdx===2?'hit':''}}"><view class="n">速喜</view><view class="t">吉</view></view>
+      <view class="six {{hitIdx===3?'hit':''}}"><view class="n">赤口</view><view class="t">凶</view></view>
+      <view class="six {{hitIdx===4?'hit':''}}"><view class="n">小安</view><view class="t">平吉</view></view>
+      <view class="six {{hitIdx===5?'hit':''}}"><view class="n">空亡</view><view class="t">凶</view></view>
+    </view>
+  </view>
+
+  <view class="now-card">
+    <view class="now-label">起课时间 · 自动读取</view>
+    <view class="now-solar">{{solarText}}</view>
+    <view class="now-lunar">{{lunarText}}</view>
+    <view class="now-hint">心念专一，一事一问；点击起课后结果即时生成</view>
     <button class="btn" bindtap="onCast">起 课 断 事</button>
   </view>
 
-  <view class="result-card" wx:if="{{result}}" style="border:4rpx solid #b8860b;border-radius:28rpx;background:#fffaf0;padding:44rpx;text-align:center">
-    <view style="font-size:96rpx;color:#8a6508;line-height:1.2">{{result.name}}</view>
-    <view class="badge {{result.cls==='ji'?'':result.cls==='xiong'?'':''}}" style="background:{{result.cls==='ji'?'#e3f2e3':result.cls==='xiong'?'#fbe9e7':'#efe7d6'}};color:{{result.cls==='ji'?'#2e7d32':result.cls==='xiong'?'#b03a2e':'#8a6508'}};margin:14rpx 0 24rpx">{{result.tag}}</view>
-    <view style="font-size:24rpx;color:#6b6255;background:#faf6ee;border:2rpx dashed #e6dcc8;border-radius:16rpx;padding:16rpx 20rpx;margin-bottom:26rpx;text-align:left">{{result.process}}</view>
-    <view style="text-align:left;margin-bottom:22rpx">
-      <view style="font-size:28rpx;color:#8a6508;font-weight:600;margin-bottom:6rpx">总断</view>
-      <view style="font-size:28rpx;line-height:1.8">{{result.general}}</view>
+  <view class="result-card" wx:if="{{result}}">
+    <view class="result-glyph">{{result.name}}</view>
+    <view class="result-tag tag-{{result.cls}}">{{result.tag}}</view>
+    <view class="process">{{result.process}}</view>
+    <view class="r-block">
+      <view class="r-block-t">总断</view>
+      <view class="r-item">{{result.general}}</view>
     </view>
-    <view style="text-align:left;margin-bottom:22rpx">
-      <view style="font-size:28rpx;color:#8a6508;font-weight:600;margin-bottom:6rpx">分类断</view>
-      <view style="font-size:28rpx;line-height:1.9" wx:for="{{result.items}}" wx:key="*this">{{item}}</view>
+    <view class="r-block">
+      <view class="r-block-t">分类断</view>
+      <view class="r-item" wx:for="{{result.items}}" wx:key="*this">{{item}}</view>
     </view>
-    <view style="text-align:left;border-top:2rpx dashed #e6dcc8;padding-top:22rpx;font-size:30rpx;line-height:1.9">行事建议：{{result.advice}}</view>
+    <view class="advice">行事建议：{{result.advice}}</view>
   </view>
 
   <view class="ad-slot" wx:if="{{result}}">
     <view class="ad-tag">广告</view>
     <view class="ad-body">
       <view class="ad-glyph">广告位</view>
-      <view><view class="ad-title">广告位招商</view><view class="ad-desc">命理用品 / 课程 / 书籍合作</view></view>
+      <view>
+        <view class="ad-title">广告位招商</view>
+        <view class="ad-desc">命理用品 / 课程 / 书籍合作</view>
+      </view>
     </view>
   </view>
 
-  <view class="footer">小六壬属传统民俗文化，仅供娱乐参考，不作人生决策依据。</view>
+  <view class="footer">
+    <view class="footer-brand"><view class="footer-logo">luck</view>幸运A · aluck.cn</view>
+    小六壬属传统民俗文化，仅供娱乐参考，不作人生决策依据。
+  </view>
 </view>

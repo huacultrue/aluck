@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" role="img" aria-label="小六壬掌诀">
+  <rect width="420" height="420" fill="#fffdf8"/>
+  <circle cx="210" cy="210" r="128" fill="none" stroke="#151515" stroke-width="2"/>
+  <path d="M210 82a128 128 0 0 1 110.85 192" fill="none" stroke="#b5442b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M320.85 274l-4 18M320.85 274l18-4" stroke="#b5442b" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g font-family="Songti SC, STSong, serif" font-size="20" fill="#151515" text-anchor="middle">
+    <circle cx="210" cy="82" r="36" fill="#fffdf8" stroke="#151515"/><text x="210" y="89">大安</text>
+    <circle cx="321" cy="166" r="36" fill="#fffdf8" stroke="#151515"/><text x="321" y="173">留连</text>
+    <circle cx="321" cy="254" r="36" fill="#fffdf8" stroke="#151515"/><text x="321" y="261">速喜</text>
+    <circle cx="210" cy="338" r="36" fill="#fffdf8" stroke="#151515"/><text x="210" y="345">赤口</text>
+    <circle cx="99" cy="254" r="36" fill="#fffdf8" stroke="#151515"/><text x="99" y="261">小安</text>
+    <circle cx="99" cy="166" r="36" fill="#fffdf8" stroke="#151515"/><text x="99" y="173">空亡</text>
+  </g>
+  <g font-family="PingFang SC, sans-serif" font-size="13" fill="#736b60" text-anchor="middle">
+    <text x="210" y="144">顺时针起数</text>
+    <text x="210" y="286">月 · 日 · 时三传</text>
+  </g>
+</svg>

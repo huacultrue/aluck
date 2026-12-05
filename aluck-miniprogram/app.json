@@ -5,10 +5,10 @@
     "pages/xiaoliuren/xiaoliuren"
   ],
   "window": {
-    "navigationBarBackgroundColor": "#faf6ee",
+    "navigationBarBackgroundColor": "#f5f2eb",
     "navigationBarTitleText": "幸运A",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#faf6ee"
+    "backgroundColor": "#f5f2eb"
   },
   "sitemapLocation": "sitemap.json",
   "style": "v2"

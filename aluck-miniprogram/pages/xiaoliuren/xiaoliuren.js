@@ -56,7 +56,7 @@ function parseLunarMD(str){
 function hourNumOf(h){ return Math.floor(((h + 1) % 24) / 2) + 1; }
 
 Page({
-  data: { solarText: '——', lunarText: '——', result: null },
+  data: { solarText: '——', lunarText: '——', result: null, hitIdx: -1 },
   timer: null,
   onShow() { this.refresh(); this.timer = setInterval(() => this.refresh(), 30000); },
   onHide() { clearInterval(this.timer); },
@@ -86,6 +86,7 @@ Page({
     const i3 = (i2 + hourNum - 1) % 6;
     const g = SIX[i3];
     this.setData({
+      hitIdx: i3,
       result: {
         name: g.name, tag: g.tag, cls: g.cls,
         process: '农历' + MONTH_NAMES[month-1] + dayName(day) + '　' + HOUR_NAMES[hourNum] + '时：'

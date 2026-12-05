@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-label="紫微命盘图">
+  <rect width="520" height="520" fill="#fffdf8"/>
+  <g stroke="#d9d2c2" stroke-width="1">
+    <rect x="35" y="35" width="450" height="450"/>
+    <rect x="95" y="35" width="330" height="450"/>
+    <rect x="95" y="95" width="330" height="330"/>
+    <line x1="35" y1="185" x2="95" y2="185"/><line x1="425" y1="185" x2="485" y2="185"/>
+    <line x1="35" y1="335" x2="95" y2="335"/><line x1="425" y1="335" x2="485" y2="335"/>
+    <line x1="185" y1="35" x2="185" y2="95"/><line x1="185" y1="425" x2="185" y2="485"/>
+    <line x1="335" y1="35" x2="335" y2="95"/><line x1="335" y1="425" x2="335" y2="485"/>
+  </g>
+  <g fill="#5d564c" font-family="Songti SC, STSong, serif" font-size="18">
+    <text x="57" y="70">巳</text><text x="255" y="70">午</text><text x="450" y="70">未</text>
+    <text x="450" y="120">申</text><text x="450" y="270">酉</text><text x="450" y="420">戌</text>
+    <text x="355" y="470">亥</text><text x="255" y="470">子</text><text x="57" y="470">丑</text>
+    <text x="57" y="420">寅</text><text x="57" y="270">卯</text><text x="57" y="120">辰</text>
+  </g>
+  <g fill="none" stroke="#151515" stroke-width="2">
+    <circle cx="260" cy="260" r="118"/><circle cx="260" cy="260" r="82"/>
+  </g>
+  <g stroke="#151515" stroke-width="1" stroke-dasharray="5 7">
+    <path d="M260 142v236M142 260h236M176 176l168 168M344 176L176 344"/>
+  </g>
+  <g fill="#151515">
+    <circle cx="260" cy="260" r="7"/><circle cx="342" cy="260" r="5"/><circle cx="260" cy="342" r="4"/><circle cx="178" cy="260" r="4"/><circle cx="260" cy="178" r="5"/>
+  </g>
+  <g fill="#c24127">
+    <circle cx="342" cy="260" r="3"/><circle cx="260" cy="178" r="3"/>
+  </g>
+</svg>

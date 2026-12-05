@@ -4,143 +4,162 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>幸运A · 紫微斗数命盘</title>
+<link rel="icon" href="./assets/luck.svg" type="image/svg+xml">
 <script src="./iztro.min.js"></script>
 <script src="./knowledge.js"></script>
 <style>
   :root{
-    --paper:#faf6ee; --ink:#2b2620; --ink-soft:#6b6255;
-    --gold:#b8860b; --gold-deep:#8a6508; --line:#e6dcc8;
-    --card:#fffdf8; --lock-bg:#efe7d6;
+    --paper:#f5f2eb; --panel:#fffdf8; --panel-soft:#faf7f0;
+    --ink:#151515; --ink-2:#383632; --muted:#736b60;
+    --line:#ded6c6; --line-soft:#e8e1d3; --accent:#b5442b; --accent-ink:#8e3421; --gold:#9d7326;
+    --radius:16px; --radius-s:10px;
+    --shadow:0 1px 2px rgba(21,21,21,.04), 0 10px 30px rgba(21,21,21,.05);
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  body{background:var(--paper);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:720px;margin:0 auto;padding:48px 20px 80px}
-  header{display:flex;align-items:center;gap:14px;margin-bottom:8px}
-  .seal{width:52px;height:52px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;border-radius:6px;font-family:"Songti SC","STSong",serif;font-size:30px;font-weight:700}
-  h1{font-family:"Songti SC","STSong",serif;font-size:30px;letter-spacing:2px;font-weight:700}
-  .tagline{color:var(--ink-soft);font-size:14px;margin-bottom:36px}
-  .tagline b{color:var(--gold-deep)}
-  .topnav{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:-48px -20px 36px;padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
-  .nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Songti SC","STSong",serif;font-size:19px;letter-spacing:2px;font-weight:700}
-  .nav-seal{width:32px;height:32px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;border-radius:6px;font-size:18px}
-  .nav-links{display:flex;gap:6px}
-  .nav-links a{font-size:14px;color:var(--ink-soft);text-decoration:none;padding:6px 14px;border-radius:18px;transition:all .15s}
-  .nav-links a:hover{color:var(--ink);background:var(--lock-bg)}
-  .nav-links a.active{background:var(--ink);color:var(--paper)}
-  .page-head{margin-bottom:28px}
-  .page-head h1{font-family:"Songti SC","STSong",serif;font-size:26px;letter-spacing:2px;margin-bottom:6px}
+  body{background:var(--paper);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+  .wrap{width:min(780px,calc(100% - 40px));margin:0 auto;padding:32px 0 64px}
 
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;margin-bottom:24px}
-  .form-row{display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .topnav{position:sticky;top:0;z-index:50;background:rgba(245,242,235,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+  .nav-inner{width:min(780px,calc(100% - 40px));margin:0 auto;height:68px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand img{width:38px;height:38px;border-radius:10px;display:block}
+  .brand-copy{display:flex;flex-direction:column;line-height:1.2}
+  .brand-copy strong{font-family:"Songti SC","STSong",serif;font-size:18px}
+  .brand-copy span{font-size:11px;color:var(--muted)}
+  .nav-links{display:flex;gap:8px}
+  .nav-links a{text-decoration:none;font-size:14px;color:var(--muted);padding:8px 16px;border-radius:999px}
+  .nav-links a:hover{color:var(--ink);background:var(--panel-soft)}
+  .nav-links a.active{color:var(--paper);background:var(--ink)}
+  .page-head{padding:44px 0 28px}
+  .page-head .eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--accent-ink);font-weight:600}
+  .page-head .eyebrow::before{content:"";width:28px;height:2px;background:var(--accent)}
+  .page-head h1{font-family:"Songti SC","STSong",serif;font-size:clamp(30px,4.6vw,40px);letter-spacing:1px;margin:12px 0 10px}
+  .tagline{color:var(--ink-2);font-size:15px;max-width:640px}
+  .tagline b{color:var(--accent-ink)}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;margin-bottom:24px;box-shadow:var(--shadow)}
+  .form-row{display:flex;gap:14px;margin-bottom:16px;flex-wrap:wrap}
   .field{flex:1;min-width:180px}
-  label{display:block;font-size:13px;color:var(--ink-soft);margin-bottom:6px}
-  input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#fff;color:var(--ink);outline:none}
-  input:focus,select:focus{border-color:var(--gold)}
-  .btn{display:inline-block;background:var(--ink);color:var(--paper);border:none;cursor:pointer;padding:12px 32px;border-radius:8px;font-size:16px;letter-spacing:4px;margin-top:8px;font-family:inherit;transition:background .2s}
-  .btn:hover{background:#443c32}
-  .btn-full{width:100%}
-  .btn-outline{background:transparent;color:var(--ink);border:1px solid var(--ink);padding:11px 24px;font-size:14px}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}
+  input,select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:var(--radius-s);font-size:15px;background:#fff;color:var(--ink);outline:none;font-family:inherit}
+  input:focus,select:focus{border-color:var(--accent)}
+  .btn{display:inline-block;background:var(--ink);color:var(--paper);border:none;cursor:pointer;padding:14px 32px;border-radius:999px;font-size:15px;letter-spacing:4px;margin-top:10px;font-family:inherit;font-weight:600}
+  .btn:hover{background:#2c2a26}
+  .btn-full{display:block;width:100%}
+  .btn-outline{background:transparent;color:var(--ink);border:1px solid var(--ink)}
   .btn-outline:hover{background:var(--ink);color:var(--paper)}
-  .seg{display:flex;background:var(--lock-bg);border-radius:8px;padding:3px}
-  .seg button{flex:1;border:none;background:transparent;padding:8px;border-radius:6px;font-size:14px;color:var(--ink-soft);cursor:pointer;font-family:inherit;transition:all .15s}
-  .seg button.active{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .seg{display:flex;background:var(--panel-soft);border:1px solid var(--line-soft);border-radius:999px;padding:4px}
+  .seg button{flex:1;border:none;background:transparent;padding:9px;border-radius:999px;font-size:14px;color:var(--muted);cursor:pointer;font-family:inherit}
+  .seg button.active{background:#fff;color:var(--ink);font-weight:600;border:1px solid var(--line)}
   .lunar-row{display:flex;gap:8px}
-  .lunar-row select{padding:9px 6px;font-size:14px}
+  .lunar-row select{padding:10px 6px;font-size:14px}
   .leap-check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink)}
   .leap-check input{width:auto}
-  .pay-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
   .hidden{display:none !important}
-  .err{color:#b03a2e;font-size:14px;margin-top:10px}
+  .err{color:var(--accent-ink);font-size:14px;margin-top:12px}
 
-  .report-head{text-align:center;margin-bottom:24px}
-  .report-head h2{font-family:"Songti SC","STSong",serif;font-size:24px;margin-bottom:6px}
-  .report-head .sub{color:var(--ink-soft);font-size:14px}
-  .badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
-  .badge{background:var(--lock-bg);border:1px solid var(--line);border-radius:20px;padding:4px 14px;font-size:13px;color:var(--ink-soft)}
+  .report-head{text-align:center;margin-bottom:28px}
+  .report-head h2{font-family:"Songti SC","STSong",serif;font-size:28px;margin-bottom:8px}
+  .report-head .sub{color:var(--muted);font-size:14px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+  .badge{background:var(--panel-soft);border:1px solid var(--line-soft);border-radius:999px;padding:5px 15px;font-size:13px;color:var(--muted)}
   .badge b{color:var(--ink)}
-  .ming-title{font-size:13px;color:var(--gold-deep);letter-spacing:3px;margin-bottom:6px;text-align:center}
-  .ming-stars{text-align:center;font-family:"Songti SC","STSong",serif;font-size:22px;letter-spacing:2px;margin-bottom:20px}
-  .ming-stars .mut{color:#b03a2e;font-size:14px}
-  .ming-stars .br{color:var(--ink-soft);font-size:14px}
-  .review{font-size:15px;color:var(--ink);margin-bottom:8px}
-  .review + .review{margin-top:10px}
-  .review em{font-style:normal;color:var(--gold-deep);font-weight:600}
-  .luck-line{margin-top:20px;padding:14px 18px;background:var(--lock-bg);border-radius:8px;font-size:14px;color:var(--ink-soft);text-align:center}
-  .luck-line b{color:var(--gold-deep)}
+  .ming-title{font-size:13px;color:var(--accent-ink);letter-spacing:3px;margin-bottom:8px;text-align:center;font-weight:700}
+  .ming-stars{text-align:center;font-family:"Songti SC","STSong",serif;font-size:26px;letter-spacing:2px;margin-bottom:20px}
+  .ming-stars .mut{color:var(--accent-ink);font-size:15px}
+  .ming-stars .br{color:var(--muted);font-size:15px}
+  .review{font-size:15px;color:var(--ink-2);margin-bottom:10px}
+  .review + .review{margin-top:12px}
+  .review em{font-style:normal;color:var(--accent-ink);font-weight:700}
+  .luck-line{margin-top:20px;padding:14px 18px;background:var(--panel-soft);border:1px dashed var(--line);border-radius:var(--radius-s);font-size:14px;color:var(--muted);text-align:center}
+  .luck-line b{color:var(--accent-ink)}
 
-  .paid{position:relative;margin-top:28px}
-  .paid-title{font-size:15px;letter-spacing:3px;color:var(--gold-deep);margin-bottom:14px;text-align:center}
-  .blur-box{filter:blur(10px);pointer-events:none;user-select:none;opacity:.7}
-  .sec-title{font-family:"Songti SC","STSong",serif;font-size:18px;letter-spacing:3px;color:var(--gold-deep);margin:30px 0 14px;text-align:center}
+  .paid{margin-top:32px}
+  .paid-title{font-size:14px;letter-spacing:4px;color:var(--accent-ink);margin-bottom:18px;text-align:center;font-weight:700}
+  .sec-title{font-family:"Songti SC","STSong",serif;font-size:24px;letter-spacing:2px;color:var(--ink);margin:36px 0 16px;text-align:center}
   .sec-title:first-child{margin-top:0}
-  .pd{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px;background:#fff}
-  .pd h4{font-size:15px;margin-bottom:4px}
-  .pd h4 small{font-size:12px;color:var(--ink-soft);font-weight:400;margin-left:6px}
-  .pd .chips{margin:6px 0 8px}
-  .pd p{font-size:14px;color:var(--ink);margin:0 0 6px}
-  .pd p.frame{color:var(--ink-soft);font-size:13px;margin-bottom:6px}
-  .pd p.pros{color:#2e7d32;font-size:13px;background:#f1f8f1;border-radius:6px;padding:6px 10px}
-  .pd p.cons{color:#b0562e;font-size:13px;background:#fdf3ec;border-radius:6px;padding:6px 10px}
-  .pd p.note{background:#faf6ee;border-left:3px solid var(--gold);padding:8px 12px;border-radius:0 6px 6px 0;font-size:13px;color:var(--ink-soft);margin:8px 0 0}
-  .mine{font-size:13px;color:var(--ink-soft);background:#f6f2e8;border-radius:4px;padding:2px 8px;display:inline-block;margin-top:4px}
-  .star-chip{display:inline-block;background:var(--lock-bg);border-radius:4px;padding:0 6px;margin:1px 2px;font-size:12px}
-  .mut{color:#b03a2e}
-  .key-tag{background:var(--gold);color:#fff;border-radius:4px;font-size:11px;padding:0 6px;margin-left:6px;vertical-align:2px}
-  .dec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  @media(max-width:560px){.dec-grid{grid-template-columns:1fr}}
-  .dec{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
-  .dec.current{border-color:var(--gold);background:#fffaf0;box-shadow:0 0 0 1px var(--gold)}
-  .dec .d-range{font-size:14px;font-weight:600;margin-bottom:2px}
-  .dec .d-pal{font-size:12px;color:var(--ink-soft);font-weight:400;margin-left:6px}
-  .dec .d-line{font-size:12px;color:var(--ink-soft);margin-top:4px}
-  .now-tag{background:var(--gold);color:#fff;border-radius:4px;font-size:11px;padding:0 6px;margin-left:6px;vertical-align:2px}
-  .dec .chips{margin:4px 0 0}
-  .synth{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:12px 16px;margin-bottom:12px;background:#fff}
-  .synth h4{font-size:14px;color:var(--gold-deep);margin-bottom:6px}
-  .synth p{font-size:14px;margin:0 0 4px}
-  .synth p:last-child{margin-bottom:0}
+  .pd{border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:14px;background:var(--panel);box-shadow:var(--shadow)}
+  .pd h4{font-size:16px;margin-bottom:6px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+  .pd h4 small{font-size:12px;color:var(--muted);font-weight:400}
+  .pd .chips{margin:8px 0 12px}
+  .pd p{font-size:14px;color:var(--ink-2);margin:0 0 8px;line-height:1.8}
+  .pd p.frame{color:var(--muted);font-size:13px;margin-bottom:8px}
+  .pd p.pros{color:#2e7d32;font-size:13px;background:#eef4ec;border-radius:var(--radius-s);padding:8px 12px}
+  .pd p.cons{color:#a33525;font-size:13px;background:#f8ece8;border-radius:var(--radius-s);padding:8px 12px}
+  .pd p.note{background:var(--panel-soft);border-left:3px solid var(--accent);padding:10px 14px;border-radius:0 var(--radius-s) var(--radius-s) 0;font-size:13px;color:var(--muted);margin:10px 0 0}
+  .star-chip{display:inline-block;background:var(--panel-soft);border:1px solid var(--line-soft);border-radius:6px;padding:1px 8px;margin:2px 3px;font-size:12px}
+  .mut{color:var(--accent-ink)}
+  .mine{font-size:13px;color:var(--muted);background:var(--panel-soft);border-radius:6px;padding:3px 10px;display:inline-block;margin-top:6px}
+  .key-tag{background:var(--ink);color:var(--paper);border-radius:4px;font-size:11px;padding:1px 7px;margin-left:2px}
+
+  .dec-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .dec{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;background:var(--panel)}
+  .dec.current{border-color:var(--accent);background:#fffaf6;box-shadow:0 0 0 1px var(--accent)}
+  .dec .d-range{font-size:15px;font-weight:700;margin-bottom:4px;font-variant-numeric:tabular-nums}
+  .dec .d-pal{font-size:12px;color:var(--muted);font-weight:400;margin-left:8px}
+  .dec .d-line{font-size:12px;color:var(--muted);margin-top:6px}
+  .now-tag{background:var(--accent);color:#fff;border-radius:4px;font-size:11px;padding:1px 7px;margin-left:6px}
+  .dec .chips{margin:8px 0 0}
+  .synth{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;background:var(--panel);box-shadow:var(--shadow)}
+  .synth h4{font-size:15px;color:var(--accent-ink);margin-bottom:8px}
+  .synth p{font-size:14px;margin:0 0 6px;color:var(--ink-2)}
+  .adv-ok{color:#2e7d32}
+  .adv-no{color:#a33525}
   .pd.pat{border-left-width:3px}
   .pd.pat.吉{border-left-color:#2e7d32}
-  .pd.pat.凶{border-left-color:#b03a2e}
-  .pat-badge{font-size:11px;border-radius:4px;padding:0 6px;margin-left:8px;vertical-align:2px;font-weight:400}
-  .pat-badge.吉{background:#e3f2e3;color:#2e7d32}
-  .pat-badge.凶{background:#fbe9e7;color:#b03a2e}
-  .adv-ok{color:#2e7d32}
-  .adv-no{color:#b03a2e}
+  .pd.pat.凶{border-left-color:#a33525}
+  .pat-badge{font-size:11px;border-radius:4px;padding:1px 7px;margin-left:8px;font-weight:600}
+  .pat-badge.吉{background:#eef4ec;color:#2e7d32}
+  .pat-badge.凶{background:#f8ece8;color:#a33525}
 
-  .summary-box{border:2px solid var(--gold);border-radius:12px;padding:24px;background:#fffaf0;margin-top:20px}
-  .summary-box h3{font-family:"Songti SC","STSong",serif;font-size:20px;letter-spacing:3px;color:var(--gold-deep);text-align:center;margin-bottom:16px}
-  .summary-box .su-section{margin-bottom:16px}
+  .summary-box{border:2px solid var(--accent);border-radius:20px;padding:28px;background:#fffaf6;margin-top:24px}
+  .summary-box h3{font-family:"Songti SC","STSong",serif;font-size:24px;letter-spacing:3px;color:var(--ink);text-align:center;margin-bottom:20px}
+  .summary-box .su-section{margin-bottom:18px}
   .summary-box .su-section:last-child{margin-bottom:0}
-  .summary-box .su-label{font-size:13px;color:var(--gold-deep);font-weight:600;margin-bottom:4px;letter-spacing:1px}
-  .summary-box .su-text{font-size:15px;color:var(--ink);line-height:1.9}
-  .summary-box .piyu{font-family:"Songti SC","STSong",serif;font-size:16px;line-height:2;color:var(--ink);border-top:1px dashed var(--line);padding-top:16px;margin-top:16px;text-align:justify}
-  .summary-box .piyu-label{text-align:center;font-size:14px;color:var(--gold-deep);margin-bottom:8px;letter-spacing:3px}
+  .summary-box .su-label{font-size:13px;color:var(--accent-ink);font-weight:700;margin-bottom:6px;letter-spacing:1px}
+  .summary-box .su-text{font-size:15px;color:var(--ink-2);line-height:1.9}
+  .summary-box .piyu{font-family:"Songti SC","STSong",serif;font-size:17px;line-height:2;color:var(--ink);border-top:1px dashed var(--line);padding-top:18px;margin-top:18px;text-align:justify}
+  .summary-box .piyu-label{text-align:center;font-size:14px;color:var(--accent-ink);margin-bottom:10px;letter-spacing:3px;font-weight:700}
 
-  .lock-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
-  .lock-icon{font-size:34px}
-  .lock-overlay p{font-size:14px;color:var(--ink-soft);max-width:320px}
-  .price{font-family:"Songti SC","STSong",serif;font-size:26px;color:var(--ink)}
-  .price small{font-size:13px;color:var(--ink-soft)}
-  .pay-note{font-size:12px;color:var(--ink-soft);margin-top:10px}
-  .unlock-banner{background:#eef6ee;border:1px solid #b7d4b7;color:#2e6b2e;border-radius:8px;padding:10px 16px;font-size:14px;margin-bottom:14px;text-align:center}
-  footer{margin-top:40px;text-align:center;color:var(--ink-soft);font-size:12px;line-height:1.8}
-  .brand{font-family:"Songti SC","STSong",serif;letter-spacing:3px;color:var(--gold-deep)}
+  .unlock-banner{background:#eef4ec;border:1px solid #c9d9c7;color:#2e7d32;border-radius:var(--radius-s);padding:10px 16px;font-size:14px;margin-bottom:14px;text-align:center}
+  footer{margin-top:44px;border-top:1px solid var(--line-soft);padding-top:28px;text-align:center;color:var(--muted);font-size:12px;line-height:1.9}
+  footer .brand{display:inline-flex;align-items:center;gap:8px;font-family:"Songti SC","STSong",serif;letter-spacing:2px;color:var(--ink)}
+  footer .brand img{width:22px;height:22px}
+
+  .ad-slot{margin:24px 0;border:1px dashed var(--line);border-radius:var(--radius);background:var(--panel);padding:16px;display:flex;align-items:center;gap:16px;position:relative}
+  .ad-tag{position:absolute;top:10px;right:12px;font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+  .ad-glyph{width:44px;height:44px;border-radius:10px;background:var(--panel-soft);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:"Songti SC","STSong",serif;font-size:20px}
+  .ad-title{font-size:14px;font-weight:700}
+  .ad-desc{font-size:12px;color:var(--muted)}
+  .ad-body{display:flex;align-items:center;gap:16px}
+
+  @media(max-width:560px){
+    .dec-grid{grid-template-columns:1fr}
+    .nav-links a{padding:8px 10px;font-size:13px}
+    .pd{padding:14px}
+    .summary-box{padding:20px}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <nav class="topnav">
-    <a class="nav-brand" href="./index.html"><span class="nav-seal">幸</span>幸运A</a>
-    <div class="nav-links">
-      <a href="./index.html">首页</a>
-      <a href="./ziwei.html" class="active">紫微斗数</a>
-      <a href="./xiaoliuren.html">小六壬</a>
+    <div class="nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/luck.svg" alt="luck">
+        <span class="brand-copy"><strong>幸运A</strong><span>aluck.cn</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="./index.html">首页</a>
+        <a href="./ziwei.html" class="active">紫微斗数</a>
+        <a href="./xiaoliuren.html">小六壬</a>
+      </div>
     </div>
   </nav>
   <div class="page-head">
+    <div class="eyebrow">全盘细看 · 免费排盘</div>
     <h1>紫微斗数 · 命盘详解</h1>
-    <p class="tagline">输入生辰自动排盘：十二宫逐宫详批、格局鉴定、四化主线、十年大限、适合与避坑、感情小结、流年简批、总结批语——<b>全部免费</b></p>
+    <p class="tagline">输入生辰自动排盘：十二宫逐宫详批、格局鉴定、四化主线、十年大限、适合与避坑、感情小结、流年简批、总结批语——<b>全部免费</b>，本地计算不上传生日。</p>
   </div>
 
   <div class="card" id="formCard">
@@ -238,7 +257,7 @@
   <div class="ad-slot" data-slot="ziwei"></div>
 
   <footer>
-    <span class="brand">幸 运 A</span> · aluck.cn<br>
+    <span class="brand"><img src="./assets/luck.svg" alt="luck"> 幸运A · aluck.cn</span><br>
     紫微斗数属传统民俗文化，本报告仅供娱乐参考，不作人生决策依据。<br>
     部分星曜断语引自「紫微斗数开源解读数据集 v4.0」（Renhuai123/ziwei-doushu），依 CC BY 4.0 授权注明出处。
   </footer>
