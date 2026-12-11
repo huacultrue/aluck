@@ -108,7 +108,9 @@
       </view>
     </view>
 
-    <button class="btn btn-outline" bindtap="onReset" style="margin-top:32rpx">重 新 测 算</button>
+    <button class="btn btn-outline" open-type="share" style="margin-top:32rpx">分 享 给 好 友</button>
+    <button class="btn btn-outline" bindtap="onCopyShare" style="margin-top:16rpx">复制分享文案</button>
+    <button class="btn btn-outline" bindtap="onReset" style="margin-top:16rpx">重 新 测 算</button>
     <view class="footer">
   <view class="footer-brand"><view class="footer-logo">luck</view>幸运A · aluck.cn</view>
   传统民俗文化，仅供娱乐参考，不作人生决策依据；部分星曜断语引自紫微斗数开源解读数据集 v4.0（CC BY 4.0）。

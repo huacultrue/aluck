@@ -1,0 +1,20 @@
+{
+  "name": "aluck",
+  "version": "1.1.0",
+  "private": true,
+  "description": "幸运A · 紫微斗数与小六壬，网站 + 微信小程序",
+  "scripts": {
+    "dev": "npx --yes serve website -l 8788",
+    "start": "npx --yes serve website -l 8788",
+    "preview": "npx --yes serve website -l 8788",
+    "build": "node scripts/build.js",
+    "build:check": "node scripts/build.js --check",
+    "test": "node tests/run.js"
+  },
+  "keywords": [
+    "ziwei",
+    "xiaoliuren",
+    "aluck"
+  ],
+  "license": "UNLICENSED"
+}

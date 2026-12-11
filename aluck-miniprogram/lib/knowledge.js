@@ -1,4 +1,5 @@
-// 断语库（通俗白话版）
+// 幸运A · 紫微斗数断语库（通俗白话版）
+// ⚠️ 本文件由 scripts/build.js 从 shared/ 自动生成，请勿直接编辑
 module.exports = {
   // 十二宫各管什么（大白话）
   palaceGovern: {

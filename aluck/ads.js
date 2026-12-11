@@ -16,13 +16,13 @@ window.ADS = {
 (function(){
   const style = document.createElement('style');
   style.textContent = `
-  .ad-slot{margin:22px 0;border:1px dashed var(--line,#e6dcc8);border-radius:10px;background:#fffdf8;padding:14px 16px;position:relative}
-  .ad-slot .ad-tag{position:absolute;top:8px;right:10px;font-size:10px;color:#b0a58f;border:1px solid var(--line,#e6dcc8);border-radius:3px;padding:0 4px;line-height:1.6}
+  .ad-slot{margin:22px 0;border:1px dashed var(--line);border-radius:var(--radius-s,10px);background:var(--panel);padding:14px 16px;position:relative}
+  .ad-slot .ad-tag{position:absolute;top:8px;right:10px;font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:0 4px;line-height:1.6}
   .ad-slot .ad-body{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
-  .ad-slot .ad-glyph{width:44px;height:44px;flex:none;border-radius:8px;background:var(--lock-bg,#efe7d6);color:var(--gold-deep,#8a6508);display:flex;align-items:center;justify-content:center;font-family:"Songti SC","STSong",serif;font-size:22px}
+  .ad-slot .ad-glyph{width:44px;height:44px;flex:none;border-radius:8px;background:var(--panel-soft);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:"Songti SC","STSong",serif;font-size:22px}
   .ad-slot .ad-title{font-size:14px;font-weight:600}
-  .ad-slot .ad-desc{font-size:12px;color:var(--ink-soft,#6b6255)}
-  .ad-slot img.ad-img{width:100%;border-radius:8px;display:block}
+  .ad-slot .ad-desc{font-size:12px;color:var(--muted)}
+  .ad-slot img.ad-img{width:100%;border-radius:var(--radius-s,8px);display:block}
   `;
   document.head.appendChild(style);
 

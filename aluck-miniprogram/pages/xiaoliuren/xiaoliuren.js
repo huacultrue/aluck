@@ -53,7 +53,10 @@ function parseLunarMD(str){
   else if (d.startsWith('廿')) day = 20 + (CN_NUM[d[1]] || 0);
   return (month && day) ? { month, day } : null;
 }
+// 小六壬时辰序号（子=1…亥=12），晚子时归子
 function hourNumOf(h){ return Math.floor(((h + 1) % 24) / 2) + 1; }
+// iztro 时辰索引：早子=0…亥=11，晚子(23点)=12（会换日到次日）
+function iztroIndex(h){ return h === 23 ? 12 : Math.floor((h + 1) / 2); }
 
 Page({
   data: { solarText: '——', lunarText: '——', result: null, hitIdx: -1 },
@@ -64,9 +67,10 @@ Page({
   refresh() {
     try {
       const now = new Date();
-      const hourNum = hourNumOf(now.getHours());
+      const h = now.getHours();
+      const hourNum = hourNumOf(h);
       const ds = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
-      const chart = astro.bySolar(ds, hourNum - 1, '男');
+      const chart = astro.bySolar(ds, iztroIndex(h), '男');
       const md = parseLunarMD(chart.lunarDate);
       this._info = { month: md.month, day: md.day, hourNum };
       this.setData({

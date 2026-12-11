@@ -3,28 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>小六壬 · 遇事不决，可问A幸</title>
+<title>小六壬速断 · 遇事不决可问A幸 | 幸运A</title>
+<meta name="description" content="小六壬在线速断：取当前时辰一键起课，大安、留连、速喜、赤口、小安、空亡六宫落断，给出总断、财运、感情、出行、失物与行事建议。传统民俗文化娱乐参考。">
+<meta name="keywords" content="小六壬,小六壬起课,六壬掌诀,大安留连速喜赤口,速断吉凶,遇事不决,幸运A">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://aluck.cn/xiaoliuren.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="幸运A">
+<meta property="og:title" content="小六壬速断 · 遇事不决，可问A幸">
+<meta property="og:description" content="取当前时辰一键起课，六宫落断配吉凶与行事建议，30秒出结果。">
+<meta property="og:url" content="https://aluck.cn/xiaoliuren.html">
+<meta property="og:image" content="https://aluck.cn/assets/palm.svg">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f7f9f8">
 <link rel="icon" href="./assets/luck.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./theme.css">
+<script src="./theme.js"></script>
 <script src="./iztro.min.js"></script>
 <style>
-  :root{
-    --paper:#f5f2eb; --panel:#fffdf8; --panel-soft:#faf7f0;
-    --ink:#151515; --ink-2:#383632; --muted:#736b60; --line:#ded6c6; --line-soft:#e8e1d3;
-    --accent:#b5442b; --accent-ink:#8e3421; --gold:#9d7326;
-    --radius:16px; --radius-s:10px;
-    --shadow:0 1px 2px rgba(21,21,21,.04), 0 10px 30px rgba(21,21,21,.05);
-    --tag-ji:#2e7d32; --tag-ji-bg:#eef4ec; --tag-xiong:#a33525; --tag-xiong-bg:#f8ece8; --tag-zhong-bg:#f0e8d7;
-  }
   *{margin:0;padding:0;box-sizing:border-box}
-  body{background:var(--paper);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+  body{background:linear-gradient(180deg,var(--paper-top) 0%,var(--paper) 45%,var(--paper-2) 100%);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
   .wrap{width:min(960px,calc(100% - 40px));margin:0 auto;padding:32px 0 64px}
 
-  .topnav{position:sticky;top:0;z-index:50;background:rgba(245,242,235,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+  .topnav{position:sticky;top:0;z-index:50;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
   .nav-inner{width:min(960px,calc(100% - 40px));margin:0 auto;height:68px;display:flex;align-items:center;justify-content:space-between}
   .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
   .brand img{width:38px;height:38px;border-radius:10px;display:block}
   .brand-copy{display:flex;flex-direction:column;line-height:1.2}
-  .brand-copy strong{font-family:"Songti SC","STSong",serif;font-size:18px}
+  .brand-copy strong{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:18px}
   .brand-copy span{font-size:11px;color:var(--muted)}
   .nav-links{display:flex;gap:8px}
   .nav-links a{text-decoration:none;font-size:14px;color:var(--muted);padding:8px 16px;border-radius:999px}
@@ -34,57 +41,57 @@
   .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;padding:56px 0 44px}
   .eyebrow{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;color:var(--accent-ink);font-weight:600}
   .eyebrow::before{content:"";width:28px;height:2px;background:var(--accent)}
-  h1{font-family:"Songti SC","STSong",serif;font-size:clamp(36px,5.2vw,52px);line-height:1.25;letter-spacing:1px;margin:16px 0 18px;text-align:center}
+  h1{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:clamp(36px,5.2vw,52px);line-height:1.25;letter-spacing:1px;margin:16px 0 18px;text-align:center}
   .hero p{font-size:16px;color:var(--ink-2);max-width:520px;text-align:center;margin:0 auto}
   .hero p b{color:var(--accent-ink)}
   .hero-art{position:relative}
   .hero-art img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-  .art-note{position:absolute;left:16px;bottom:16px;background:rgba(255,253,248,.95);border:1px solid var(--line);border-radius:var(--radius-s);padding:10px 14px;font-size:12px;color:var(--muted)}
+  .art-note{position:absolute;left:16px;bottom:16px;background:var(--note-bg);border:1px solid var(--line);border-radius:var(--radius-s);padding:10px 14px;font-size:12px;color:var(--muted)}
   .art-note b{color:var(--ink)}
 
   .now-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
   .now-label{font-size:13px;color:var(--muted);letter-spacing:2px}
-  .now-solar{font-family:"Songti SC","STSong",serif;font-size:clamp(26px,4vw,38px);line-height:1.3;margin:10px 0 4px;font-variant-numeric:tabular-nums}
+  .now-solar{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:clamp(26px,4vw,38px);line-height:1.3;margin:10px 0 4px;font-variant-numeric:tabular-nums}
   .now-lunar{font-size:15px;color:var(--ink-2)}
   .now-lunar b{color:var(--accent-ink)}
   .now-hint{font-size:12px;color:var(--muted);margin-top:12px}
-  .btn{display:block;width:100%;background:var(--ink);color:var(--paper);border:none;cursor:pointer;padding:15px 0;border-radius:999px;font-size:16px;letter-spacing:8px;margin-top:22px;font-family:inherit;font-weight:600}
-  .mark{padding:0 2px;color:var(--accent-ink);box-shadow:inset 0 -0.32em 0 rgba(181,68,43,.16)}
-  .btn:hover{background:#2c2a26}
+  .btn{display:block;width:100%;background:var(--accent);color:#fff;box-shadow:0 2px 8px var(--accent-glow);border:none;cursor:pointer;padding:15px 0;border-radius:999px;font-size:16px;letter-spacing:8px;margin-top:22px;font-family:inherit;font-weight:600}
+  .mark{padding:0 2px;color:var(--accent-ink);box-shadow:inset 0 -0.32em 0 var(--accent-soft)}
+  .btn:hover{background:var(--accent-ink)}
   .err{color:var(--accent-ink);font-size:14px;margin-top:12px;text-align:center}
 
   .six-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:24px}
   .six{background:var(--panel-soft);border:1px solid var(--line-soft);border-radius:var(--radius-s);padding:12px 8px;text-align:center}
-  .six b{display:block;font-family:"Songti SC","STSong",serif;font-size:17px}
+  .six b{display:block;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:17px}
   .six span{font-size:11px;color:var(--muted)}
-  .six.hit{border-color:var(--accent);background:#fdf6f2}
+  .six.hit{border-color:var(--accent);background:var(--accent-wash)}
   .six.hit span{color:var(--accent-ink)}
 
   .section{margin-top:32px}
   .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:20px}
-  .section-head h2{font-family:"Songti SC","STSong",serif;font-size:28px}
+  .section-head h2{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:28px}
   .section-head p{font-size:14px;color:var(--muted)}
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .step{background:var(--panel-soft);border:1px solid var(--line-soft);border-radius:var(--radius);padding:22px}
   .step-no{font-size:12px;color:var(--accent-ink);font-weight:700;display:block;margin-bottom:10px}
-  .step b{display:block;font-family:"Songti SC","STSong",serif;font-size:18px;margin-bottom:6px}
+  .step b{display:block;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:18px;margin-bottom:6px}
   .step span{font-size:14px;color:var(--muted)}
 
   .result-card{background:var(--panel);border:2px solid var(--accent);border-radius:20px;padding:36px 32px;text-align:center;box-shadow:var(--shadow)}
-  .result-glyph{font-family:"Songti SC","STSong",serif;font-size:clamp(56px,10vw,88px);color:var(--ink);line-height:1.1}
+  .result-glyph{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:clamp(56px,10vw,88px);color:var(--ink);line-height:1.1}
   .result-tag{display:inline-block;border-radius:999px;padding:4px 18px;font-size:14px;font-weight:600;margin:12px 0 20px}
-  .tag-ji{background:var(--tag-ji-bg);color:var(--tag-ji)}
-  .tag-xiong{background:var(--tag-xiong-bg);color:var(--tag-xiong)}
-  .tag-zhong{background:var(--tag-zhong-bg);color:var(--gold)}
+  .tag-ji{background:var(--good-bg);color:var(--good)}
+  .tag-xiong{background:var(--bad-bg);color:var(--bad)}
+  .tag-zhong{background:var(--mid-bg);color:var(--gold)}
   .process{font-size:13px;color:var(--muted);background:var(--panel-soft);border:1px dashed var(--line);border-radius:var(--radius-s);padding:14px 16px;margin-bottom:24px;text-align:left}
   .r-block{text-align:left;margin-bottom:20px}
   .r-block h4{font-size:14px;color:var(--accent-ink);font-weight:700;margin-bottom:6px;letter-spacing:1px}
   .r-block p{font-size:15px;margin:0 0 4px}
-  .advice{font-family:"Songti SC","STSong",serif;font-size:17px;line-height:1.9;border-top:1px dashed var(--line);padding-top:18px;margin-top:4px;text-align:left}
+  .advice{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:17px;line-height:1.9;border-top:1px dashed var(--line);padding-top:18px;margin-top:4px;text-align:left}
 
   .ad-slot{margin:32px 0;border:1px dashed var(--line);border-radius:var(--radius);background:var(--panel);padding:16px;display:flex;align-items:center;gap:16px;position:relative}
   .ad-tag{position:absolute;top:10px;right:12px;font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px}
-  .ad-glyph{width:44px;height:44px;border-radius:10px;background:var(--panel-soft);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:"Songti SC","STSong",serif;font-size:20px}
+  .ad-glyph{width:44px;height:44px;border-radius:10px;background:var(--panel-soft);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:20px}
   .ad-title{font-size:14px;font-weight:700}
   .ad-desc{font-size:12px;color:var(--muted)}
 
@@ -107,7 +114,7 @@
 <nav class="topnav">
   <div class="nav-inner">
     <a class="brand" href="./index.html">
-      <img src="./assets/luck.svg" alt="luck">
+      <img src="./assets/xuan-luck.svg" data-art="luck" alt="luck">
       <span class="brand-copy"><strong>幸运A</strong><span>aluck.cn</span></span>
     </a>
     <div class="nav-links">
@@ -134,7 +141,7 @@
       </div>
     </div>
     <div class="hero-art">
-      <img src="./assets/palm.svg" alt="小六壬掌诀六宫">
+      <img src="./assets/xuan-palm.svg" data-art="palm" alt="小六壬掌诀六宫">
       <div class="art-note"><b>六宫掌诀</b><br>取当前时辰，一键出结果</div>
     </div>
   </section>
@@ -150,14 +157,7 @@
 
   <div id="resultArea" class="hidden"></div>
 
-  <div class="ad-slot">
-    <span class="ad-tag">广告</span>
-    <div class="ad-glyph">广告位</div>
-    <div>
-      <div class="ad-title">广告位招商</div>
-      <div class="ad-desc">命理用品 / 课程 / 书籍合作：hello@aluck.cn</div>
-    </div>
-  </div>
+  <div class="ad-slot" data-slot="xiaoliuren"></div>
 
   <section class="section">
     <div class="section-head">
@@ -172,7 +172,7 @@
   </section>
 
   <footer>
-    <div class="footer-brand"><img src="./assets/luck.svg" alt="luck"> aluck.cn · 幸运A</div>
+    <div class="footer-brand"><img src="./assets/xuan-luck.svg" data-art="luck" alt="luck"> aluck.cn · 幸运A</div>
     <p>小六壬属传统民俗文化，仅供娱乐参考，不作人生决策依据。断语为白话改写。</p>
   </footer>
 </div>
@@ -230,13 +230,17 @@ function parseLunarMD(str){
   else if (d.startsWith('廿')) day = 20 + (CN_NUM[d[1]] || 0);
   return (month && day) ? { month, day } : null;
 }
+// 小六壬时辰序号（子=1…亥=12），晚子时归子
 function hourNumOf(h){ return Math.floor(((h + 1) % 24) / 2) + 1; }
+// iztro 时辰索引：早子=0…亥=11，晚子(23点)=12（会换日到次日）
+function iztroIndex(h){ return h === 23 ? 12 : Math.floor((h + 1) / 2); }
 
 function currentInfo(){
   const now = new Date();
-  const hourNum = hourNumOf(now.getHours());
+  const h = now.getHours();
+  const hourNum = hourNumOf(h);
   const ds = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
-  const chart = iztro.astro.bySolar(ds, hourNum - 1, '男');
+  const chart = iztro.astro.bySolar(ds, iztroIndex(h), '男');
   const md = parseLunarMD(chart.lunarDate);
   return {
     now, hourNum,

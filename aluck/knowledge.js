@@ -1,4 +1,4 @@
-// 幸运A · 紫微斗数断语库（通俗白话版）
+// 幸运A · 紫微斗数断语库（通俗白话版）—— 单一数据源，由 scripts/build.js 同步到网站与小程序
 window.TIANJI = {
   // 十二宫各管什么（大白话）
   palaceGovern: {

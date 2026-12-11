@@ -1,0 +1,268 @@
+/* 幸运A · 主题系统（单一配色真源）
+ * 所有页面只引用这里的语义变量，不再各自硬编码颜色。
+ * 切换方式：<html data-theme="xuan|dai|songyan|mo|celadon">，由 theme.js 负责。
+ * 默认主题：xuan（宣纸墨韵）
+ */
+
+/* ───────── 默认：宣纸墨韵 ───────── */
+:root,
+[data-theme="xuan"] {
+  --paper-top: #fcfaf5;
+  --paper: #faf7f1;
+  --paper-2: #f5f0e6;
+  --panel: #fffdf9;
+  --panel-soft: #f6f0e5;
+
+  --ink: #2a2622;
+  --ink-2: #5a5148;
+  --muted: #94897b;
+  --line: #e6ddcd;
+  --line-soft: #f0e9dc;
+  --line-strong: #d3c7b2;
+
+  --accent: #3b352f;
+  --accent-ink: #24201c;
+  --accent-wash: #f1ece2;
+  --accent-soft: rgba(59, 53, 47, .12);
+  --accent-glow: rgba(59, 53, 47, .16);
+
+  --gold: #c08a3e;
+  --good: #55806a;
+  --good-bg: #eef3ea;
+  --good-line: #d5e2d2;
+  --bad: #9c5b4a;
+  --bad-bg: #f8efec;
+  --mid-bg: #f7f0e2;
+
+  --nav-bg: rgba(250, 247, 241, .92);
+  --note-bg: rgba(255, 253, 249, .95);
+  --shadow: 0 1px 3px rgba(42, 38, 34, .04), 0 10px 30px rgba(42, 38, 34, .05);
+
+  --radius: 16px;
+  --radius-s: 10px;
+}
+
+/* ───────── 远山黛蓝 ───────── */
+[data-theme="dai"] {
+  --paper-top: #f9fbfc;
+  --paper: #f5f7f9;
+  --paper-2: #edf1f5;
+  --panel: #ffffff;
+  --panel-soft: #eff3f7;
+
+  --ink: #242d36;
+  --ink-2: #4d5966;
+  --muted: #8a95a1;
+  --line: #dde4ea;
+  --line-soft: #eaf0f4;
+  --line-strong: #c6d2dc;
+
+  --accent: #466f8e;
+  --accent-ink: #345670;
+  --accent-wash: #eef3f7;
+  --accent-soft: rgba(70, 111, 142, .14);
+  --accent-glow: rgba(70, 111, 142, .20);
+
+  --gold: #b39a68;
+  --good: #4f8579;
+  --good-bg: #eaf3f0;
+  --good-line: #cfe2dc;
+  --bad: #b4665a;
+  --bad-bg: #f8eeec;
+  --mid-bg: #f5f1e8;
+
+  --nav-bg: rgba(245, 247, 249, .92);
+  --note-bg: rgba(255, 255, 255, .95);
+  --shadow: 0 1px 3px rgba(36, 45, 54, .04), 0 10px 30px rgba(36, 45, 54, .06);
+}
+
+/* ───────── 松烟暖灰 ───────── */
+[data-theme="songyan"] {
+  --paper-top: #fbfaf8;
+  --paper: #f8f7f5;
+  --paper-2: #f2f0ec;
+  --panel: #ffffff;
+  --panel-soft: #f3f1ed;
+
+  --ink: #2c2a28;
+  --ink-2: #58534d;
+  --muted: #918b83;
+  --line: #e5e1db;
+  --line-soft: #efebe6;
+  --line-strong: #d2ccc3;
+
+  --accent: #7d6f5f;
+  --accent-ink: #64584a;
+  --accent-wash: #f4f1ec;
+  --accent-soft: rgba(125, 111, 95, .14);
+  --accent-glow: rgba(125, 111, 95, .20);
+
+  --gold: #b9955a;
+  --good: #5b8272;
+  --good-bg: #eef2ee;
+  --good-line: #d6e0d6;
+  --bad: #b26a57;
+  --bad-bg: #f8efec;
+  --mid-bg: #f6f1e7;
+
+  --nav-bg: rgba(248, 247, 245, .92);
+  --note-bg: rgba(255, 255, 255, .95);
+  --shadow: 0 1px 3px rgba(44, 42, 40, .04), 0 10px 30px rgba(44, 42, 40, .05);
+}
+
+/* ───────── 墨玉极简 ───────── */
+[data-theme="mo"] {
+  --paper-top: #fcfcfc;
+  --paper: #fafafa;
+  --paper-2: #f3f3f4;
+  --panel: #ffffff;
+  --panel-soft: #f4f4f5;
+
+  --ink: #1b1b1d;
+  --ink-2: #4a4a4f;
+  --muted: #8e8e94;
+  --line: #e3e3e6;
+  --line-soft: #eeeef0;
+  --line-strong: #cfcfd4;
+
+  --accent: #1f1f22;
+  --accent-ink: #000000;
+  --accent-wash: #f2f2f3;
+  --accent-soft: rgba(31, 31, 34, .10);
+  --accent-glow: rgba(31, 31, 34, .16);
+
+  --gold: #a88a52;
+  --good: #3f7d6a;
+  --good-bg: #eaf2ef;
+  --good-line: #cfe0d9;
+  --bad: #a8503f;
+  --bad-bg: #f7edea;
+  --mid-bg: #f5f2ea;
+
+  --nav-bg: rgba(250, 250, 250, .92);
+  --note-bg: rgba(255, 255, 255, .95);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 10px 30px rgba(0, 0, 0, .05);
+}
+
+/* ───────── 晨雾青瓷（上一版，保留作对照） ───────── */
+[data-theme="celadon"] {
+  --paper-top: #fafcfb;
+  --paper: #f7f9f8;
+  --paper-2: #f4f7f5;
+  --panel: #ffffff;
+  --panel-soft: #f2f6f4;
+
+  --ink: #2f3a37;
+  --ink-2: #55625e;
+  --muted: #8b9793;
+  --line: #e2e8e5;
+  --line-soft: #eef2f0;
+  --line-strong: #cfdcd7;
+
+  --accent: #4f8275;
+  --accent-ink: #3d6b5f;
+  --accent-wash: #f3f8f6;
+  --accent-soft: rgba(79, 130, 117, .16);
+  --accent-glow: rgba(79, 130, 117, .18);
+
+  --gold: #c4a574;
+  --good: #5a9a80;
+  --good-bg: #eef5f1;
+  --good-line: #d7e6df;
+  --bad: #c07f68;
+  --bad-bg: #fbf1ec;
+  --mid-bg: #f8f3e9;
+
+  --nav-bg: rgba(247, 249, 248, .92);
+  --note-bg: rgba(255, 255, 255, .95);
+  --shadow: 0 1px 3px rgba(47, 58, 55, .04), 0 10px 30px rgba(47, 58, 55, .05);
+}
+
+/* ───────── 主题切换器（右下角浮层） ───────── */
+.tk-switch {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 999;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+.tk-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--panel);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.tk-btn i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: block;
+}
+.tk-panel {
+  position: absolute;
+  right: 0;
+  bottom: 46px;
+  width: 268px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 12px;
+  display: none;
+}
+.tk-panel.open { display: block; }
+.tk-panel h5 {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin: 0 0 8px;
+}
+.tk-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 8px 9px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--ink);
+}
+.tk-opt:hover { background: var(--panel-soft); }
+.tk-opt.on { border-color: var(--accent); background: var(--accent-wash); }
+.tk-sw {
+  display: flex;
+  flex: none;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, .08);
+}
+.tk-sw span { width: 12px; height: 26px; display: block; }
+.tk-opt b { display: block; font-size: 13px; font-weight: 600; }
+.tk-opt small { display: block; font-size: 11px; color: var(--muted); line-height: 1.5; }
+.tk-link {
+  display: block;
+  text-align: center;
+  margin-top: 8px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 12px;
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+@media (max-width: 560px) {
+  .tk-switch { right: 12px; bottom: 12px; }
+  .tk-panel { width: 244px; }
+}

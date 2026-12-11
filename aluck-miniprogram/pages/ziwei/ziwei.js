@@ -2,6 +2,7 @@ const { astro } = require('../../lib/iztro.min.js');
 const report = require('../../lib/report.js');
 const ad = require('../../lib/ad.js');
 const config = require('../../lib/config.js');
+const logic = require('../../lib/logic.js');
 
 const MONTH_NAMES = ['正月','二月','三月','四月','五月','六月','七月','八月','九月','十月','冬月','腊月'];
 const HOURS = ['早子时 00:00-00:59','丑时 01:00-02:59','寅时 03:00-04:59','卯时 05:00-06:59','辰时 07:00-08:59','巳时 09:00-10:59','午时 11:00-12:59','未时 13:00-14:59','申时 15:00-16:59','酉时 17:00-18:59','戌时 19:00-20:59','亥时 21:00-22:59','晚子时 23:00-23:59'];
@@ -87,7 +88,7 @@ Page({
         mingStars: stars.map(s => ({ name: s.name, br: s.brightness || '', mut: s.mutagen || '' })),
         emptyMing: !stars.length,
         reviewHtml,
-        luck: '你的今日签：今日宜静心规划，忌冲动决策；顺势而为，自得助力。',
+        luck: '你的今日签：' + logic.dailyLuck((d.genders[d.genderIdx] || '') + dateDesc.solar),
         freeHtml1: built.freeHtml1,
         freeHtml2: built.freeHtml2,
         paidHtml: built.paidHtml
@@ -108,5 +109,23 @@ Page({
     });
   },
 
-  onReset() { this.setData({ report: null, unlocked: false, err: '' }); }
+  onReset() { this.setData({ report: null, unlocked: false, err: '' }); },
+
+  // 分享给好友：带上命盘摘要（不含具体生辰，保护隐私）
+  onShareAppMessage() {
+    const r = this.data.report;
+    const title = r
+      ? '我的紫微命盘：' + (r.mingStars || []).map(s => s.name).join('、') + '坐命 · 幸运A'
+      : '遇事不决，可问A幸 · 紫微斗数与小六壬';
+    return { title, path: '/pages/index/index' };
+  },
+  // 复制到剪贴板（供报告页按钮调用）
+  onCopyShare() {
+    const r = this.data.report;
+    if (!r) { wx.showToast({ title: '请先排盘', icon: 'none' }); return; }
+    const text = '【幸运A · 我的紫微命盘】\n' + r.sub + '\n'
+      + '命宫：' + (r.mingStars || []).map(s => s.name).join('、') + '坐命\n'
+      + '—— 紫微斗数属传统民俗文化，仅供娱乐参考，不作人生决策依据。';
+    wx.setClipboardData({ data: text, success: () => wx.showToast({ title: '文案已复制', icon: 'none' }) });
+  }
 });

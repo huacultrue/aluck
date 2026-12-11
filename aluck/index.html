@@ -3,65 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>幸运A · 免费紫微斗数与小六壬</title>
+<title>幸运A · 免费紫微斗数与小六壬排盘</title>
+<meta name="description" content="幸运A（aluck.cn）提供免费紫微斗数命盘详解与小六壬速断。生辰全在浏览器本地计算，不上传；白话解读十二宫、四化、大限流年，传统民俗文化娱乐参考。">
+<meta name="keywords" content="紫微斗数,小六壬,排盘,命盘详解,免费算命,四化,大限,流年,aluck,幸运A">
+<meta name="author" content="幸运A">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://aluck.cn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="幸运A">
+<meta property="og:title" content="幸运A · 遇事不决，可问A幸">
+<meta property="og:description" content="免费紫微斗数命盘详解与小六壬速断，本地排盘不上传生辰，白话解读看得懂、用得上。">
+<meta property="og:url" content="https://aluck.cn/">
+<meta property="og:image" content="https://aluck.cn/assets/luck.svg">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f7f9f8">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"幸运A","url":"https://aluck.cn/","description":"免费紫微斗数与小六壬，传统民俗文化娱乐参考","inLanguage":"zh-CN"}
+</script>
 <link rel="icon" href="./assets/luck.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./theme.css">
+<script src="./theme.js"></script>
 <style>
-  :root{
-    --paper:#f5f2eb; --panel:#fffdf8; --panel-soft:#faf7f0;
-    --ink:#151515; --ink-2:#383632; --muted:#736b60; --line:#ded6c6; --line-soft:#e8e1d3;
-    --accent:#b5442b; --accent-ink:#8e3421; --gold:#9d7326;
-    --radius:16px; --radius-s:10px;
-    --shadow:0 1px 2px rgba(21,21,21,.04), 0 10px 30px rgba(21,21,21,.05);
-  }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{background:var(--paper);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+  body{background:linear-gradient(180deg,var(--paper-top) 0%,var(--paper) 45%,var(--paper-2) 100%);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
   .wrap{width:min(1080px,calc(100% - 40px));margin:0 auto;padding:32px 0 64px}
   a{color:inherit}
 
-  .topnav{position:sticky;top:0;z-index:50;background:rgba(245,242,235,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+  .topnav{position:sticky;top:0;z-index:50;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
   .nav-inner{width:min(1080px,calc(100% - 40px));margin:0 auto;height:68px;display:flex;align-items:center;justify-content:space-between}
   .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
   .brand img{width:38px;height:38px;border-radius:10px;display:block}
   .brand-copy{display:flex;flex-direction:column;line-height:1.2}
-  .brand-copy strong{font-family:"Songti SC","STSong",serif;font-size:18px;letter-spacing:.5px}
+  .brand-copy strong{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:18px;letter-spacing:.5px}
   .brand-copy span{font-size:11px;color:var(--muted);letter-spacing:.5px}
   .nav-links{display:flex;gap:8px}
   .nav-links a{text-decoration:none;font-size:14px;color:var(--muted);padding:8px 16px;border-radius:999px}
   .nav-links a:hover{color:var(--ink);background:var(--panel-soft)}
   .nav-links a.active{color:var(--paper);background:var(--ink)}
 
-  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;padding:64px 0 56px}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:76px 0 68px}
   .eyebrow{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;color:var(--accent-ink);font-weight:600}
   .eyebrow::before{content:"";width:28px;height:2px;background:var(--accent)}
-  h1{font-family:"Songti SC","STSong",serif;font-size:clamp(38px,5.4vw,56px);line-height:1.2;letter-spacing:1px;margin:18px 0 20px;text-align:center}
+  h1{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:clamp(38px,5.4vw,56px);line-height:1.25;letter-spacing:2px;margin:18px 0 24px;text-align:center;font-weight:500}
   .hero p{font-size:16px;color:var(--ink-2);max-width:560px;text-align:center;margin:0 auto}
   .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;justify-content:center}
-  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);text-decoration:none;border:none;cursor:pointer;padding:13px 26px;border-radius:999px;font-size:15px;font-weight:600;font-family:inherit}
-  .btn:hover{background:#2c2a26}
-  .btn-outline{background:transparent;color:var(--ink);border:1px solid var(--ink)}
-  .mark{padding:0 2px;color:var(--accent-ink);box-shadow:inset 0 -0.32em 0 rgba(181,68,43,.16)}
-  .btn-outline:hover{background:var(--ink);color:var(--paper)}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;box-shadow:0 2px 8px var(--accent-glow);text-decoration:none;border:none;cursor:pointer;padding:13px 26px;border-radius:999px;font-size:15px;font-weight:600;font-family:inherit}
+  .btn:hover{background:var(--accent-ink)}
+  .btn-outline{background:transparent;color:var(--accent-ink);border:1px solid var(--accent);box-shadow:none}
+  .mark{padding:0 2px;color:var(--accent-ink);box-shadow:inset 0 -0.32em 0 var(--accent-soft)}
+  .btn-outline:hover{background:var(--accent);color:#fff}
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius-s);overflow:hidden;margin-top:40px}
   .stat{background:var(--panel);padding:16px 18px}
-  .stat b{display:block;font-family:"Songti SC","STSong",serif;font-size:26px;font-variant-numeric:tabular-nums}
+  .stat b{display:block;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:26px;font-variant-numeric:tabular-nums}
   .stat span{font-size:12px;color:var(--muted)}
   .hero-art{position:relative}
   .hero-art img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-  .art-note{position:absolute;left:16px;bottom:16px;background:rgba(255,253,248,.95);border:1px solid var(--line);border-radius:var(--radius-s);padding:10px 14px;font-size:12px;color:var(--muted);max-width:240px}
+  .art-note{position:absolute;left:16px;bottom:16px;background:var(--note-bg);border:1px solid var(--line);border-radius:var(--radius-s);padding:10px 14px;font-size:12px;color:var(--muted);max-width:240px}
   .art-note b{color:var(--ink)}
 
   .section{margin-top:20px}
   .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px}
-  .section-head h2{font-family:"Songti SC","STSong",serif;font-size:28px;letter-spacing:1px}
+  .section-head h2{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:28px;letter-spacing:2px;font-weight:500}
   .section-head p{font-size:14px;color:var(--muted)}
   .entries{display:grid;grid-template-columns:1fr 1fr;gap:20px}
   .entry{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;text-decoration:none;box-shadow:var(--shadow)}
-  .entry:hover{border-color:#c7bda9}
+  .entry:hover{border-color:var(--line-strong)}
   .entry-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:18px}
-  .entry-no{font-family:"Songti SC","STSong",serif;font-size:15px;color:var(--accent-ink);font-weight:700}
-  .entry-glyph{width:48px;height:48px;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:"Songti SC","STSong",serif;font-size:22px;color:var(--ink)}
-  .entry h3{font-family:"Songti SC","STSong",serif;font-size:22px;margin-bottom:8px}
+  .entry-no{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:15px;color:var(--accent-ink);font-weight:700}
+  .entry-glyph{width:48px;height:48px;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:22px;color:var(--ink)}
+  .entry h3{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:22px;margin-bottom:8px}
   .entry p{font-size:14px;color:var(--ink-2);flex:1}
   .entry ul{list-style:none;margin:18px 0 22px;display:grid;gap:9px}
   .entry li{display:flex;gap:10px;align-items:start;font-size:13px;color:var(--muted)}
@@ -72,13 +84,13 @@
 
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .step{background:var(--panel-soft);border:1px solid var(--line-soft);border-radius:var(--radius);padding:24px}
-  .step b{display:block;font-family:"Songti SC","STSong",serif;font-size:18px;margin-bottom:8px}
+  .step b{display:block;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:18px;margin-bottom:8px}
   .step span{font-size:14px;color:var(--muted)}
   .step-no{font-size:12px;color:var(--accent-ink);font-weight:700;margin-bottom:12px;display:block}
 
   .ad-slot{margin:20px 0;border:1px dashed var(--line);border-radius:var(--radius);background:var(--panel);padding:16px;display:flex;align-items:center;gap:16px;position:relative}
   .ad-tag{position:absolute;top:10px;right:12px;font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px}
-  .ad-glyph{width:44px;height:44px;border-radius:10px;background:var(--panel-soft);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:"Songti SC","STSong",serif;font-size:20px}
+  .ad-glyph{width:44px;height:44px;border-radius:10px;background:var(--panel-soft);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:20px}
   .ad-title{font-size:14px;font-weight:700}
   .ad-desc{font-size:12px;color:var(--muted)}
 
@@ -106,7 +118,7 @@
 <nav class="topnav">
   <div class="nav-inner">
     <a class="brand" href="./index.html">
-      <img src="./assets/luck.svg" alt="luck">
+      <img src="./assets/xuan-luck.svg" data-art="luck" alt="luck">
       <span class="brand-copy"><strong>幸运A</strong><span>aluck.cn</span></span>
     </a>
     <div class="nav-links">
@@ -135,7 +147,7 @@
       </div>
     </div>
     <div class="hero-art">
-      <img src="./assets/palm.svg" alt="小六壬掌诀六宫">
+      <img src="./assets/xuan-palm.svg" data-art="palm" alt="小六壬掌诀六宫">
       <div class="art-note"><b>六宫掌诀</b><br>取当前时辰起课，一键出结果</div>
     </div>
   </section>
@@ -185,14 +197,7 @@
     </div>
   </section>
 
-  <div class="ad-slot">
-    <span class="ad-tag">广告</span>
-    <div class="ad-glyph">广告位</div>
-    <div>
-      <div class="ad-title">广告位招商</div>
-      <div class="ad-desc">命理用品 / 课程 / 书籍合作：hello@aluck.cn</div>
-    </div>
-  </div>
+  <div class="ad-slot" data-slot="home"></div>
 
   <section class="section">
     <div class="section-head">
@@ -207,7 +212,7 @@
   </section>
 
   <footer>
-    <div class="footer-brand"><img src="./assets/luck.svg" alt="luck"> aluck.cn · 幸运A</div>
+    <div class="footer-brand"><img src="./assets/xuan-luck.svg" data-art="luck" alt="luck"> aluck.cn · 幸运A</div>
     <p>本站内容属传统民俗文化，仅供娱乐参考，不作人生决策依据。排盘引擎 iztro（MIT），部分星曜断语引自紫微斗数开源解读数据集 v4.0（CC BY 4.0）。</p>
   </footer>
 </div>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>幸运A · 配色对比</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="./assets/luck.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./theme.css">
+<script src="./theme.js"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#f2f2f2;color:#222;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+  .page{width:min(1240px,calc(100% - 32px));margin:0 auto;padding:36px 0 80px}
+  .page > header{margin-bottom:28px}
+  .page > header h1{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:28px;font-weight:500;letter-spacing:2px;margin-bottom:8px}
+  .page > header p{font-size:14px;color:#666;max-width:760px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:22px}
+  .demo{border-radius:18px;overflow:hidden;border:1px solid rgba(0,0,0,.08);background:var(--paper);color:var(--ink);box-shadow:0 2px 14px rgba(0,0,0,.06)}
+  .demo-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:var(--nav-bg);border-bottom:1px solid var(--line-soft)}
+  .demo-head .dh-l{display:flex;align-items:center;gap:10px}
+  .demo-head img{width:30px;height:30px;border-radius:8px;display:block}
+  .demo-head b{font-family:"Songti SC","STSong","serif";font-size:16px;letter-spacing:1px}
+  .demo-head small{font-size:12px;color:var(--muted);display:block;line-height:1.4}
+  .use{background:var(--accent);color:var(--panel);border:none;border-radius:999px;padding:7px 16px;font-size:12px;cursor:pointer;font-family:inherit;font-weight:600;letter-spacing:1px}
+  .demo-body{padding:20px 18px 22px;background:linear-gradient(180deg,var(--paper-top) 0%,var(--paper) 50%,var(--paper-2) 100%)}
+
+  .d-nav{display:flex;gap:6px;margin-bottom:18px}
+  .d-nav span{font-size:13px;color:var(--muted);padding:6px 14px;border-radius:999px}
+  .d-nav span.on{background:var(--ink);color:var(--paper)}
+  .d-eyebrow{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--accent-ink);font-weight:600;margin-bottom:8px}
+  .d-eyebrow::before{content:"";width:22px;height:2px;background:var(--accent)}
+  .d-title{font-family:"Songti SC","STSong","serif";font-size:24px;letter-spacing:2px;margin-bottom:8px;font-weight:500}
+  .d-sub{font-size:13px;color:var(--ink-2);margin-bottom:16px}
+  .d-sub b{color:var(--accent-ink)}
+  .d-btns{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+  .d-btn{background:var(--accent);color:#fff;border:none;border-radius:999px;padding:10px 22px;font-size:14px;font-weight:600;box-shadow:0 2px 8px var(--accent-glow);font-family:inherit}
+  .d-btn.ghost{background:transparent;color:var(--accent-ink);border:1px solid var(--accent);box-shadow:none}
+
+  .d-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);margin-bottom:12px}
+  .d-card h4{font-size:15px;margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .d-card h4 small{font-size:12px;color:var(--muted);font-weight:400}
+  .d-card p{font-size:13px;color:var(--ink-2);margin-bottom:8px}
+  .d-chip{display:inline-block;background:var(--panel-soft);border:1px solid var(--line-soft);border-radius:6px;padding:1px 8px;margin:2px 3px 2px 0;font-size:12px}
+  .d-key{background:var(--panel-soft);color:var(--accent-ink);border:1px solid var(--line);border-radius:999px;font-size:11px;padding:1px 8px;font-weight:500}
+  .d-pros{color:var(--good);font-size:12px;background:var(--good-bg);border-radius:var(--radius-s);padding:7px 11px;margin-bottom:6px}
+  .d-cons{color:var(--bad);font-size:12px;background:var(--bad-bg);border-radius:var(--radius-s);padding:7px 11px;margin-bottom:6px}
+  .d-note{background:var(--panel-soft);border-left:3px solid var(--accent);padding:9px 13px;border-radius:0 var(--radius-s) var(--radius-s) 0;font-size:12px;color:var(--muted)}
+
+  .d-badges{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+  .d-badge{background:var(--panel-soft);border:1px solid var(--line-soft);border-radius:999px;padding:4px 13px;font-size:12px;color:var(--muted)}
+  .d-badge b{color:var(--ink)}
+  .d-motones{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+  .d-mo{border:1px solid var(--line-soft);border-radius:8px;background:var(--panel);padding:7px 9px;font-size:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .d-mo em{font-style:normal;border-radius:4px;padding:0 5px;font-size:11px}
+  .d-mo.s em{background:var(--good-bg);color:var(--good)}
+  .d-mo.j em{background:var(--bad-bg);color:var(--bad)}
+  .d-mo.b em{background:var(--mid-bg);color:var(--gold)}
+  .d-art{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .d-art img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--panel)}
+  .d-foot{display:flex;justify-content:space-between;align-items:center;padding:11px 18px;border-top:1px solid var(--line-soft);font-size:12px;color:var(--muted);background:var(--panel)}
+  .d-sw{display:flex;gap:5px}
+  .d-sw i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.1);display:block}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>幸运A · 配色方案对比</h1>
+    <p>下面每一块都是真实页面里会用到的组件（导航、标题、按钮、命盘卡片、优缺点、术语解释、流月标签、插图），只是套了不同配色。点「应用到全站」后，去首页 / 紫微斗数 / 小六壬三个页面看整体效果；右下角随时可以再切换。</p>
+  </header>
+  <div class="grid" id="grid"></div>
+</div>
+
+<script>
+(function(){
+  var T = window.ALuckTheme.list;
+  var grid = document.getElementById('grid');
+
+  function demo(t){
+    var art = function(n){ return './assets/' + t.id + '-' + n + '.svg'; };
+    return ''
+      + '<section class="demo" data-theme="' + t.id + '">'
+      + '<div class="demo-head"><div class="dh-l"><img src="' + art('luck') + '" alt=""><div><b>' + t.name + '</b><small>' + t.desc + '</small></div></div>'
+      + '<button class="use" data-use="' + t.id + '">应用到全站</button></div>'
+      + '<div class="demo-body">'
+      + '<div class="d-nav"><span>首页</span><span class="on">紫微斗数</span><span>小六壬</span></div>'
+      + '<div class="d-eyebrow">全盘细看 · 免费排盘</div>'
+      + '<div class="d-title">紫微斗数 · 命盘详解</div>'
+      + '<p class="d-sub">输入生辰自动排盘，十二宫逐宫详批——<b>全部免费</b>，本地计算不上传生日。</p>'
+      + '<div class="d-btns"><button class="d-btn">开始排盘</button><button class="d-btn ghost">查看历史</button></div>'
+      + '<div class="d-badges"><span class="d-badge">命主 <b>武曲</b></span><span class="d-badge">身宫 <b>迁移</b></span><span class="d-badge">五行 <b>土五局</b></span></div>'
+      + '<div class="d-card">'
+      +   '<h4>财帛宫 <small>· 癸巳</small><span class="d-key">重点宫</span></h4>'
+      +   '<div><span class="d-chip">武曲</span><span class="d-chip">天府</span><span class="d-chip">禄存</span></div>'
+      +   '<p>钱这块你天生会算账，不是那种乱花的人。存得下来，也知道什么时候该出手。</p>'
+      +   '<div class="d-pros">优势：现金流稳，擅长把资源换成实在的收益。</div>'
+      +   '<div class="d-cons">提醒：容易在人情上多花一笔，自己心里要有本账。</div>'
+      +   '<div class="d-note">禄存是颗存钱星，但怕遇火铃——火铃是火星、铃星两颗煞星，福气遇到它们可能打折、转成麻烦。</div>'
+      + '</div>'
+      + '<div class="d-motones">'
+      +   '<div class="d-mo s"><b>3月</b><em>顺</em></div>'
+      +   '<div class="d-mo j"><b>7月</b><em>忌</em></div>'
+      +   '<div class="d-mo b"><b>11月</b><em>波</em></div>'
+      + '</div>'
+      + '<div class="d-art"><img src="' + art('astrolabe') + '" alt="命盘图"><img src="' + art('palm') + '" alt="掌诀图"></div>'
+      + '</div>'
+      + '<div class="d-foot"><span>' + t.id + '</span><span class="d-sw">'
+      + t.sw.map(function(c){ return '<i style="background:' + c + '"></i>'; }).join('')
+      + '</span></div>'
+      + '</section>';
+  }
+
+  grid.innerHTML = T.map(demo).join('');
+  grid.addEventListener('click', function(e){
+    var b = e.target.closest('[data-use]');
+    if (!b) return;
+    window.ALuckTheme.apply(b.getAttribute('data-use'), true);
+    location.href = './index.html';
+  });
+})();
+</script>
+</body>
+</html>
