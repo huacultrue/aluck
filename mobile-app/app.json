@@ -11,10 +11,7 @@
       "bundleIdentifier": "cn.aluck.app"
     },
     "android": {
-      "package": "cn.aluck.app",
-      "adaptiveIcon": {
-        "backgroundColor": "#FAF7F1"
-      }
+      "package": "cn.aluck.app"
     },
     "extra": {
       "privacyMode": "local-first"
