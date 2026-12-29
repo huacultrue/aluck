@@ -39,3 +39,7 @@ jobs:
       - run: node smoke.test.js
       - run: npx expo install --check
       - run: npx expo config --type public
+      - name: Bundle Android preview app
+        run: EXPO_PUBLIC_PREVIEW_MODE=true npx expo export --platform android --output-dir /tmp/aluck-android-preview
+      - name: Bundle iOS production app
+        run: EXPO_PUBLIC_PREVIEW_MODE=false npx expo export --platform ios --output-dir /tmp/aluck-ios-production
