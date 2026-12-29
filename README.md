@@ -41,3 +41,8 @@ npm run dev           # 本地预览 http://127.0.0.1:8788
 - 部分断语引自「紫微斗数开源解读数据集 v4.0」（Renhuai123/ziwei-doushu，CC BY 4.0）
 - 倪海厦《天纪》体系口径，仅使用改写后的白话断语，不转载原话
 - 全部内容仅供娱乐参考，不作人生决策依据
+
+
+## App（iOS + Android）
+
+跨平台移动端工程位于 `mobile-app/`，使用 Expo / React Native，复用 `aluck-miniprogram/lib/` 中的排盘引擎和共享解读逻辑。开发说明见 [mobile-app/README.md](./mobile-app/README.md)。

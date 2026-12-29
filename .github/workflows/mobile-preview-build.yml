@@ -1,0 +1,116 @@
+name: Mobile preview build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/mobile-app-foundation
+    paths:
+      - "mobile-app/**"
+      - ".github/workflows/mobile-preview-build.yml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android-debug-apk:
+    name: Build Android preview APK
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+      EXPO_PUBLIC_PREVIEW_MODE: "true"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android build tools
+        run: |
+          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --version
+          set +o pipefail
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+          set -o pipefail
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;27.1.12297006" "cmake;3.22.1"
+
+      - name: Install JavaScript dependencies
+        working-directory: mobile-app
+        run: npm install --no-audit
+
+      - name: Run mobile smoke tests and validate app assets
+        working-directory: mobile-app
+        run: node smoke.test.js
+
+      - name: Generate native Android project
+        working-directory: mobile-app
+        env:
+          EXPO_PUBLIC_PREVIEW_MODE: "true"
+        run: npx expo prebuild --platform android --no-install --non-interactive
+
+      - name: Build release preview APK
+        working-directory: mobile-app/android
+        run: ./gradlew --no-daemon assembleRelease
+
+      - name: Upload Android preview APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: aluck-android-preview-apk
+          path: mobile-app/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  ios-simulator-build:
+    name: Build iOS Simulator app
+    runs-on: macos-26
+    env:
+      EXPO_PUBLIC_PREVIEW_MODE: "true"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install JavaScript dependencies
+        working-directory: mobile-app
+        run: npm install --no-audit
+
+      - name: Generate native iOS project
+        working-directory: mobile-app
+        env:
+          EXPO_PUBLIC_PREVIEW_MODE: "true"
+        run: npx expo prebuild --platform ios --no-install --non-interactive
+
+      - name: Install CocoaPods dependencies
+        working-directory: mobile-app
+        run: npx pod-install
+
+      - name: Build iOS Simulator app
+        working-directory: mobile-app/ios
+        run: |
+          WORKSPACE="$(find . -maxdepth 1 -name '*.xcworkspace' -print -quit)"
+          SCHEME="$(xcodebuild -list -json -workspace "$WORKSPACE" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);const a=j.workspace?.schemes||j.project?.schemes||[];console.log(a.find(x=>!x.includes("Pods"))||a[0]);});')"
+          xcodebuild -workspace "$WORKSPACE" -scheme "$SCHEME" -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/AluckDerivedData" CODE_SIGNING_ALLOWED=NO build
+
+      - name: Upload iOS Simulator app
+        uses: actions/upload-artifact@v4
+        with:
+          name: aluck-ios-simulator-app
+          path: ${{ runner.temp }}/AluckDerivedData/Build/Products/Debug-iphonesimulator/*.app
+          if-no-files-found: error
+          retention-days: 14

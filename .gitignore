@@ -6,3 +6,10 @@ node_modules/
 aluck-miniprogram/project.private.config.json
 
 .workbuddy/
+
+# Expo / React Native generated files
+mobile-app/.expo/
+mobile-app/android/
+mobile-app/ios/
+mobile-app/dist/
+mobile-app/.eas/
