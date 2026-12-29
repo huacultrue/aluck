@@ -62,3 +62,40 @@ jobs:
           path: mobile-app/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+
+  ios-simulator-build:
+    name: Build iOS Simulator app
+    runs-on: macos-15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install JavaScript dependencies
+        working-directory: mobile-app
+        run: npm install --no-audit
+
+      - name: Generate native iOS project
+        working-directory: mobile-app
+        env:
+          EXPO_PUBLIC_PREVIEW_MODE: "true"
+        run: npx expo prebuild --platform ios --no-install --non-interactive
+
+      - name: Build iOS Simulator app
+        working-directory: mobile-app/ios
+        run: |
+          PROJECT="$(find . -maxdepth 1 -name '*.xcodeproj' -print -quit)"
+          SCHEME="$(xcodebuild -list -json -project "$PROJECT" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);console.log(j.project.schemes[0]);});')"
+          xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/AluckDerivedData" CODE_SIGNING_ALLOWED=NO build
+
+      - name: Upload iOS Simulator app
+        uses: actions/upload-artifact@v4
+        with:
+          name: aluck-ios-simulator-app
+          path: ${{ runner.temp }}/AluckDerivedData/Build/Products/Debug-iphonesimulator/*.app
+          if-no-files-found: error
+          retention-days: 14
