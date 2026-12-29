@@ -1,15 +1,18 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 declare const require: (id: string) => any;
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, View } from "react-native";
+import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, Share, StatusBar, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 // 沿用 Aluck 现有的本地计算引擎与共享文案层，不重写算法。
 const { astro } = require("../aluck-miniprogram/lib/iztro.min.js");
 const T = require("../aluck-miniprogram/lib/knowledge.js");
 const L = require("../aluck-miniprogram/lib/logic.js");
 const N = require("../aluck-miniprogram/lib/narrative.js");
+const HISTORY_KEY = "@aluck/mobile-history:v1";
+const HISTORY_LIMIT = 30;
 
-type Screen = "home" | "ziwei" | "report" | "xiaoliuren" | "settings";
+type Screen = "home" | "ziwei" | "report" | "xiaoliuren" | "settings" | "history";
 type Gender = "男" | "女";
 const C = { paper:"#FAF7F1", panel:"#FFFDF9", soft:"#F6F0E5", ink:"#2A2622", ink2:"#5A5148", muted:"#94897B", line:"#E6DDCD", accent:"#3B352F", gold:"#C08A3E", good:"#55806A", goodBg:"#EEF3EA", bad:"#9C5B4A", badBg:"#F8EFEC", midBg:"#F7F0E2" };
 const HOURS = ["早子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥","晚子"];
@@ -36,10 +39,40 @@ export default function App(){
  const [screen,setScreen]=useState<Screen>("home"),[gender,setGender]=useState<Gender>("男"),[calendar,setCalendar]=useState<"solar"|"lunar">("solar");
  const [solar,setSolar]=useState("1990-08-16"),[year,setYear]=useState("1990"),[month,setMonth]=useState("7"),[day,setDay]=useState("7"),[leap,setLeap]=useState(false),[hour,setHour]=useState(6);
  const [error,setError]=useState(""),[chartResult,setChartResult]=useState<any>(null),[sixResult,setSixResult]=useState<any>(null);
+ const [history,setHistory]=useState<any[]>([]),[historyReady,setHistoryReady]=useState(false);
+ useEffect(()=>{let active=true;AsyncStorage.getItem(HISTORY_KEY).then(raw=>{if(!active||!raw)return;const parsed=JSON.parse(raw);if(Array.isArray(parsed))setHistory(parsed);}).catch(()=>{}).finally(()=>{if(active)setHistoryReady(true);});return()=>{active=false;};},[]);
+ useEffect(()=>{if(historyReady)AsyncStorage.setItem(HISTORY_KEY,JSON.stringify(history)).catch(()=>{});},[history,historyReady]);
  function nav(v:Screen){setScreen(v);setError("");}
- function createChart(){setError("");try{let chart:any;if(calendar==="solar"){const value=solar.trim(),parts=value.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);if(!parts)throw new Error("阳历日期请按 YYYY-MM-DD 格式填写");const yy=Number(parts[1]),mm=Number(parts[2]),dd=Number(parts[3]),check=new Date(Date.UTC(yy,mm-1,dd));if(check.getUTCFullYear()!==yy||check.getUTCMonth()!==mm-1||check.getUTCDate()!==dd)throw new Error("这个阳历日期不存在，请检查年月日");chart=astro.bySolar(value,hour,gender);}else{const y=Number(year),m=Number(month),d=Number(day);if(!Number.isInteger(y)||y<1900||y>2030||!Number.isInteger(m)||m<1||m>12||!Number.isInteger(d)||d<1||d>30)throw new Error("请检查农历年月日（年份范围 1900–2030）");chart=astro.byLunar(y+"-"+m+"-"+d,hour,gender,leap);const reverse=astro.bySolar(chart.solarDate,hour,gender);const expected=(leap?"闰":"")+MONTHS[m-1]+dayCn(d);const actual=reverse.lunarDate.split("年")[1];if(actual!==expected)throw new Error("这个农历日期不存在（请核对闰月和当月天数）");}const birthYear=Number(String(chart.solarDate).slice(0,4));setChartResult({chart,narrative:N.tell(chart,birthYear,T,L),gender});setScreen("report");}catch(e:any){setError(e?.message||"排盘失败，请检查输入信息");}}
+ function createChart(){
+  setError("");
+  try{
+   let chart:any;
+   if(calendar==="solar"){
+    const value=solar.trim(),parts=value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if(!parts)throw new Error("阳历日期请按 YYYY-MM-DD 格式填写");
+    const yy=Number(parts[1]),mm=Number(parts[2]),dd=Number(parts[3]),check=new Date(Date.UTC(yy,mm-1,dd));
+    if(check.getUTCFullYear()!==yy||check.getUTCMonth()!==mm-1||check.getUTCDate()!==dd)throw new Error("这个阳历日期不存在，请检查年月日");
+    chart=astro.bySolar(value,hour,gender);
+   }else{
+    const y=Number(year),m=Number(month),d=Number(day);
+    if(!Number.isInteger(y)||y<1900||y>2030||!Number.isInteger(m)||m<1||m>12||!Number.isInteger(d)||d<1||d>30)throw new Error("请检查农历年月日（年份范围 1900–2030）");
+    chart=astro.byLunar(y+"-"+m+"-"+d,hour,gender,leap);
+    const reverse=astro.bySolar(chart.solarDate,hour,gender),expected=(leap?"闰":"")+MONTHS[m-1]+dayCn(d),actual=reverse.lunarDate.split("年")[1];
+    if(actual!==expected)throw new Error("这个农历日期不存在（请核对闰月和当月天数）");
+   }
+   const birthYear=Number(String(chart.solarDate).slice(0,4));
+   const result={chart,narrative:N.tell(chart,birthYear,T,L),gender};
+   const entry={id:String(Date.now()),createdAt:new Date().toISOString(),solarDate:chart.solarDate,lunarDate:chart.lunarDate,gender,result};
+   setChartResult(result);
+   setHistory(previous=>[entry,...previous.filter(x=>x.id!==entry.id)].slice(0,HISTORY_LIMIT));
+   setScreen("report");
+  }catch(e:any){setError(e?.message||"排盘失败，请检查输入信息");}
+ }
+ function restoreHistory(entry:any){setChartResult(entry.result);setScreen("report");}
+ function clearHistory(){Alert.alert("清空历史记录","这会删除本机保存的全部排盘记录。",[ {text:"取消",style:"cancel"},{text:"清空",style:"destructive",onPress:()=>setHistory([])} ]);}
+ function shareChart(){if(!chartResult)return;const stars=chartResult.chart.palaces.find((p:any)=>p.name==="命宫")?.majorStars||[];const text="【幸运A · 紫微命盘摘要】\n"+chartResult.chart.fiveElementsClass+" · "+(stars.map((x:any)=>x.name).join("、")||"命宫空宫")+"坐命\n"+chartResult.narrative.summary.zonglun+"\n\n传统民俗文化，仅供娱乐参考，不作人生决策依据。";Share.share({message:text}).catch(()=>{});}
  function createSix(){setError("");try{setSixResult(castNow());}catch(e:any){setError(e?.message||"起课失败，请稍后重试");}}
- const title=screen==="ziwei"?"紫微斗数":screen==="report"?"命盘详解":screen==="xiaoliuren"?"小六壬":screen==="settings"?"设置":"幸运A";
+ const title=screen==="ziwei"?"紫微斗数":screen==="report"?"命盘详解":screen==="xiaoliuren"?"小六壬":screen==="settings"?"设置":screen==="history"?"历史记录":"幸运A";
  return <SafeAreaProvider><SafeAreaView style={s.app} edges={["top","bottom"]}><StatusBar barStyle="dark-content"/>
  {screen!=="home"?<View style={s.topbar}><Pressable onPress={()=>nav(screen==="report"?"ziwei":"home")} style={s.back}><Text style={s.backText}>‹</Text></Pressable><Text style={s.topTitle}>{title}</Text><Text style={s.brandMini}>A幸</Text></View>:null}
 
@@ -65,6 +98,7 @@ export default function App(){
  <View style={s.reportHero}><Text style={s.eyebrow}>YOUR CHART / 命盘摘要</Text><Text style={s.reportTitle}>命盘已生成</Text><Text style={s.reportSub}>{chartResult.chart.solarDate} · {chartResult.gender}命 · {chartResult.chart.lunarDate}</Text><View style={s.pills}><Pill>{chartResult.chart.fiveElementsClass}</Pill><Pill>命主 {chartResult.chart.soul}</Pill><Pill>身主 {chartResult.chart.body}</Pill><Pill>{chartResult.chart.zodiac}年</Pill></View></View>
  <Heading eyebrow="OVERVIEW / 总览" title="先看整体"/>
  <View style={s.content}><Text style={s.contentTitle}>命格总论</Text><Text style={s.body}>{chartResult.narrative.summary.zonglun}</Text><View style={s.separator}/><Text style={s.contentTitle}>性格特质</Text><Text style={s.body}>{chartResult.narrative.summary.xingge}</Text><View style={s.separator}/><Text style={s.contentTitle}>一生大势</Text><Text style={s.body}>{chartResult.narrative.summary.dashi}</Text><View style={s.separator}/><Text style={s.contentTitle}>总结与批语</Text><Text style={s.body}>{chartResult.narrative.summary.piyu}</Text></View>
+ <Btn label="分享命盘摘要" light onPress={shareChart}/>
  <Heading eyebrow="TWELVE PALACES / 十二宫" title="逐宫看细节" hint="共 12 宫"/>
  {chartResult.chart.palaces.map((p:any)=>{const d=chartResult.narrative.palaces.find((x:any)=>x.name===p.name)||{};const stars=(p.majorStars||[]).map((x:any)=>x.name+(x.brightness?" · "+x.brightness:"")+(x.mutagen?" · 化"+x.mutagen:"")).join("　");return <View key={p.name} style={s.palace}><View style={s.palaceHead}><Text style={s.palaceName}>{p.name==="命宫"?"命宫":p.name+"宫"}</Text><Text style={s.palaceBranch}>{p.heavenlyStem}{p.earthlyBranch}</Text>{p.isBodyPalace?<Pill>身宫</Pill>:null}</View><Text style={s.starLine}>{stars||"空宫 · 参考对宫星曜"}</Text>{(d.starTexts||[]).map((v:string,i:number)=><Text key={i} style={s.body}>{v}</Text>)}{d.pros?.length?<Text style={s.pros}>优势：{d.pros.join("；")}</Text>:null}{d.cons?.length?<Text style={s.cons}>留意：{d.cons.join("；")}</Text>:null}{d.closing?<Text style={s.closing}>{d.closing}</Text>:null}</View>})}
  {chartResult.narrative.patterns?<><Heading eyebrow="PATTERNS / 格局" title="格局鉴定"/><View style={s.content}><Text style={s.body}>{chartResult.narrative.patterns.intro}</Text>{chartResult.narrative.patterns.items.map((item:any,i:number)=><View key={i} style={s.subSection}><View style={s.inlineHead}><Text style={s.contentTitle}>{item.name}</Text><Pill tone={item.type==="吉"?"good":"bad"}>{item.type}格</Pill></View><Text style={s.body}>{item.text}</Text></View>)}</View></>:null}
@@ -86,9 +120,14 @@ export default function App(){
  <Text style={s.footnote}>小六壬为传统民俗推演，仅供娱乐参考。</Text>
  </ScrollView>:null}
 
- {screen==="settings"?<ScrollView contentContainerStyle={s.page}><Text style={s.eyebrow}>PREFERENCES / 偏好</Text><Text style={s.pageTitle}>简单、安心地使用</Text><Text style={s.pageIntro}>本版先保留必要设置与产品说明，账号和云端同步暂不启用。</Text>
- <View style={s.content}><Text style={s.contentTitle}>隐私说明</Text><Text style={s.body}>紫微排盘与小六壬计算均在设备本地完成。当前版本不创建账号、不上传生辰资料，也不提供跨设备云同步。</Text><View style={s.separator}/><Text style={s.contentTitle}>计算引擎</Text><Text style={s.body}>紫微斗数排盘使用 iztro v2.6.5。知识库与白话解读沿用 Aluck 仓库的共享逻辑。</Text><View style={s.separator}/><Text style={s.contentTitle}>联系与反馈</Text><Text style={s.body}>hello@aluck.cn</Text></View>
+ {screen==="settings"?<ScrollView contentContainerStyle={s.page}><Text style={s.eyebrow}>PREFERENCES / 偏好</Text><Text style={s.pageTitle}>简单、安心地使用</Text><Text style={s.pageIntro}>账号和云端同步暂不启用；个人排盘资料只保存在本机。</Text>
+ <View style={s.content}><Text style={s.contentTitle}>隐私说明</Text><Text style={s.body}>排盘和起课在设备本地完成。历史记录存放在本机应用存储空间，不会上传到服务器；你可以随时在历史记录页面清空。</Text><View style={s.separator}/><Text style={s.contentTitle}>计算引擎</Text><Text style={s.body}>紫微斗数排盘使用 iztro v2.6.5。知识库与白话解读沿用 Aluck 仓库的共享逻辑。</Text><View style={s.separator}/><Text style={s.contentTitle}>联系与反馈</Text><Text style={s.body}>hello@aluck.cn</Text><Btn label="查看历史排盘记录" light onPress={()=>nav("history")}/></View>
  <View style={s.notice}><Text style={s.noticeTitle}>免责声明</Text><Text style={s.noticeText}>内容属于传统民俗文化娱乐参考，不替代医疗、法律、财务等专业建议，不作为重大决策依据。</Text></View><Text style={s.footer}>幸运A · aluck.cn · App 内测原型</Text></ScrollView>:null}
+
+ {screen==="history"?<ScrollView contentContainerStyle={s.page}><Text style={s.eyebrow}>LOCAL HISTORY / 本机记录</Text><Text style={s.pageTitle}>历史排盘</Text><Text style={s.pageIntro}>最近 {HISTORY_LIMIT} 条记录只保存在这台设备上。点击记录可重新打开报告。</Text>
+ <View style={s.historyHeader}><Text style={s.contentTitle}>共 {history.length} 条记录</Text>{history.length>0?<Pressable onPress={clearHistory}><Text style={s.dangerLink}>清空记录</Text></Pressable>:null}</View>
+ {history.length===0?<View style={s.notice}><Text style={s.noticeTitle}>暂时没有记录</Text><Text style={s.noticeText}>完成一次紫微排盘后，记录会自动保存在本机。</Text><Btn label="现在去排盘" onPress={()=>nav("ziwei")}/></View>:history.map((item:any)=><Pressable key={item.id} onPress={()=>restoreHistory(item)} style={s.historyItem}><View style={s.historyItemTop}><Text style={s.historyDate}>{new Date(item.createdAt).toLocaleString("zh-CN")}</Text><Pill>{item.gender}命</Pill></View><Text style={s.historyBirth}>{item.solarDate} · 农历{item.lunarDate}</Text><Text style={s.historySummary} numberOfLines={3}>{item.result?.narrative?.summary?.zonglun||"命盘记录"}</Text><Text style={s.link}>打开报告 →</Text></Pressable>)}
+ <Text style={s.footnote}>卸载应用或清除应用数据后，本机历史记录可能一并删除。</Text></ScrollView>:null}
 
  {screen!=="report"?<View style={s.tabs}><Tab label="首页" symbol="⌂" active={screen==="home"} onPress={()=>nav("home")}/><Tab label="紫微" symbol="紫" active={screen==="ziwei"} onPress={()=>nav("ziwei")}/><Tab label="小六壬" symbol="壬" active={screen==="xiaoliuren"} onPress={()=>nav("xiaoliuren")}/><Tab label="设置" symbol="⚙" active={screen==="settings"} onPress={()=>nav("settings")}/></View>:null}
  </SafeAreaView></SafeAreaProvider>;
@@ -106,5 +145,5 @@ const s=StyleSheet.create({
  form:{backgroundColor:C.panel,borderWidth:1,borderColor:C.line,borderRadius:18,padding:18},label:{fontSize:13,fontWeight:"700",color:C.ink,marginBottom:9},segment:{flexDirection:"row",backgroundColor:C.soft,borderRadius:11,padding:4},segmentItem:{flex:1,alignItems:"center",paddingVertical:10,borderRadius:8},segmentOn:{backgroundColor:C.accent},segmentText:{fontSize:13,color:C.ink2},segmentTextOn:{color:C.panel,fontWeight:"700"},field:{marginTop:18},input:{height:47,borderWidth:1,borderColor:C.line,borderRadius:10,paddingHorizontal:12,color:C.ink,backgroundColor:C.panel,fontSize:14},helper:{fontSize:11,color:C.muted,marginTop:7},dateRow:{flexDirection:"row",gap:8},dateInput:{flex:1,minWidth:0},checkRow:{flexDirection:"row",alignItems:"center",gap:8,marginTop:12},checkbox:{width:18,height:18,borderRadius:5,borderWidth:1,borderColor:C.line,alignItems:"center",justifyContent:"center"},checkboxOn:{backgroundColor:C.accent,borderColor:C.accent},checkMark:{fontSize:12,color:C.panel},hourGrid:{flexDirection:"row",flexWrap:"wrap",gap:7},hourItem:{width:"23%",height:38,borderRadius:9,borderWidth:1,borderColor:C.line,backgroundColor:C.panel,alignItems:"center",justifyContent:"center"},hourOn:{backgroundColor:C.accent,borderColor:C.accent},hourText:{fontSize:12,color:C.ink2},hourTextOn:{color:C.panel,fontWeight:"700"},btn:{height:48,borderRadius:24,backgroundColor:C.accent,alignItems:"center",justifyContent:"center",marginTop:20},btnText:{fontSize:14,fontWeight:"700",color:C.panel},btnLight:{backgroundColor:C.panel,borderWidth:1,borderColor:C.line},btnLightText:{color:C.ink},footnote:{fontSize:10,color:C.muted,textAlign:"center",marginTop:12},error:{fontSize:12,color:C.bad,marginTop:14},
  subSection:{marginTop:10,paddingTop:10,borderTopWidth:1,borderTopColor:C.line},inlineHead:{flexDirection:"row",alignItems:"center",gap:8},decadeRow:{paddingVertical:9,borderBottomWidth:1,borderBottomColor:C.line},decadeCurrent:{backgroundColor:C.soft,borderRadius:10,paddingHorizontal:10},reportHero:{backgroundColor:C.panel,borderWidth:1,borderColor:C.line,borderRadius:18,padding:18,marginBottom:20},reportTitle:{fontSize:26,fontFamily:"serif",color:C.ink},reportSub:{fontSize:11,color:C.muted,marginTop:7},content:{backgroundColor:C.panel,borderWidth:1,borderColor:C.line,borderRadius:16,padding:16,marginBottom:14},contentTitle:{fontSize:14,fontWeight:"700",color:C.accent,marginBottom:7},body:{fontSize:13,lineHeight:22,color:C.ink2,marginBottom:8},separator:{height:1,backgroundColor:C.line,marginVertical:10},palace:{backgroundColor:C.panel,borderWidth:1,borderColor:C.line,borderRadius:14,padding:14,marginBottom:10},palaceHead:{flexDirection:"row",alignItems:"center",gap:9},palaceName:{fontSize:15,fontWeight:"700",color:C.ink},palaceBranch:{fontSize:11,color:C.muted,marginRight:"auto"},starLine:{fontSize:12,color:C.gold,fontWeight:"600",marginVertical:9},pros:{fontSize:12,lineHeight:20,color:C.good,backgroundColor:C.goodBg,padding:9,borderRadius:8,marginTop:7},cons:{fontSize:12,lineHeight:20,color:C.bad,backgroundColor:C.badBg,padding:9,borderRadius:8,marginTop:7},closing:{fontSize:12,lineHeight:20,color:C.ink2,backgroundColor:C.soft,padding:10,borderRadius:8,marginTop:8},
  timeCard:{backgroundColor:C.panel,borderWidth:1,borderColor:C.line,borderRadius:16,padding:18,marginTop:18},timeValue:{fontSize:20,fontFamily:"serif",color:C.ink,marginBottom:5},sixGrid:{flexDirection:"row",flexWrap:"wrap",gap:9,marginBottom:12},sixCell:{width:"31%",minHeight:92,borderWidth:1,borderColor:C.line,borderRadius:12,backgroundColor:C.panel,padding:10},sixActive:{borderWidth:2,borderColor:C.gold,backgroundColor:C.soft},sixIndex:{fontSize:9,color:C.muted},sixName:{fontSize:18,fontFamily:"serif",color:C.ink,marginTop:5},sixHint:{fontSize:10,color:C.muted,marginTop:2},hit:{fontSize:9,color:C.gold,fontWeight:"700",marginTop:5},resultHero:{backgroundColor:C.panel,borderWidth:1,borderColor:C.line,borderRadius:16,padding:17,marginTop:12},resultName:{fontSize:33,fontFamily:"serif",color:C.ink,marginVertical:5},listText:{fontSize:12,lineHeight:21,color:C.ink2,marginBottom:6},
- tabs:{height:64,borderTopWidth:1,borderTopColor:C.line,backgroundColor:C.panel,flexDirection:"row",alignItems:"center",justifyContent:"space-around"},tab:{flex:1,alignItems:"center",justifyContent:"center",gap:3},tabIcon:{fontSize:17,color:C.muted},tabText:{fontSize:10,color:C.muted},tabSelected:{color:C.accent,fontWeight:"700"}
+ historyHeader:{flexDirection:"row",justifyContent:"space-between",alignItems:"center",marginTop:14,marginBottom:8},dangerLink:{fontSize:12,color:C.bad,fontWeight:"700"},historyItem:{backgroundColor:C.panel,borderWidth:1,borderColor:C.line,borderRadius:14,padding:15,marginBottom:10},historyItemTop:{flexDirection:"row",justifyContent:"space-between",alignItems:"center"},historyDate:{fontSize:10,color:C.muted},historyBirth:{fontSize:13,color:C.ink,fontWeight:"700",marginTop:9},historySummary:{fontSize:12,lineHeight:20,color:C.ink2,marginTop:8,marginBottom:8}, tabs:{height:64,borderTopWidth:1,borderTopColor:C.line,backgroundColor:C.panel,flexDirection:"row",alignItems:"center",justifyContent:"space-around"},tab:{flex:1,alignItems:"center",justifyContent:"center",gap:3},tabIcon:{fontSize:17,color:C.muted},tabText:{fontSize:10,color:C.muted},tabSelected:{color:C.accent,fontWeight:"700"}
 });
