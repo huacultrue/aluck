@@ -9,13 +9,20 @@
     "backgroundColor": "#FAF7F1",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "cn.aluck.app"
+      "bundleIdentifier": "cn.aluck.app",
+      "buildNumber": "1"
     },
     "android": {
-      "package": "cn.aluck.app"
+      "package": "cn.aluck.app",
+      "versionCode": 1
     },
     "extra": {
       "privacyMode": "local-first"
+    },
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FAF7F1"
     }
   }
 }
