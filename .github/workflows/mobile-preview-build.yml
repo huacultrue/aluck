@@ -1,10 +1,6 @@
 name: Mobile preview build
 
 on:
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
   workflow_dispatch:
   push:
     branches:
@@ -12,6 +8,10 @@ concurrency:
     paths:
       - "mobile-app/**"
       - ".github/workflows/mobile-preview-build.yml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   android-debug-apk:
