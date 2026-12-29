@@ -2,9 +2,9 @@ import React, { useEffect, useState } from "react";
 declare const require: (id: string) => any;
 declare const process: { env: { EXPO_PUBLIC_PREVIEW_MODE?: string } };
 import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, Share, StatusBar, StyleSheet, Text, TextInput, View } from "react-native";
-const { MONTHS, parseLunar, dayCn } = require("./date-utils.js");
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+const { MONTHS, parseLunar, dayCn } = require("./date-utils.js");
 
 // 沿用 Aluck 现有的本地计算引擎与共享文案层，不重写算法。
 const { astro } = require("../aluck-miniprogram/lib/iztro.min.js");
