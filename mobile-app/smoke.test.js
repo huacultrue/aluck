@@ -6,6 +6,25 @@ const { astro } = require("../aluck-miniprogram/lib/iztro.min.js");
 const T = require("../aluck-miniprogram/lib/knowledge.js");
 const L = require("../aluck-miniprogram/lib/logic.js");
 const N = require("../aluck-miniprogram/lib/narrative.js");
+const { parseLunar, dayCn } = require("./date-utils.js");
+
+const lunarCases = [
+  ["2026年正月初一", 1, 1, false],
+  ["2026年七月初十", 7, 10, false],
+  ["2026年十一月廿九", 11, 29, false],
+  ["2026年冬月初十", 11, 10, false],
+  ["2026年十二月三十", 12, 30, false],
+  ["2026年腊月廿九", 12, 29, false],
+  ["2026年闰二月廿九", 2, 29, true],
+];
+for (const [value, month, day, leap] of lunarCases) {
+  assert.deepEqual(parseLunar(value), { month, day, leap }, `Lunar date parse failed: ${value}`);
+}
+assert.equal(parseLunar("not a lunar date"), null, "Invalid lunar date must be rejected");
+for (let day = 1; day <= 30; day += 1) {
+  assert.deepEqual(parseLunar(`2026年七月${dayCn(day)}`), { month: 7, day, leap: false },
+    `Lunar day ${day} must round-trip`);
+}
 
 const chart = astro.bySolar("1990-08-16", 6, "男");
 assert.equal(chart.palaces.length, 12, "Zi Wei chart must contain 12 palaces");
