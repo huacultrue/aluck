@@ -10,6 +10,7 @@
 - 小六壬：当前时间起课、六宫高亮、三传过程、分类参考
 - 设置、本机历史记录（最多 30 条，可恢复、可清空）和传统文化免责声明
 - 使用系统分享菜单分享命盘摘要（不附带出生日期）
+- 幸运A 品牌图标（1024×1024），原生启动画面
 - 宣纸墨韵配色，适配 iOS 与 Android
 
 ## 本地运行
@@ -28,9 +29,10 @@ npx expo start
 ```bash
 npm run build:android:preview
 npm run build:ios:preview
+npm run build:ios:simulator
 ```
 
-Android preview profile 输出可侧载安装的 APK；iOS preview 使用内部测试分发。正式商店构建使用 `build:*:production` 脚本。preview profile 会设置 `EXPO_PUBLIC_PREVIEW_MODE=true`，production profile 设为 `false`。
+Android preview profile 输出可侧载安装的 APK；iOS preview 使用内部测试分发（需要 Apple Developer 签名配置）。`build:ios:simulator` 输出用于 iOS 模拟器的包，不需要真机分发证书。正式商店构建使用 `build:*:production` 脚本。所有 preview profile 会设置 `EXPO_PUBLIC_PREVIEW_MODE=true`，production profile 设为 `false`。
 
 
 ## 工程说明
