@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 declare const require: (id: string) => any;
 declare const process: { env: { EXPO_PUBLIC_PREVIEW_MODE?: string } };
-import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, Share, StatusBar, StyleSheet, Text, TextInput, View } from "react-native";
+import { Alert, BackHandler, KeyboardAvoidingView, Platform, Pressable, ScrollView, Share, StatusBar, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 const { MONTHS, parseLunar, dayCn } = require("./date-utils.js");
@@ -56,6 +56,15 @@ export default function App(){
  const [history,setHistory]=useState<any[]>([]),[historyReady,setHistoryReady]=useState(false);
  useEffect(()=>{let active=true;AsyncStorage.getItem(HISTORY_KEY).then(raw=>{if(!active||!raw)return;const parsed=JSON.parse(raw);if(Array.isArray(parsed))setHistory(parsed);}).catch(()=>{}).finally(()=>{if(active)setHistoryReady(true);});return()=>{active=false;};},[]);
  useEffect(()=>{if(historyReady)AsyncStorage.setItem(HISTORY_KEY,JSON.stringify(history)).catch(()=>{});},[history,historyReady]);
+ useEffect(()=>{
+  const subscription=BackHandler.addEventListener("hardwareBackPress",()=>{
+   if(screen==="home")return false;
+   setScreen(screen==="report"?"ziwei":"home");
+   setError("");
+   return true;
+  });
+  return ()=>subscription.remove();
+ },[screen]);
  function nav(v:Screen){setScreen(v);setError("");}
  function createChart(){
   setError("");
