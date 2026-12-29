@@ -65,7 +65,7 @@ jobs:
 
   ios-simulator-build:
     name: Build iOS Simulator app
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - name: Check out source
         uses: actions/checkout@v4
