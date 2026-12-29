@@ -36,4 +36,6 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npx tsc --noEmit
+      - run: node smoke.test.js
+      - run: npx expo install --check
       - run: npx expo config --type public
