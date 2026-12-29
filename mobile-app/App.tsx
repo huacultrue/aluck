@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 declare const require: (id: string) => any;
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, View } from "react-native";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
 // 沿用 Aluck 现有的本地计算引擎与共享文案层，不重写算法。
 const { astro } = require("../aluck-miniprogram/lib/iztro.min.js");
@@ -39,7 +40,7 @@ export default function App(){
  function createChart(){setError("");try{let chart:any;if(calendar==="solar"){if(!/^\d{4}-\d{2}-\d{2}$/.test(solar.trim()))throw new Error("阳历日期请按 YYYY-MM-DD 格式填写");chart=astro.bySolar(solar.trim(),hour,gender);}else{const y=Number(year),m=Number(month),d=Number(day);if(!Number.isInteger(y)||y<1900||y>2030||!Number.isInteger(m)||m<1||m>12||!Number.isInteger(d)||d<1||d>30)throw new Error("请检查农历年月日（年份范围 1900–2030）");chart=astro.byLunar(y+"-"+m+"-"+d,hour,gender,leap);}const birthYear=Number(String(chart.solarDate).slice(0,4));setChartResult({chart,narrative:N.tell(chart,birthYear,T,L),gender});setScreen("report");}catch(e:any){setError(e?.message||"排盘失败，请检查输入信息");}}
  function createSix(){setError("");try{setSixResult(castNow());}catch(e:any){setError(e?.message||"起课失败，请稍后重试");}}
  const title=screen==="ziwei"?"紫微斗数":screen==="report"?"命盘详解":screen==="xiaoliuren"?"小六壬":screen==="settings"?"设置":"幸运A";
- return <View style={s.app}><StatusBar barStyle="dark-content" backgroundColor={C.paper}/>
+ return <SafeAreaProvider><SafeAreaView style={s.app} edges={["top","bottom"]}><StatusBar barStyle="dark-content" backgroundColor={C.paper}/>
  {screen!=="home"?<View style={s.topbar}><Pressable onPress={()=>nav(screen==="report"?"ziwei":"home")} style={s.back}><Text style={s.backText}>‹</Text></Pressable><Text style={s.topTitle}>{title}</Text><Text style={s.brandMini}>A幸</Text></View>:null}
 
  {screen==="home"?<ScrollView contentContainerStyle={s.page}>
@@ -90,7 +91,7 @@ export default function App(){
  <View style={s.notice}><Text style={s.noticeTitle}>免责声明</Text><Text style={s.noticeText}>内容属于传统民俗文化娱乐参考，不替代医疗、法律、财务等专业建议，不作为重大决策依据。</Text></View><Text style={s.footer}>幸运A · aluck.cn · App 内测原型</Text></ScrollView>:null}
 
  {screen!=="report"?<View style={s.tabs}><Tab label="首页" symbol="⌂" active={screen==="home"} onPress={()=>nav("home")}/><Tab label="紫微" symbol="紫" active={screen==="ziwei"} onPress={()=>nav("ziwei")}/><Tab label="小六壬" symbol="壬" active={screen==="xiaoliuren"} onPress={()=>nav("xiaoliuren")}/><Tab label="设置" symbol="⚙" active={screen==="settings"} onPress={()=>nav("settings")}/></View>:null}
- </View>;
+ </SafeAreaView></SafeAreaProvider>;
 }
 
 const s=StyleSheet.create({
