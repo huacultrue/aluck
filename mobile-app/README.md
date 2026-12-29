@@ -11,7 +11,7 @@
 - 宣纸墨韵配色，适配 iOS 与 Android
 
 ## 本地运行
-需要 Node.js 22.13 或更新版本。当前配置采用 Expo SDK 58 稳定版。
+需要 Node.js 22.13 或更新版本。当前配置采用 Expo SDK 58（React Native 0.88） 稳定版。
 
 ```bash
 cd mobile-app
@@ -20,7 +20,7 @@ npx expo start
 ```
 
 ## 工程说明
-- App.tsx：移动端界面和交互。
+- App.tsx：移动端界面和交互，使用 Safe Area 处理 iPhone 刘海屏与系统手势区域。
 - metro.config.js：允许 Metro 访问仓库根目录中的既有模块。
 - ../aluck-miniprogram/lib/iztro.min.js：紫微斗数排盘引擎。
 - ../aluck-miniprogram/lib/knowledge.js、logic.js、narrative.js：共享断语、逻辑和叙述层。
