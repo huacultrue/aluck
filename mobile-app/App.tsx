@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 declare const require: (id: string) => any;
 declare const process: { env: { EXPO_PUBLIC_PREVIEW_MODE?: string } };
 import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, Share, StatusBar, StyleSheet, Text, TextInput, View } from "react-native";
+const { MONTHS, parseLunar, dayCn } = require("./date-utils.js");
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
@@ -34,9 +35,6 @@ type Screen = "home" | "ziwei" | "report" | "xiaoliuren" | "settings" | "history
 type Gender = "男" | "女";
 const C = { paper:"#FAF7F1", panel:"#FFFDF9", soft:"#F6F0E5", ink:"#2A2622", ink2:"#5A5148", muted:"#94897B", line:"#E6DDCD", accent:"#3B352F", gold:"#C08A3E", good:"#55806A", goodBg:"#EEF3EA", bad:"#9C5B4A", badBg:"#F8EFEC", midBg:"#F7F0E2" };
 const HOURS = ["早子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥","晚子"];
-const MONTHS = ["正月","二月","三月","四月","五月","六月","七月","八月","九月","十月","冬月","腊月"];
-const M_CN:Record<string,number> = {正:1,二:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9,十:10,冬:11,腊:12};
-const N_CN:Record<string,number> = {一:1,二:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9};
 const SIX:any[] = [
  {name:"大安",tag:"平稳",tone:"good",general:"大安主大安大通，事情有根基，适合稳步推进。",items:["求事：按计划推进，适合把基础工作做扎实。","财运：以稳定积累为主，避免贪快。","感情：重在稳定沟通，细水长流。","健康：传统推演不能判断病情，身体不适请及时就医。","出行：出发前做好常规准备。","失物：先从常用位置和近期活动范围查找。"],advice:"求稳不求快，把眼前的事情做扎实。"},
  {name:"留连",tag:"缓一缓",tone:"mid",general:"留连主反复与拖延，事情可能需要多一点时间。",items:["求事：把步骤拆开，逐项跟进。","财运：关注现金流与约定细节，不因焦虑仓促决定。","感情：少猜测，多沟通，把问题说清楚。","健康：传统推演不能判断病情，身体不适请及时就医。","出行：行程预留弹性时间。","失物：扩大搜索范围，回想最后使用位置。"],advice:"慢一点、理清楚，再决定下一步。"},
@@ -45,8 +43,6 @@ const SIX:any[] = [
  {name:"小安",tag:"小顺",tone:"mid",general:"小安主小事渐顺，适合整理、维护和完成手头任务。",items:["求事：先完成可控的小目标。","财运：做好预算与日常管理。","感情：重视日常陪伴与细节。","健康：传统推演不能判断病情，身体不适请及时就医。","出行：提前检查路线和必需品。","失物：从家中、办公处等熟悉区域开始找。"],advice:"先把小事做好，保持稳定节奏。"},
  {name:"空亡",tag:"观望",tone:"bad",general:"空亡提醒结果可能暂时不明朗。适合补充信息、检查风险，暂缓不必要的承诺。",items:["求事：重新确认目标、条件和可行路径。","财运：警惕不明信息，避免冲动转账或担保。","感情：给彼此空间，不强求即时答复。","健康：传统推演不能判断病情，身体不适请及时就医。","出行：再次确认时间、地点和预订信息。","失物：先整理线索，避免重复无效寻找。"],advice:"先止住冲动，补齐信息，再决定是否行动。"}
 ];
-function parseLunar(v:string){const m=v.match(/年(闰)?(.+)月(.+)$/);if(!m)return null;const month=M_CN[m[2]]||0,d=m[3];let day=0;if(d==="三十")day=30;else if(d==="二十")day=20;else if(d.startsWith("初"))day=N_CN[d[1]]||0;else if(d.startsWith("十"))day=10+(N_CN[d[1]]||0);else if(d.startsWith("廿"))day=20+(N_CN[d[1]]||0);return month&&day?{month,day}:null;}
-function dayCn(n:number){const a=["一","二","三","四","五","六","七","八","九","十"];if(n<=10)return"初"+a[n-1];if(n<20)return"十"+a[n-11];if(n===20)return"二十";if(n<30)return"廿"+a[n-21];return"三十";}
 function castNow(){const now=new Date(),h=now.getHours(),hn=Math.floor(((h+1)%24)/2)+1,ti=h===23?12:Math.floor((h+1)/2),solar=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");const chart=astro.bySolar(solar,ti,"男"),lunar=parseLunar(chart.lunarDate);if(!lunar)throw new Error("当前农历时间换算失败");const a=(lunar.month-1)%6,b=(a+lunar.day-1)%6,c=(b+hn-1)%6,branches=["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];return{...SIX[c],hit:c,solarText:solar+" "+String(h).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0"),lunarText:"农历"+chart.lunarDate+" · "+branches[hn-1]+"时",process:MONTHS[lunar.month-1]+dayCn(lunar.day)+" · "+branches[hn-1]+"时："+MONTHS[lunar.month-1]+"从大安起数至「"+SIX[a].name+"」；"+dayCn(lunar.day)+"从"+SIX[a].name+"起数至「"+SIX[b].name+"」；"+branches[hn-1]+"时从"+SIX[b].name+"起数至「"+SIX[c].name+"」。"};}
 function Btn({label,onPress,light=false}:{label:string;onPress:()=>void;light?:boolean}){return <Pressable onPress={onPress} style={({pressed})=>[s.btn,light&&s.btnLight,pressed&&{opacity:.78}]}><Text style={[s.btnText,light&&s.btnLightText]}>{label}</Text></Pressable>}
 function Pill({children,tone="default"}:{children:React.ReactNode;tone?:string}){const st=tone==="good"?s.pillGood:tone==="bad"?s.pillBad:tone==="mid"?s.pillMid:s.pillDefault;return <View style={[s.pill,st]}><Text style={s.pillText}>{children}</Text></View>}
