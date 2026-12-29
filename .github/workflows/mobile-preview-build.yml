@@ -50,6 +50,10 @@ jobs:
         working-directory: mobile-app
         run: npm install --no-audit
 
+      - name: Run mobile smoke tests and validate app assets
+        working-directory: mobile-app
+        run: node smoke.test.js
+
       - name: Generate native Android project
         working-directory: mobile-app
         env:
