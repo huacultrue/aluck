@@ -16,13 +16,17 @@ const GLOSSARY = [
  ["命宫","整张盘的核心，代表传统紫微斗数所说的先天性格与整体格局。"],
  ["身宫","后天发展重心；命宫看先天底色，身宫看后天更容易投入的领域。"],
  ["主星","每宫的主要星曜，决定该宫在传统解读中的基本主题。"],
- ["庙旺利平陷","星曜亮度等级的传统术语，用于描述星曜在不同位置的状态。"],
+ ["庙·旺·利·平·陷","星曜亮度等级的传统术语，用于描述星曜在不同位置的状态。"],
  ["四化（禄权科忌）","化禄、化权、化科、化忌是传统紫微斗数的四种变化标记。"],
  ["三方四正","以本宫及其关联宫位合看整体结构的一种传统分析方法。"],
  ["大限","以十年为一段的运程划分，用来观察人生阶段主题。"],
  ["流年","按年份观察命盘变化的传统方法，不代表现实结果必然发生。"],
+ ["格局","由特定星曜组合形成的传统结构，需要结合全盘与行运看待。"],
+ ["命主 / 身主","命主代表传统盘法中的先天标签，身主则是另一项辅助取象。"],
  ["五行局","水二局、木三局等传统分类，与排盘及大限起算有关。"],
- ["空宫","某宫没有主星时，传统解读会结合对宫星曜一并参考。"]
+ ["空宫","某宫没有主星时，传统解读会结合对宫星曜一并参考。"],
+ ["辅弼杂曜","文昌、文曲、左辅、右弼等辅助星曜，会补充主星的解释。"],
+ ["虚岁","传统计龄方式，出生即一岁，通常按农历新年递增。"]
 ];
 const PREVIEW_MODE = process.env.EXPO_PUBLIC_PREVIEW_MODE === "true";
 
@@ -114,7 +118,7 @@ export default function App(){
  <View style={s.content}><Text style={s.contentTitle}>命盘基础信息</Text><Text style={s.body}>{chartResult.chart.fiveElementsClass} · 命主 {chartResult.chart.soul} · 身主 {chartResult.chart.body} · {chartResult.chart.zodiac}年</Text><Text style={s.body}>命宫主星：{(chartResult.chart.palaces.find((p:any)=>p.name==="命宫")?.majorStars||[]).map((x:any)=>x.name).join("、")||"空宫（参考对宫星曜）"}</Text><Text style={s.helper}>十二宫、格局、四化和大限为免费内容；详解章节按产品正式解锁规则开放。</Text></View>
  <Btn label="分享命盘摘要" light onPress={shareChart}/>
  <Heading eyebrow="TWELVE PALACES / 十二宫" title="逐宫看细节" hint="共 12 宫"/>
- {chartResult.chart.palaces.map((p:any)=>{const d=chartResult.narrative.palaces.find((x:any)=>x.name===p.name)||{};const stars=(p.majorStars||[]).map((x:any)=>x.name+(x.brightness?" · "+x.brightness:"")+(x.mutagen?" · 化"+x.mutagen:"")).join("　");return <View key={p.name} style={s.palace}><View style={s.palaceHead}><Text style={s.palaceName}>{p.name==="命宫"?"命宫":p.name+"宫"}</Text><Text style={s.palaceBranch}>{p.heavenlyStem}{p.earthlyBranch}</Text>{p.isBodyPalace?<Pill>身宫</Pill>:null}</View><Text style={s.starLine}>{stars||"空宫 · 参考对宫星曜"}</Text>{(d.starTexts||[]).map((v:string,i:number)=><Text key={i} style={s.body}>{v}</Text>)}{d.pros?.length?<Text style={s.pros}>优势：{d.pros.join("；")}</Text>:null}{d.cons?.length?<Text style={s.cons}>留意：{d.cons.join("；")}</Text>:null}{d.closing?<Text style={s.closing}>{d.closing}</Text>:null}</View>})}
+ {chartResult.chart.palaces.map((p:any)=>{const d=chartResult.narrative.palaces.find((x:any)=>x.name===p.name)||{};const stars=(p.majorStars||[]).map((x:any)=>x.name+(x.brightness?" · "+x.brightness:"")+(x.mutagen?" · 化"+x.mutagen:"")).join("　");return <View key={p.name} style={s.palace}><View style={s.palaceHead}><Text style={s.palaceName}>{p.name==="命宫"?"命宫":p.name+"宫"}</Text><Text style={s.palaceBranch}>{p.heavenlyStem}{p.earthlyBranch}</Text>{p.isBodyPalace?<Pill>身宫</Pill>:null}</View><Text style={s.starLine}>{stars||"空宫 · 参考对宫星曜"}</Text>{(d.starTexts||[]).map((v:string,i:number)=><Text key={i} style={s.body}>{v}</Text>)}{d.pros?.length?<Text style={s.pros}>优势：{d.pros.join("；")}</Text>:null}{d.cons?.length?<Text style={s.cons}>留意：{d.cons.join("；")}</Text>:null}{d.auxText?<Text style={s.helper}>{d.auxText}</Text>:null}{d.organText?<Text style={s.helper}>{d.organText}</Text>:null}{d.closing?<Text style={s.closing}>{d.closing}</Text>:null}</View>})}
  {chartResult.narrative.patterns?<><Heading eyebrow="PATTERNS / 格局" title="格局鉴定"/><View style={s.content}><Text style={s.body}>{chartResult.narrative.patterns.intro}</Text>{chartResult.narrative.patterns.items.map((item:any,i:number)=><View key={i} style={s.subSection}><View style={s.inlineHead}><Text style={s.contentTitle}>{item.name}</Text><Pill tone={item.type==="吉"?"good":"bad"}>{item.type}格</Pill></View><Text style={s.body}>{item.text}</Text></View>)}</View></>:null}
  {chartResult.narrative.sihua?<><Heading eyebrow="SIHUA / 四化" title="四化主线"/><View style={s.content}><Text style={s.body}>{chartResult.narrative.sihua.intro}</Text>{chartResult.narrative.sihua.lines.map((line:any,i:number)=><View key={i} style={s.subSection}><Text style={s.contentTitle}>{line.title}</Text><Text style={s.body}>{line.text}</Text></View>)}</View></>:null}
  {chartResult.narrative.decadal?<><Heading eyebrow="DECADAL / 大限" title="十年大限"/><View style={s.content}><Text style={s.body}>{chartResult.narrative.decadal.intro}</Text>{chartResult.narrative.decadal.items.map((item:any,i:number)=><View key={i} style={[s.decadeRow,item.isNow&&s.decadeCurrent]}><Text style={s.contentTitle}>{item.range[0]}–{item.range[1]}岁 · {item.palace}</Text>{item.isNow?<Pill tone="good">当前</Pill>:null}<Text style={s.body}>主题：{item.theme}</Text><Text style={s.starLine}>{item.stars.length?item.stars.join(" · "):"空宫"}</Text></View>)}{chartResult.narrative.decadal.currentDetail?<View style={s.subSection}><Text style={s.contentTitle}>{chartResult.narrative.decadal.currentDetail.title}</Text><Text style={s.body}>{chartResult.narrative.decadal.currentDetail.text}</Text>{chartResult.narrative.decadal.currentDetail.pros?.length?<Text style={s.pros}>助力：{chartResult.narrative.decadal.currentDetail.pros.join("；")}</Text>:null}{chartResult.narrative.decadal.currentDetail.cons?.length?<Text style={s.cons}>留意：{chartResult.narrative.decadal.currentDetail.cons.join("；")}</Text>:null}</View>:null}</View></>:null}
