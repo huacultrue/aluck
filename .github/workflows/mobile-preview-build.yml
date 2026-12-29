@@ -11,7 +11,7 @@ on:
 
 jobs:
   android-debug-apk:
-    name: Build Android debug APK
+    name: Build Android preview APK
     runs-on: ubuntu-latest
     env:
       ANDROID_HOME: /usr/local/lib/android/sdk
@@ -53,13 +53,13 @@ jobs:
 
       - name: Build debug APK
         working-directory: mobile-app/android
-        run: ./gradlew --no-daemon assembleDebug
+        run: ./gradlew --no-daemon assembleRelease
 
-      - name: Upload Android APK
+      - name: Upload Android preview APK
         uses: actions/upload-artifact@v4
         with:
-          name: aluck-android-debug-apk
-          path: mobile-app/android/app/build/outputs/apk/debug/app-debug.apk
+          name: aluck-android-preview-apk
+          path: mobile-app/android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
 
