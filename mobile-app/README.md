@@ -5,14 +5,15 @@
 ## 当前包含
 - 首页和底部主导航
 - 紫微斗数排盘：阳历 / 农历、闰月、男女命、出生时辰
-- 命盘报告：命格总论、性格特质、十二宫详情
+- 命盘报告：十二宫、格局、四化、大限、详解章节、流年和术语速查
+- 报告章节按 Aluck 原产品逻辑区分免费章与详解章；preview 内测包通过环境开关开放详解，production 包默认锁定待接支付服务
 - 小六壬：当前时间起课、六宫高亮、三传过程、分类参考
 - 设置、本机历史记录（最多 30 条，可恢复、可清空）和传统文化免责声明
 - 使用系统分享菜单分享命盘摘要（不附带出生日期）
 - 宣纸墨韵配色，适配 iOS 与 Android
 
 ## 本地运行
-需要 Node.js 22.13 或更新版本。工程使用 Expo SDK 58、React Native 0.88。
+需要 Node.js 22.13 或更新版本。工程使用 Expo SDK 58.1.5、React Native 0.88.2。
 
 ```bash
 cd mobile-app
@@ -29,7 +30,7 @@ npm run build:android:preview
 npm run build:ios:preview
 ```
 
-Android preview profile 输出可侧载安装的 APK；iOS preview 使用内部测试分发。正式商店构建使用 `build:*:production` 脚本。
+Android preview profile 输出可侧载安装的 APK；iOS preview 使用内部测试分发。正式商店构建使用 `build:*:production` 脚本。preview profile 会设置 `EXPO_PUBLIC_PREVIEW_MODE=true`，production profile 设为 `false`。
 
 
 ## 工程说明
@@ -39,13 +40,12 @@ Android preview profile 输出可侧载安装的 APK；iOS preview 使用内部�
 - ../aluck-miniprogram/lib/knowledge.js、logic.js、narrative.js：共享断语、逻辑和叙述层。
 
 ## 当前版本边界
-- 暂无账号体系、后端、云同步、远程分析或支付。
+- 暂无账号体系、后端、云同步、远程分析或支付；生产包详解章保持锁定，不会伪造支付成功。
 - 排盘和起课在本地完成；出生资料及历史记录不会上传。
 - 历史记录保存在设备应用存储空间；卸载或清除应用数据可能删除记录。
 - 术数内容仅作传统民俗文化娱乐参考，不用于医疗、法律、财务或其他重大决策。
 
-## 后续建议
-1. 在 iOS 与 Android 真机验证阳历、农历、闰月、晚子时和本地历史记录。
-2. 继续完善命盘卡片视觉分享、主题切换和无障碍支持。
-3. 配置 Expo/EAS 账号，生成 iOS 与 Android 测试包。
-4. 再评估广告、支付和商店审核要求；账号或云同步另行设计。
+## 下一阶段
+1. 使用 Expo/EAS 账号生成 Android APK 和 iOS 内测包，并在真实设备验证日期与界面。
+2. 根据真实设备测试结果完善命盘分享卡片、主题切换和无障碍体验。
+3. 单独接入合规的支付/广告服务后，再打开 production 详解章。
