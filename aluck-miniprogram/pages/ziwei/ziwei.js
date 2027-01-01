@@ -14,14 +14,22 @@ function dayName(n){
   if (n < 30) return '廿' + u[n-21];
   return '三十';
 }
-const YEARS = []; for (let y = 1900; y <= 2030; y++) YEARS.push(y + '年');
+const MAX_YEAR = Math.max(2035, new Date().getFullYear() + 5);
+const YEARS = []; for (let y = 1900; y <= MAX_YEAR; y++) YEARS.push(y + '年');
 const DAYS = []; for (let d = 1; d <= 30; d++) DAYS.push(dayName(d));
+
+function formatMingLabel(mingStars){
+  return Array.isArray(mingStars) && mingStars.length
+    ? mingStars.map(s => s.name).join('、')
+    : '空宫借星';
+}
 
 Page({
   data: {
     genders: ['男', '女'], genderIdx: 0,
     calType: 'solar',
     solarDate: '1990-08-16',
+    maxSolarDate: MAX_YEAR + '-12-31',
     years: YEARS, yearIdx: 90,
     monthNames: MONTH_NAMES, monthIdx: 5,
     days: DAYS, dayIdx: 25,
@@ -46,8 +54,7 @@ Page({
   onSubmit() {
     const d = this.data;
     this.setData({ err: '' });
-    let timeIndex = d.hourIdx;
-    if (timeIndex === 0) timeIndex = 0;           // 早子
+    const timeIndex = d.hourIdx;
     let chart, dateDesc;
     try {
       if (d.calType === 'solar') {
@@ -56,7 +63,8 @@ Page({
       } else {
         const y = 1900 + d.yearIdx, m = d.monthIdx + 1, day = d.dayIdx + 1;
         chart = astro.byLunar(y + '-' + m + '-' + day, timeIndex, d.genders[d.genderIdx], d.leap);
-        const rt = astro.bySolar(chart.solarDate, timeIndex, d.genders[d.genderIdx]);
+        // 存在性校验固定用早子时(0)，避免晚子时(12)导致 bySolar 换日误判
+        const rt = astro.bySolar(chart.solarDate, 0, d.genders[d.genderIdx]);
         const expect = (d.leap ? '闰' : '') + MONTH_NAMES[m-1] + dayName(day);
         const actual = rt.lunarDate.split('年')[1];
         if (actual !== expect) { this.setData({ err: '该日期不存在（' + y + '年没有' + (d.leap?'闰':'') + MONTH_NAMES[m-1] + '）' }); return; }
@@ -74,10 +82,9 @@ Page({
     const built = report.buildReport(chart, birthYear);
 
     const reviewHtml = stars.length
-      ? stars.map(s => { const t = report.STAR_TEXT[s.name]; return t ? '<p style="font-size:14px;margin:0 0 8px;line-height:1.75"><b style="color:#8a6508">「' + t[0] + '」</b>—— ' + t[1] + '。</p>' : ''; }).join('')
-        + (report.STAR_TEXT[stars[0].name] ? '' : '')
-        + '<p style="font-size:14px;margin:0 0 8px;line-height:1.75"><b style="color:#8a6508">综合来看</b>—— 你命宫坐 ' + stars.map(s=>s.name).join('、') + '，性格主线清晰，人生课题也围绕这些特质展开。' + (stars.some(s=>s.mutagen==='忌') ? '命宫有化忌，容易在某件事上反复较劲，这正是你成长最快的方向。' : '命宫气机顺畅，顺势而为多得助力。') + '</p>'
-      : '<p style="font-size:14px;margin:0 0 8px;line-height:1.75"><b style="color:#8a6508">「空宫借星」</b>—— 命宫无主星，借对宫星曜之力，可塑性强，选对圈子尤其重要。</p>';
+      ? stars.map(s => { const t = report.STAR_TEXT[s.name]; return t ? '<p style="font-size:14px;margin:0 0 8px;line-height:1.75;color:#5a5148"><b style="color:#c08a3e">「' + t[0] + '」</b>—— ' + t[1] + '。</p>' : ''; }).join('')
+        + '<p style="font-size:14px;margin:0 0 8px;line-height:1.75;color:#5a5148"><b style="color:#c08a3e">综合来看</b>—— 你命宫坐 ' + stars.map(s=>s.name).join('、') + '，性格主线清晰，人生课题也围绕这些特质展开。' + (stars.some(s=>s.mutagen==='忌') ? '命宫有化忌，容易在某件事上反复较劲，这正是你成长最快的方向。' : '命宫气机顺畅，顺势而为多得助力。') + '</p>'
+      : '<p style="font-size:14px;margin:0 0 8px;line-height:1.75;color:#5a5148"><b style="color:#c08a3e">「空宫借星」</b>—— 命宫无主星，借对宫星曜之力，可塑性强，选对圈子尤其重要。</p>';
 
     this.setData({
       report: {
@@ -103,6 +110,8 @@ Page({
       if (ok) {
         this.setData({ unlocked: true });
         wx.showToast({ title: mode === 'test' ? '测试期直接解锁' : '解锁成功', icon: 'none' });
+      } else if (mode === 'fail') {
+        wx.showToast({ title: '广告加载失败，请稍后重试', icon: 'none' });
       } else {
         wx.showToast({ title: '需看完视频才能解锁', icon: 'none' });
       }
@@ -115,7 +124,7 @@ Page({
   onShareAppMessage() {
     const r = this.data.report;
     const title = r
-      ? '我的紫微命盘：' + (r.mingStars || []).map(s => s.name).join('、') + '坐命 · 幸运A'
+      ? '我的紫微命盘：' + formatMingLabel(r.mingStars) + '坐命 · 幸运A'
       : '遇事不决，可问A幸 · 紫微斗数与小六壬';
     return { title, path: '/pages/index/index' };
   },
@@ -124,7 +133,7 @@ Page({
     const r = this.data.report;
     if (!r) { wx.showToast({ title: '请先排盘', icon: 'none' }); return; }
     const text = '【幸运A · 我的紫微命盘】\n' + r.sub + '\n'
-      + '命宫：' + (r.mingStars || []).map(s => s.name).join('、') + '坐命\n'
+      + '命宫：' + formatMingLabel(r.mingStars) + '坐命\n'
       + '—— 紫微斗数属传统民俗文化，仅供娱乐参考，不作人生决策依据。';
     wx.setClipboardData({ data: text, success: () => wx.showToast({ title: '文案已复制', icon: 'none' }) });
   }

@@ -5,6 +5,9 @@
  * 职责：把 shared/ 下的单一数据源分发成网站与小程序各自需要的格式。
  *  - shared/knowledge.js (module.exports) -> aluck/knowledge.js (window.TIANJI)
  *                                        -> aluck-miniprogram/lib/knowledge.js (module.exports)
+ *  - shared/logic.js (IIFE)              -> aluck/logic.js / aluck-miniprogram/lib/logic.js
+ *  - shared/narrative.js (IIFE)          -> aluck/narrative.js / aluck-miniprogram/lib/narrative.js
+ *  - shared/xiaoliuren.js (IIFE)         -> aluck/xiaoliuren.js / aluck-miniprogram/lib/xiaoliuren.js
  *
  * 用法：node scripts/build.js [--check]
  *  --check 只校验生成结果是否与现有文件一致，不写入（用于 CI / 测试）。
@@ -15,38 +18,42 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const CHECK_ONLY = process.argv.includes('--check');
 
-const KNOWLEDGE_SRC = fs.readFileSync(path.join(ROOT, 'shared/knowledge.js'), 'utf8');
-const LOGIC_SRC = fs.readFileSync(path.join(ROOT, 'shared/logic.js'), 'utf8');
-const NARRATIVE_SRC = fs.readFileSync(path.join(ROOT, 'shared/narrative.js'), 'utf8');
-
 const AUTO_GEN = '// ⚠️ 本文件由 scripts/build.js 从 shared/ 自动生成，请勿直接编辑\n';
 
-// 知识库：浏览器全局 window.TIANJI
+function readShared(name) {
+  return fs.readFileSync(path.join(ROOT, 'shared', name), 'utf8');
+}
+
 function knowledgeToBrowser(src) {
-  return src.replace('module.exports = {', 'window.TIANJI = {');
+  const marker = 'module.exports = {';
+  if (!src.includes(marker)) {
+    throw new Error('shared/knowledge.js 缺少预期的 "' + marker + '" 导出语句');
+  }
+  return AUTO_GEN + src.replace(marker, 'window.TIANJI = {');
 }
-// 知识库：小程序 CommonJS
+
 function knowledgeToMiniprogram(src) {
-  return src.replace(
-    '// 幸运A · 紫微斗数断语库（通俗白话版）—— 单一数据源，由 scripts/build.js 同步到网站与小程序',
-    '// 幸运A · 紫微斗数断语库（通俗白话版）\n' + AUTO_GEN.trimEnd()
-  );
-}
-// 共享逻辑 / 文案层：IIFE 已同时兼容浏览器全局与 CommonJS，两端都只需加生成标记
-function iifeToBrowser(src) {
   return AUTO_GEN + src;
 }
-function iifeToMiniprogram(src) {
+
+function iifeToTarget(src) {
   return AUTO_GEN + src;
 }
+
+const KNOWLEDGE_SRC = readShared('knowledge.js');
+const LOGIC_SRC = readShared('logic.js');
+const NARRATIVE_SRC = readShared('narrative.js');
+const XIAOLIUREN_SRC = readShared('xiaoliuren.js');
 
 const targets = [
   { path: 'aluck/knowledge.js', content: knowledgeToBrowser(KNOWLEDGE_SRC) },
   { path: 'aluck-miniprogram/lib/knowledge.js', content: knowledgeToMiniprogram(KNOWLEDGE_SRC) },
-  { path: 'aluck/logic.js', content: iifeToBrowser(LOGIC_SRC) },
-  { path: 'aluck-miniprogram/lib/logic.js', content: iifeToMiniprogram(LOGIC_SRC) },
-  { path: 'aluck/narrative.js', content: iifeToBrowser(NARRATIVE_SRC) },
-  { path: 'aluck-miniprogram/lib/narrative.js', content: iifeToMiniprogram(NARRATIVE_SRC) },
+  { path: 'aluck/logic.js', content: iifeToTarget(LOGIC_SRC) },
+  { path: 'aluck-miniprogram/lib/logic.js', content: iifeToTarget(LOGIC_SRC) },
+  { path: 'aluck/narrative.js', content: iifeToTarget(NARRATIVE_SRC) },
+  { path: 'aluck-miniprogram/lib/narrative.js', content: iifeToTarget(NARRATIVE_SRC) },
+  { path: 'aluck/xiaoliuren.js', content: iifeToTarget(XIAOLIUREN_SRC) },
+  { path: 'aluck-miniprogram/lib/xiaoliuren.js', content: iifeToTarget(XIAOLIUREN_SRC) },
 ];
 
 let dirty = false;
@@ -59,6 +66,7 @@ for (const t of targets) {
     console.error(`  ✗ ${t.path} 与单一数据源不一致，请运行 node scripts/build.js`);
     dirty = true;
   } else {
+    fs.mkdirSync(path.dirname(abs), { recursive: true });
     fs.writeFileSync(abs, t.content, 'utf8');
     console.log(`  ↓ ${t.path} 已更新`);
   }

@@ -5,10 +5,12 @@
  * 这里只放与渲染无关、网站与小程序完全共用的算法：
  *  - 常量表（地支、亮度、宫位领域映射、星曜领域短语）
  *  - 天干地支换算（流年用）
+ *  - 四化与星曜辅助方法（含辅星四化）
  *  - 格局检测 detectPatterns
+ *  - 流月概要 monthlyOutline、每日幸运签 dailyLuck
  *
- * 由 scripts/build.js 分发到 website/logic.js（浏览器全局 ALuckLogic）
- * 与 miniprogram/lib/logic.js（CommonJS）。请勿直接编辑生成文件。
+ * 由 scripts/build.js 分发到 aluck/logic.js（浏览器全局 ALuckLogic）
+ * 与 aluck-miniprogram/lib/logic.js（CommonJS）。请勿直接编辑生成文件。
  */
 // 用 IIFE 包裹，避免内部 const 与宿主页面全局作用域冲突
 (function(root, factory){
@@ -91,6 +93,10 @@ function ganzhiOfYear(year) {
 function allStarNames(p) {
   return p.majorStars.concat(p.minorStars, p.adjectiveStars).map(x => x.name);
 }
+/** 含四化的星曜（主星 + 辅星，避免漏掉文昌/文曲/左辅/右弼等辅星四化） */
+function starsWithMutagen(p) {
+  return p.majorStars.concat(p.minorStars || []).filter(x => x && x.mutagen);
+}
 function findOpposite(chart, palace) {
   const ob = OPPOSITE[palace.earthlyBranch];
   return chart.palaces.find(x => x.earthlyBranch === ob);
@@ -117,7 +123,8 @@ function detectPatterns(chart) {
   const sun = ming.majorStars.find(x => x.name === '太阳');
   const ju = ming.majorStars.find(x => x.name === '巨门');
   if (sun && ju && (BR_RANK[sun.brightness] ?? 2) >= 5 && (BR_RANK[ju.brightness] ?? 2) >= 5) out.push('juri');
-  if (has(ming,'廉贞') && ['寅','申'].includes(ming.earthlyBranch)) out.push('xiongsu');
+  // 雄宿朝元：廉贞「独守」寅/申命宫
+  if (ming.majorStars.length === 1 && has(ming,'廉贞') && ['寅','申'].includes(ming.earthlyBranch)) out.push('xiongsu');
   if (has(ming,'太阴') && ming.earthlyBranch === '亥') out.push('yuelang');
   if (has(ming,'太阳') && ming.earthlyBranch === '卯') out.push('rizhao');
   const hai = chart.palaces.find(p => p.earthlyBranch === '亥');
@@ -125,7 +132,7 @@ function detectPatterns(chart) {
   if (ming.earthlyBranch === '未' && has(hai,'太阴') && has(mao,'太阳')) out.push('mingzhu');
   if (sfNames.includes('武曲') && sfNames.includes('破军')) out.push('jiangxing');
   const luPalaces = sf.concat([chart.palaces.find(p => p.name === '财帛')]);
-  if (luPalaces.some(p => (allStarNames(p).includes('禄存') || p.majorStars.some(x => x.mutagen === '禄')) && allStarNames(p).includes('天马'))) out.push('luma');
+  if (luPalaces.some(p => (allStarNames(p).includes('禄存') || starsWithMutagen(p).some(x => x.mutagen === '禄')) && allStarNames(p).includes('天马'))) out.push('luma');
   if (['天机','太阴','天同','天梁'].every(n => sfNames.includes(n))) out.push('jiyue');
   if (ming.majorStars.some(x => ['太阳','太阴'].includes(x.name) && (BR_RANK[x.brightness] ?? 2) <= 1)) out.push('fanbei');
   if (sf.some(p => {
@@ -139,7 +146,7 @@ function detectPatterns(chart) {
 
 /**
  * 流月概要（共享纯逻辑）：返回某年十二个月的结构化断语。
- * 传统流月以流年地支起正月，按月支顺行；每月看该宫星曜与四化。
+ * 传统流月以流年地支起正月，按月支顺行；每月看该宫星曜与四化（含辅星四化）。
  * @param {object} chart  iztro 命盘
  * @param {number} year   流年公历年份
  * @returns {Array<{month:number,branch:string,palace:string,stars:string[],tone:string}>}
@@ -152,7 +159,7 @@ function monthlyOutline(chart, year) {
     const branch = monthBranch(m);
     const palace = chart.palaces.find(p => p.earthlyBranch === branch);
     const stars = palace.majorStars.map(s => s.name);
-    const hasJi = palace.majorStars.some(s => s.mutagen === '忌');
+    const hasJi = starsWithMutagen(palace).some(s => s.mutagen === '忌');
     const bright = palace.majorStars.some(s => ['庙','旺'].includes(s.brightness));
     const badAux = palace.minorStars.concat(palace.adjectiveStars).some(s => BAD_AUX.includes(s.name));
     const tone = hasJi ? '忌' : (bright && !badAux ? '顺' : (badAux ? '波' : '平'));
@@ -161,10 +168,14 @@ function monthlyOutline(chart, year) {
   return out;
 }
 
-/** 每日幸运签（网站与小程序共用），seedStr 为姓名+生日，按日变化 */
+/** 每日幸运签（网站与小程序共用），按完整日期 YYYY-MM-DD 与姓名+生日变化 */
 function dailyLuck(seedStr, date) {
   const d = date || new Date();
-  const seed = [...(seedStr || 'A')].reduce((s, ch) => s + ch.codePointAt(0), 0) + d.getDate();
+  const dayKey = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  const full = (seedStr || 'A') + '|' + dayKey;
+  let h = 0;
+  for (const ch of full) h = (h * 31 + ch.codePointAt(0)) | 0;
+  const seed = Math.abs(h);
   const yi = ['早起','规划','社交','运动','学习','整理','表达','复盘'][seed % 8];
   const ji = ['拖延','冲动消费','熬夜','口舌之争','多想少做'][seed % 5];
   const color = ['金色','青色','白色','红色','黄色','蓝色'][seed % 6];
@@ -175,10 +186,8 @@ function dailyLuck(seedStr, date) {
 const api = {
   BRANCHES, STEMS, BR_RANK, OPPOSITE, GOOD_AUX, BAD_AUX,
   PALACE_SHORT, DOMAIN_OF, DOMAIN_WORD, AUX_TAG, SD, STAR_TEXT,
-  ganzhiOfYear, allStarNames, findOpposite, governShort, detectPatterns, monthlyOutline, dailyLuck
+  ganzhiOfYear, allStarNames, starsWithMutagen, findOpposite, governShort, detectPatterns, monthlyOutline, dailyLuck
 };
-
-
 
 return api;
 });

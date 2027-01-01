@@ -24,7 +24,7 @@
       <view class="row" wx:if="{{calType==='solar'}}">
         <view class="field">
           <view class="label">出生日期（阳历）</view>
-          <picker mode="date" value="{{solarDate}}" start="1900-01-01" end="2030-12-31" bindchange="onSolar">
+          <picker mode="date" value="{{solarDate}}" start="1900-01-01" end="{{maxSolarDate}}" bindchange="onSolar">
             <view class="picker">{{solarDate}}</view>
           </picker>
         </view>
@@ -46,7 +46,7 @@
       <view class="row" wx:if="{{calType==='lunar'}}">
         <view class="field">
           <view class="label">闰月</view>
-          <switch checked="{{leap}}" bindchange="onLeap" color="#b8860b" style="transform:scale(.8)" />
+          <switch checked="{{leap}}" bindchange="onLeap" color="#c08a3e" style="transform:scale(.8)" />
         </view>
       </view>
       <view class="row">
@@ -59,9 +59,9 @@
       <view class="err" wx:if="{{err}}">{{err}}</view>
     </view>
     <view class="footer">
-  <view class="footer-brand"><view class="footer-logo">luck</view>幸运A · aluck.cn</view>
-  输入生辰后生成完整命盘解读；传统民俗文化，仅供娱乐参考。
-</view>
+      <view class="footer-brand"><view class="footer-logo">luck</view>幸运A · aluck.cn</view>
+      输入生辰后生成完整命盘解读；传统民俗文化，仅供娱乐参考。
+    </view>
   </block>
 
   <block wx:else>
@@ -86,7 +86,7 @@
     <view class="ad-slot" wx:else>
       <view class="ad-tag">广告</view>
       <view class="ad-body">
-        <view class="ad-glyph">广告位</view>
+        <view class="ad-glyph">广</view>
         <view><view class="ad-title">广告位招商</view><view class="ad-desc">命理用品 / 课程 / 书籍合作</view></view>
       </view>
     </view>
@@ -103,7 +103,7 @@
     <view class="ad-slot" wx:if="{{unlocked}}">
       <view class="ad-tag">广告</view>
       <view class="ad-body">
-        <view class="ad-glyph">广告位</view>
+        <view class="ad-glyph">广</view>
         <view><view class="ad-title">广告位招商</view><view class="ad-desc">命理用品 / 课程 / 书籍合作</view></view>
       </view>
     </view>
@@ -112,8 +112,8 @@
     <button class="btn btn-outline" bindtap="onCopyShare" style="margin-top:16rpx">复制分享文案</button>
     <button class="btn btn-outline" bindtap="onReset" style="margin-top:16rpx">重 新 测 算</button>
     <view class="footer">
-  <view class="footer-brand"><view class="footer-logo">luck</view>幸运A · aluck.cn</view>
-  传统民俗文化，仅供娱乐参考，不作人生决策依据；部分星曜断语引自紫微斗数开源解读数据集 v4.0（CC BY 4.0）。
-</view>
+      <view class="footer-brand"><view class="footer-logo">luck</view>幸运A · aluck.cn</view>
+      传统民俗文化，仅供娱乐参考，不作人生决策依据；部分星曜断语引自紫微斗数开源解读数据集 v4.0（CC BY 4.0）。
+    </view>
   </block>
 </view>

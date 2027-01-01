@@ -39,7 +39,7 @@
   <view class="ad-slot" wx:if="{{result}}">
     <view class="ad-tag">广告</view>
     <view class="ad-body">
-      <view class="ad-glyph">广告位</view>
+      <view class="ad-glyph">广</view>
       <view>
         <view class="ad-title">广告位招商</view>
         <view class="ad-desc">命理用品 / 课程 / 书籍合作</view>

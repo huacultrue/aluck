@@ -7,6 +7,15 @@
   const KEY = 'aluck.ziwei.history.v1';
   const MAX = 30;
 
+  function escapeHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function readAll() {
     try {
       const raw = localStorage.getItem(KEY);
@@ -28,11 +37,16 @@
   function labelOf(r) {
     const d = r.dateDesc || {};
     return d.mode === 'lunar'
-      ? '农历 ' + d.label
-      : '阳历 ' + d.solar;
+      ? '农历 ' + (d.label || '')
+      : '阳历 ' + (d.solar || '');
   }
   function titleOf(r) {
-    return (r.name || '缘主') + ' · ' + (r.mingStars || []).join('、') + '坐命';
+    const stars = Array.isArray(r.mingStars) && r.mingStars.length ? r.mingStars.join('、') : '空宫借星';
+    return (r.name || '缘主') + ' · ' + stars + '坐命';
+  }
+  function signatureOf(r) {
+    const d = r.dateDesc || {};
+    return [d.mode || 'solar', d.solar || '', d.label || '', String(r.timeIndex), r.gender || ''].join('|');
   }
 
   function renderHistory() {
@@ -47,8 +61,8 @@
     }
     list.innerHTML = '<div class="history-list">' + arr.map((r, i) => {
       const when = new Date(r.ts).toLocaleString('zh-CN', { hour12: false });
-      return '<div class="history-item"><div class="hi-main">' + titleOf(r)
-        + '<small>' + labelOf(r) + ' · ' + (r.gender || '') + '命 · ' + when + '</small></div>'
+      return '<div class="history-item"><div class="hi-main">' + escapeHtml(titleOf(r))
+        + '<small>' + escapeHtml(labelOf(r)) + ' · ' + escapeHtml(r.gender || '') + '命 · ' + escapeHtml(when) + '</small></div>'
         + '<div class="hi-ops">'
         + '<button data-act="load" data-i="' + i + '">查看</button>'
         + '<button data-act="share" data-i="' + i + '">分享</button>'
@@ -61,9 +75,8 @@
     const r = window.__currentReading;
     if (!r) { tip('请先完成一次排盘'); return; }
     const arr = readAll();
-    // 同一生辰 + 时辰 + 性别视为同一条，存在则更新
-    const sig = JSON.stringify([r.dateDesc, r.timeIndex, r.gender]);
-    const idx = arr.findIndex(x => JSON.stringify([x.dateDesc, x.timeIndex, x.gender]) === sig);
+    const sig = signatureOf(r);
+    const idx = arr.findIndex(x => signatureOf(x) === sig);
     if (idx >= 0) arr.splice(idx, 1);
     arr.unshift(Object.assign({}, r));
     writeAll(arr);
@@ -73,11 +86,12 @@
 
   function shareText(r) {
     const d = r.dateDesc || {};
-    const date = d.mode === 'lunar' ? '农历 ' + d.label : '阳历 ' + d.solar;
+    const date = d.mode === 'lunar' ? '农历 ' + (d.label || '') : '阳历 ' + (d.solar || '');
+    const stars = Array.isArray(r.mingStars) && r.mingStars.length ? r.mingStars.join('、') : '空宫借星';
     const lines = [
       '【幸运A · 我的紫微命盘】',
       date + ' · ' + (r.gender || '') + '命',
-      '命宫：' + (r.mingStars || []).join('、') + '坐命',
+      '命宫：' + stars + '坐命',
       '五行局：' + (r.fiveElements || '') + ' ｜ 命主：' + (r.soul || '') + ' ｜ 身主：' + (r.body || ''),
       r.patterns && r.patterns.length ? '格局：' + r.patterns.join('、') : '',
       '—— 紫微斗数属传统民俗文化，仅供娱乐参考，不作人生决策依据。',
@@ -103,8 +117,25 @@
     document.body.removeChild(ta);
   }
 
+  const LUNAR_MONTH_MAP = { '正':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9,'十':10,'冬':11,'腊':12 };
+  const LUNAR_CN_NUM = { '一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9 };
+  function parseLunarLabel(label) {
+    const m = String(label || '').match(/^(\d{4})年(闰)?(正|二|三|四|五|六|七|八|九|十|冬|腊)月(.+)$/);
+    if (!m) return null;
+    const year = parseInt(m[1], 10);
+    const leap = !!m[2];
+    const month = LUNAR_MONTH_MAP[m[3]] || 0;
+    const ds = m[4];
+    let day = 0;
+    if (ds === '三十') day = 30;
+    else if (ds === '二十') day = 20;
+    else if (ds.startsWith('初')) day = LUNAR_CN_NUM[ds[1]] || 0;
+    else if (ds.startsWith('十')) day = 10 + (LUNAR_CN_NUM[ds[1]] || 0);
+    else if (ds.startsWith('廿')) day = 20 + (LUNAR_CN_NUM[ds[1]] || 0);
+    return (year && month && day) ? { year, month, day, leap } : null;
+  }
+
   function loadReading(r) {
-    // 回填表单并重新排盘（复用页面已有的排盘入口）
     const nameEl = document.getElementById('name');
     const genderEl = document.getElementById('gender');
     if (nameEl) nameEl.value = r.name || '';
@@ -113,6 +144,19 @@
     if (d.mode === 'lunar') {
       const seg = document.querySelector('#calSeg button[data-cal="lunar"]');
       if (seg) seg.click();
+      const parsed = (d.year && d.month && d.day)
+        ? { year: d.year, month: d.month, day: d.day, leap: !!d.leap }
+        : parseLunarLabel(d.label);
+      if (parsed) {
+        const ly = document.getElementById('lunarYear');
+        const lm = document.getElementById('lunarMonth');
+        const ld = document.getElementById('lunarDay');
+        const lp = document.getElementById('leapMonth');
+        if (ly) ly.value = String(parsed.year);
+        if (lm) lm.value = String(parsed.month);
+        if (ld) ld.value = String(parsed.day);
+        if (lp) lp.checked = !!parsed.leap;
+      }
     } else {
       const seg = document.querySelector('#calSeg button[data-cal="solar"]');
       if (seg) seg.click();
@@ -120,7 +164,9 @@
       if (bd) bd.value = d.solar || '';
     }
     const hour = document.getElementById('hour');
-    if (hour) hour.value = String(r.timeIndex);
+    if (hour && r.timeIndex != null && r.timeIndex >= 0 && r.timeIndex <= 12) {
+      hour.value = String(r.timeIndex);
+    }
     document.getElementById('reportCard').classList.add('hidden');
     document.getElementById('formCard').classList.remove('hidden');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -164,7 +210,9 @@
 
   window.ALuckHistory = {
     onNewReading: renderHistory,
-    init: bind
+    init: bind,
+    escapeHtml: escapeHtml,
+    parseLunarLabel: parseLunarLabel
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
   else bind();
