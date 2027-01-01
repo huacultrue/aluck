@@ -307,7 +307,7 @@ test('history.js 包含 HTML 转义与农历回填逻辑', () => {
   vm.createContext(sandbox);
   vm.runInContext(src, sandbox);
   assert.strictEqual(sandbox.window.ALuckHistory.escapeHtml('<img src=x onerror=1>'), '&lt;img src=x onerror=1&gt;');
-  assert.deepStrictEqual(sandbox.window.ALuckHistory.parseLunarLabel('1990年闰五月廿六'), { year: 1990, month: 5, day: 26, leap: true });
+  assert.deepStrictEqual(Object.assign({}, sandbox.window.ALuckHistory.parseLunarLabel('1990年闰五月廿六')), { year: 1990, month: 5, day: 26, leap: true });
 });
 test('scripts/theme-assets.js 输出路径指向 aluck/assets', () => {
   const src = fs.readFileSync(path.join(ROOT, 'scripts/theme-assets.js'), 'utf8');
