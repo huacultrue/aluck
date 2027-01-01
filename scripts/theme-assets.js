@@ -1,42 +1,18 @@
 #!/usr/bin/env node
 /**
  * 幸运A · 主题插图生成
- * 按 theme.css 中的配色，为每个主题生成 assets/<theme>-{luck,palm,astrolabe}.svg
+ * 读取 aluck/theme.json（配色单一真源），生成 aluck/assets/<theme>-{luck,palm,astrolabe}.svg
+ * 并把默认主题同步到 aluck/assets/{luck,palm,astrolabe}.svg（供 favicon 与 og:image 使用）。
  * 用法：node scripts/theme-assets.js
  */
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const OUT = path.join(ROOT, 'website/assets');
-
-const THEMES = {
-  xuan: {
-    bg1: '#f6f0e5', bg2: '#ebe2d1', ink1: '#24201c', ink2: '#3b352f',
-    panel: '#fffdf9', line: '#d3c7b2', lineSoft: '#e6ddcd', text: '#5a5148',
-    muted: '#94897b', gold: '#c08a3e'
-  },
-  dai: {
-    bg1: '#eff3f7', bg2: '#dde6ee', ink1: '#345670', ink2: '#466f8e',
-    panel: '#ffffff', line: '#c6d2dc', lineSoft: '#dde4ea', text: '#4d5966',
-    muted: '#8a95a1', gold: '#b39a68'
-  },
-  songyan: {
-    bg1: '#f3f1ed', bg2: '#e5e0d8', ink1: '#64584a', ink2: '#7d6f5f',
-    panel: '#ffffff', line: '#d2ccc3', lineSoft: '#e5e1db', text: '#58534d',
-    muted: '#918b83', gold: '#b9955a'
-  },
-  mo: {
-    bg1: '#f4f4f5', bg2: '#e3e3e6', ink1: '#000000', ink2: '#1f1f22',
-    panel: '#ffffff', line: '#cfcfd4', lineSoft: '#e3e3e6', text: '#4a4a4f',
-    muted: '#8e8e94', gold: '#a88a52'
-  },
-  celadon: {
-    bg1: '#e9f1ee', bg2: '#d7e6e0', ink1: '#3d6b5f', ink2: '#4f8275',
-    panel: '#ffffff', line: '#cfe0d9', lineSoft: '#dbe7e2', text: '#55625e',
-    muted: '#8b9793', gold: '#c4a574'
-  }
-};
+const OUT = path.join(ROOT, 'aluck/assets');
+const THEME_CONFIG = JSON.parse(fs.readFileSync(path.join(ROOT, 'aluck/theme.json'), 'utf8'));
+const THEMES = THEME_CONFIG.themes;
+const DEFAULT_THEME = THEME_CONFIG.defaultTheme || 'xuan';
 
 function luck(c) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="幸运A">
@@ -122,12 +98,17 @@ function palm(c) {
 `;
 }
 
+fs.mkdirSync(OUT, { recursive: true });
 const GEN = { luck, palm, astrolabe };
 let n = 0;
 for (const [id, c] of Object.entries(THEMES)) {
   for (const [name, fn] of Object.entries(GEN)) {
-    fs.writeFileSync(path.join(OUT, `${id}-${name}.svg`), fn(c), 'utf8');
+    const svg = fn(c);
+    fs.writeFileSync(path.join(OUT, `${id}-${name}.svg`), svg, 'utf8');
+    if (id === DEFAULT_THEME) {
+      fs.writeFileSync(path.join(OUT, `${name}.svg`), svg, 'utf8');
+    }
     n++;
   }
 }
-console.log(`已生成 ${n} 个主题插图 → website/assets/<theme>-{luck,palm,astrolabe}.svg`);
+console.log(`已生成 ${n} 个主题插图（并同步默认主题 ${DEFAULT_THEME} → {luck,palm,astrolabe}.svg）→ aluck/assets/`);

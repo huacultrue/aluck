@@ -5,10 +5,10 @@
     "pages/ziwei/ziwei"
   ],
   "window": {
-    "navigationBarBackgroundColor": "#f5f2eb",
+    "navigationBarBackgroundColor": "#faf7f1",
     "navigationBarTitleText": "幸运A",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#f5f2eb"
+    "backgroundColor": "#faf7f1"
   },
   "sitemapLocation": "sitemap.json",
   "style": "v2"

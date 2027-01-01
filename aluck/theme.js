@@ -49,7 +49,9 @@
     if (persist) { try { localStorage.setItem(KEY, theme); } catch (e) {} }
     var opts = document.querySelectorAll('.tk-opt');
     for (var i = 0; i < opts.length; i++) {
-      opts[i].classList.toggle('on', opts[i].getAttribute('data-theme') === theme);
+      var on = opts[i].getAttribute('data-theme') === theme;
+      opts[i].classList.toggle('on', on);
+      opts[i].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
     var label = document.querySelector('.tk-btn span');
     if (label) {
@@ -66,10 +68,10 @@
     if (document.querySelector('.tk-switch')) return;
     var box = document.createElement('div');
     box.className = 'tk-switch';
-    var html = '<button type="button" class="tk-btn" aria-label="切换配色"><i></i><span>配色</span></button>' +
-      '<div class="tk-panel"><h5>切换配色（即时预览）</h5>';
+    var html = '<button type="button" class="tk-btn" aria-label="切换配色" aria-expanded="false" aria-controls="tkPanel"><i></i><span>配色</span></button>' +
+      '<div class="tk-panel" id="tkPanel" role="dialog" aria-label="配色选择"><h5>切换配色（即时预览）</h5>';
     THEMES.forEach(function (t) {
-      html += '<button type="button" class="tk-opt" data-theme="' + t.id + '">' +
+      html += '<button type="button" class="tk-opt" data-theme="' + t.id + '" aria-pressed="false">' +
         '<span class="tk-sw">' + t.sw.map(function (c) { return '<span style="background:' + c + '"></span>'; }).join('') + '</span>' +
         '<span><b>' + t.name + '</b><small>' + t.desc + '</small></span></button>';
     });
@@ -79,12 +81,22 @@
 
     var btn = box.querySelector('.tk-btn');
     var panel = box.querySelector('.tk-panel');
+    function setOpen(open) {
+      panel.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
-      panel.classList.toggle('open');
+      setOpen(!panel.classList.contains('open'));
     });
     document.addEventListener('click', function (e) {
-      if (!box.contains(e.target)) panel.classList.remove('open');
+      if (!box.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && panel.classList.contains('open')) {
+        setOpen(false);
+        btn.focus();
+      }
     });
     box.querySelectorAll('.tk-opt').forEach(function (o) {
       o.addEventListener('click', function () { apply(o.getAttribute('data-theme'), true); });

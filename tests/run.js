@@ -28,11 +28,12 @@ test('1984 = 甲子年（基准）', () => assert.strictEqual(logic.ganzhiOfYear
 test('2024 = 甲辰年', () => assert.strictEqual(logic.ganzhiOfYear(2024).label, '甲辰'));
 test('1900 = 庚子年', () => assert.strictEqual(logic.ganzhiOfYear(1900).label, '庚子'));
 test('负数年份取模正确', () => assert.strictEqual(logic.ganzhiOfYear(0).label, '庚申'));
-test('报告中流年干支与共享逻辑一致（2026 丙午）', () => {
+test('报告中流年干支与共享逻辑一致（当年）', () => {
   const chart = iztro.astro.bySolar('1990-08-16', 6, '男');
   const built = report.buildReport(chart, 1990);
-  assert.ok(built.paidHtml.includes('2026 丙午年'), 'paidHtml 应含 2026 丙午年');
-  assert.ok(!built.paidHtml.includes('2026 壬午年'), '不应再出现错误的 2026 壬午年');
+  const nowY = new Date().getFullYear();
+  const gz = logic.ganzhiOfYear(nowY).label;
+  assert.ok(built.paidHtml.includes(nowY + ' ' + gz + '年'), 'paidHtml 应含 ' + nowY + ' ' + gz + '年');
 });
 
 console.log('\n[2] 晚子时农历换日');
@@ -256,6 +257,90 @@ test('星曜开场句式按星+宫变化，不再千篇一律', () => {
   const d = narrative.tell(chart, 1990, knowledge, logic);
   const openers = d.palaces.flatMap(p => p.starTexts.map(t => t.split('，')[0].slice(0, 8)));
   assert.ok(new Set(openers).size > 1, '开场句式应有变化');
+});
+
+console.log('\n[11] 数据准确性、辅星四化与安全修复');
+test('starCore 紫微与武曲为单星准确描述', () => {
+  assert.ok(!knowledge.starCore['紫微'].includes('破军同坐'), '紫微单星不应混入破军同坐');
+  assert.ok(!knowledge.starCore['武曲'].includes('一颗管钱、一颗管审批'), '武曲单星不应混入双星描述');
+});
+test('starBright 14 颗主星均具备不同的庙旺/落陷断语', () => {
+  ['紫微','天机','太阳','武曲','天同','廉贞','天府','太阴','贪狼','巨门','天相','天梁','七杀','破军'].forEach(s => {
+    const b = knowledge.starBright[s];
+    assert.ok(b && b['庙旺'] && b['落陷'], s + ' 缺庙旺或落陷断语');
+    assert.notStrictEqual(b['庙旺'], b['落陷'], s + ' 庙旺与落陷断语不应完全相同');
+  });
+});
+test('starsWithMutagen 可捕获辅星四化（如文昌/文曲化忌）', () => {
+  const chart = iztro.astro.bySolar('1981-05-10', 6, '男'); // 辛年：文昌化忌
+  const foundMinorMut = chart.palaces.some(p => p.minorStars.some(s => s.mutagen));
+  if (foundMinorMut) {
+    const viaHelper = chart.palaces.flatMap(p => logic.starsWithMutagen(p));
+    assert.ok(viaHelper.length >= 4, '应包含辅星在内的全部四化');
+    const d = narrative.tell(chart, 1981, knowledge, logic);
+    const sihuaAll = d.sihua.lines.map(l => l.text).join('|');
+    assert.ok(!sihuaAll.includes('这一条在你盘上不突出'), '四化主线不应漏掉辅星四化');
+  }
+});
+test('dailyLuck 按完整年月日变化（跨月不锁死）', () => {
+  const a = logic.dailyLuck('小A1990-08-16', new Date(2026, 0, 15));
+  const b = logic.dailyLuck('小A1990-08-16', new Date(2026, 1, 15));
+  const c = logic.dailyLuck('小A1990-08-16', new Date(2026, 2, 15));
+  assert.ok(new Set([a, b, c]).size >= 2, '不同月份同一天不应完全固定重复');
+});
+test('晚子时农历存在性校验用早子时(0)回算不误判', () => {
+  const chart = iztro.astro.byLunar('1990-6-26', 12, '男', false);
+  const rt = iztro.astro.bySolar(chart.solarDate, 0, '男');
+  assert.strictEqual(rt.lunarDate.split('年')[1], '六月廿六');
+});
+test('空宫借星措辞明确说明借对宫', () => {
+  const chart = iztro.astro.bySolar('1990-08-16', 6, '男');
+  const d = narrative.tell(chart, 1990, knowledge, logic);
+  const empty = d.palaces.find(p => !p.hasMajor && p.starTexts.length);
+  if (empty) assert.ok(empty.starTexts[0].includes('借对宫'), '空宫解读应明确标注借对宫');
+});
+test('history.js 包含 HTML 转义与农历回填逻辑', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'aluck/history.js'), 'utf8');
+  assert.ok(src.includes('function escapeHtml'), '应含 escapeHtml');
+  assert.ok(src.includes('parseLunarLabel'), '应含农历标签解析回填');
+  const sandbox = { window: {}, document: { readyState: 'loading', addEventListener() {} } };
+  vm.createContext(sandbox);
+  vm.runInContext(src, sandbox);
+  assert.strictEqual(sandbox.window.ALuckHistory.escapeHtml('<img src=x onerror=1>'), '&lt;img src=x onerror=1&gt;');
+  assert.deepStrictEqual(Object.assign({}, sandbox.window.ALuckHistory.parseLunarLabel('1990年闰五月廿六')), { year: 1990, month: 5, day: 26, leap: true });
+});
+test('scripts/theme-assets.js 输出路径指向 aluck/assets', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'scripts/theme-assets.js'), 'utf8');
+  assert.ok(src.includes("'aluck/assets'"));
+  assert.ok(!src.includes("'website/assets'"));
+});
+test('ziwei.html 不再重复定义 logic.js 常量且不以晚子时回算', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'aluck/ziwei.html'), 'utf8');
+  assert.ok(!html.includes('const BRANCHES ='), '不应重复定义 BRANCHES');
+  assert.ok(!html.includes('const STAR_TEXT = {'), '不应重复定义 STAR_TEXT');
+  assert.ok(html.includes('bySolar(chart.solarDate, 0, gender)'), '农历校验应传早子时 0');
+});
+
+console.log('\n[12] 小六壬单一数据源与去重');
+const xl = require(path.join(ROOT, 'aluck-miniprogram/lib/xiaoliuren.js'));
+test('shared/xiaoliuren.js 可在浏览器挂载 window.ALuckXiaoliuren', () => {
+  const sandbox = { window: {} };
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'aluck/xiaoliuren.js'), 'utf8'), sandbox);
+  assert.strictEqual(typeof sandbox.window.ALuckXiaoliuren.cast, 'function');
+  assert.strictEqual(sandbox.window.ALuckXiaoliuren.SIX.length, 6);
+});
+test('小六壬起课与农历解析正确', () => {
+  assert.deepStrictEqual(xl.parseLunarMD('二〇二六年冬月初一'), { month: 11, day: 1, isLeap: false });
+  assert.strictEqual(xl.hourNumOf(23), 1);
+  assert.strictEqual(xl.iztroIndex(23), 12);
+  const r = xl.cast(1, 1, 1);
+  assert.strictEqual(r.god.name, '大安');
+});
+test('xiaoliuren.html 移除首屏 iztro.min.js 引用', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'aluck/xiaoliuren.html'), 'utf8');
+  assert.ok(!html.includes('<script src="./iztro.min.js"></script>'), '不应首屏加载 iztro.min.js');
+  assert.ok(html.includes('<script src="./xiaoliuren.js"></script>'));
 });
 
 console.log('\n' + '='.repeat(46));

@@ -1,0 +1,40 @@
+{
+  "defaultTheme": "xuan",
+  "themes": {
+    "xuan": {
+      "name": "宣纸墨韵",
+      "desc": "暖白宣纸 · 墨色按钮 · 赭金点缀",
+      "bg1": "#f6f0e5", "bg2": "#ebe2d1", "ink1": "#24201c", "ink2": "#3b352f",
+      "paper": "#faf7f1", "panel": "#fffdf9", "line": "#d3c7b2", "lineSoft": "#e6ddcd",
+      "text": "#5a5148", "muted": "#94897b", "gold": "#c08a3e"
+    },
+    "dai": {
+      "name": "远山黛蓝",
+      "desc": "冷灰白底 · 黛蓝主色 · 沉稳耐看",
+      "bg1": "#eff3f7", "bg2": "#dde6ee", "ink1": "#345670", "ink2": "#466f8e",
+      "paper": "#f5f7f9", "panel": "#ffffff", "line": "#c6d2dc", "lineSoft": "#dde4ea",
+      "text": "#4d5966", "muted": "#8a95a1", "gold": "#b39a68"
+    },
+    "songyan": {
+      "name": "松烟暖灰",
+      "desc": "中性暖灰 · 松烟褐主色 · 最不挑人",
+      "bg1": "#f3f1ed", "bg2": "#e5e0d8", "ink1": "#64584a", "ink2": "#7d6f5f",
+      "paper": "#f8f7f5", "panel": "#ffffff", "line": "#d2ccc3", "lineSoft": "#e5e1db",
+      "text": "#58534d", "muted": "#918b83", "gold": "#b9955a"
+    },
+    "mo": {
+      "name": "墨玉极简",
+      "desc": "近白底 · 墨黑主色 · 干净利落",
+      "bg1": "#f4f4f5", "bg2": "#e3e3e6", "ink1": "#000000", "ink2": "#1f1f22",
+      "paper": "#fafafa", "panel": "#ffffff", "line": "#cfcfd4", "lineSoft": "#e3e3e6",
+      "text": "#4a4a4f", "muted": "#8e8e94", "gold": "#a88a52"
+    },
+    "celadon": {
+      "name": "晨雾青瓷",
+      "desc": "上一版配色 · 保留作对照",
+      "bg1": "#e9f1ee", "bg2": "#d7e6e0", "ink1": "#3d6b5f", "ink2": "#4f8275",
+      "paper": "#f7f9f8", "panel": "#ffffff", "line": "#cfe0d9", "lineSoft": "#dbe7e2",
+      "text": "#55625e", "muted": "#8b9793", "gold": "#c4a574"
+    }
+  }
+}

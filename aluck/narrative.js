@@ -4,8 +4,8 @@
  *
  * 目标：把报告文案从「标签：词条」的机械拼接，改成像朋友聊天一样的大白话。
  * 这里只产出「文本内容」，不碰 HTML；两端各自把文本套进自己的外壳。
- * 由 scripts/build.js 分发到 website/narrative.js（window.ALuckNarrative）
- * 与 miniprogram/lib/narrative.js（CommonJS）。
+ * 由 scripts/build.js 分发到 aluck/narrative.js（window.ALuckNarrative）
+ * 与 aluck-miniprogram/lib/narrative.js（CommonJS）。
  *
  * 用法：Narrative.tell(chart, birthYear, T, L) -> { sections, summary, ... }
  *   T = knowledge（断语素材），L = logic（常量与纯逻辑）
@@ -23,6 +23,10 @@ function brightLabel(b){ return ({'庙':'庙','旺':'旺','得':'利','利':'利
 function isBright(b){ return ['庙','旺','庙旺'].includes(b) || ['庙','旺'].includes(brightLabel(b)); }
 function isDim(b){ return ['不','陷'].includes(brightLabel(b)); }
 function palaceName(n){ return n === '命宫' ? '命宫' : n + '宫'; }
+function mutStarsOf(p, L){
+  if (L && typeof L.starsWithMutagen === 'function') return L.starsWithMutagen(p);
+  return (p.majorStars || []).concat(p.minorStars || []).filter(x => x && x.mutagen);
+}
 
 // ============ 星曜「像人话」的表达 ============
 // 每颗主星给三种说法：柔（庙旺）、中（平势）、提醒（落陷）。避免同一句式机械重复。
@@ -225,7 +229,6 @@ const TERM_GLOSS = {
   '倪师说「太阳星是武官，武官带」':'倪师指倪海厦，武官带是走军警、纪律或需要魄力的路线',
   '男作父星、女为夫主':'传统把太阳对应男性长辈、丈夫，是取象说法，看盘时参考就好',
   '惟会火铃能富贵':'火铃是火星、铃星，传统认为贪狼遇上这两颗反而能成事，和一般见煞就怕不同',
-  '要入庙方富贵，陷地遇火羊破局，则下贱孤寡夭折':'陷地是星曜亮度弱，火羊是火星、擎羊，破局指格局被冲坏；古籍说得重，当提醒看别当定论',
   '《全书》说':'《全书》指《紫微斗数全书》，是传统命理古籍',
   '入庙富贵':'入庙是星曜亮度足的位置，传统认为这时福气才显出来',
   '七杀朝斗格':'朝斗格是七杀的特殊位置组合，传统认为适合武职、军警',
@@ -246,10 +249,8 @@ const TERM_GLOSS = {
   '将星':'带兵打仗的星，主权威和冲劲',
   '帝星':'帝王之星，主领导气场',
   '财库星':'主存钱、置产的星',
-  '禄存':' Traditional 财星，主稳定收入和积蓄'
+  '禄存':'财星，主稳定收入和积蓄'
 };
-// 修正上面误入的英文
-TERM_GLOSS['禄存'] = '财星，主稳定收入和积蓄';
 const GLOSS_RE = new RegExp(Object.keys(TERM_GLOSS).sort((a,b)=>b.length-a.length)
   .map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
 function glossTerms(text){
@@ -283,14 +284,16 @@ const STATE_WORD = {
 };
 
 // ============ 文案生成：十二宫详批 ============
-function tellStar(s, p, T, L){
+function tellStar(s, p, T, L, borrowedFrom){
   const voice = STAR_VOICE[s.name] || { soft:s.name + '的能量', mid:s.name + '的特质', warn:s.name + '需要留意的样子' };
   const state = isBright(s.brightness) ? voice.soft : isDim(s.brightness) ? voice.warn : voice.mid;
   const key = s.name + '|' + p.name;
   const seed = hash(key);
   const tier = isBright(s.brightness) ? 'bright' : isDim(s.brightness) ? 'dim' : 'mid';
   const stateWord = pick(STATE_WORD[tier], seed);
-  const opening = pick(STAR_OPEN, seed + 1)(s.name, palaceName(p.name));
+  const opening = borrowedFrom
+    ? palaceName(p.name) + '为空宫，借对宫（' + palaceName(borrowedFrom) + '）的' + s.name + '来看：'
+    : pick(STAR_OPEN, seed + 1)(s.name, palaceName(p.name));
 
   let body = opening + stateWord + '。它' + state + '。';
 
@@ -300,16 +303,18 @@ function tellStar(s, p, T, L){
   else body += (PALACE_FALLBACK[p.name] || ('放在' + palaceName(p.name) + '，这份特质就作用在「' + governShort(p.name, T, L) + '」上。'));
 
   // 四化口语：按宫位换说法，避免「这个宫的事」到处重复
-  if (s.mutagen){
+  if (s.mutagen && !borrowedFrom){
     const asp = PALACE_ASPECT[p.name] || {};
     const local = asp[{ '禄':'lu', '权':'quan', '科':'ke', '忌':'ji' }[s.mutagen]];
     body += local ? local + '。' : (T.mutText[s.mutagen] || '').replace(/^再加/, '');
   }
 
-  // 传统说法：术语就近补白话解释，让人看得懂
+  // 传统说法：按实际亮度选择「庙旺」或「落陷」断语，术语就近补白话解释
   const mined = T.starBright && T.starBright[s.name];
   if (mined){
-    const main = mined['庙旺'] || mined['落陷'];
+    const main = isDim(s.brightness)
+      ? (mined['落陷'] || mined['庙旺'])
+      : (mined['庙旺'] || mined['落陷']);
     if (main) body += '补一句传统说法：' + glossTerms(main.replace(/。$/, '')) + '。';
   }
   return body.replace(/。。/g, '。');
@@ -326,7 +331,8 @@ function fill(tpl, star, aux){
 function tellPalace(p, chart, T, L){
   const g = governShort(p.name, T, L);
   const asp = PALACE_ASPECT[p.name] || {};
-  const hasJi = p.majorStars.some(s => s.mutagen === '忌');
+  const mutList = mutStarsOf(p, L);
+  const hasJi = mutList.some(s => s.mutagen === '忌');
   const bright = p.majorStars.filter(s => isBright(s.brightness)).length;
   const allDim = p.majorStars.length && p.majorStars.every(s => isDim(s.brightness));
   const badAuxList = p.minorStars.concat(p.adjectiveStars).filter(s => (L.BAD_AUX || []).includes(s.name));
@@ -336,6 +342,8 @@ function tellPalace(p, chart, T, L){
   p.majorStars.forEach(s => {
     if (isBright(s.brightness)) pros.push(fill(asp.good || '{star}状态好', s.name));
     if (isDim(s.brightness)) cons.push(fill(asp.weak || '{star}偏弱', s.name));
+  });
+  mutList.forEach(s => {
     if (s.mutagen === '禄') pros.push(fill(asp.lu || '{star}化禄，路子顺', s.name));
     if (s.mutagen === '权') pros.push(fill(asp.quan || '{star}化权，你能拿主导', s.name));
     if (s.mutagen === '科') pros.push(fill(asp.ke || '{star}化科，有口碑', s.name));
@@ -345,10 +353,10 @@ function tellPalace(p, chart, T, L){
   goodAuxList.forEach((s, i) => pros.push(fill(pick(AUX_POS_VOICE, auxBase + i), '', s.name)));
   badAuxList.forEach((s, i) => cons.push(fill(pick(AUX_NEG_VOICE, auxBase + i), '', s.name)));
 
-  const allStars = p.majorStars.length
-    ? p.majorStars
-    : (L.findOpposite(chart, p) || { majorStars: [] }).majorStars;
-  const starTexts = allStars.map(s => tellStar(s, p, T, L));
+  const opp = p.majorStars.length ? null : L.findOpposite(chart, p);
+  const starTexts = p.majorStars.length
+    ? p.majorStars.map(s => tellStar(s, p, T, L, null))
+    : ((opp && opp.majorStars) || []).map(s => tellStar(s, p, T, L, opp.name));
 
   // 收尾句：按「空宫 / 化忌 / 全弱 / 亮无煞 / 亮有煞 / 中等」取该宫专属话术
   const c = PALACE_CLOSING[p.name] || {};
@@ -415,7 +423,7 @@ function tellSihua(chart, T, L){
   const intro = '生年四化是你整张盘的"主线剧情"，一共四条：化禄是顺遂、有甜头的地方，化权是你能拿主导的地方，化科是有名声、有贵人的地方，化忌是你最放不下、要慢慢修炼的功课。落到哪个宫，哪块就被"点了火"。';
   const lines = ['禄','权','科','忌'].map(k => {
     const spots = [];
-    chart.palaces.forEach(p => p.majorStars.forEach(x => { if (x.mutagen === k) spots.push({ star:x.name, pal:p.name }); }));
+    chart.palaces.forEach(p => mutStarsOf(p, L).forEach(x => { if (x.mutagen === k) spots.push({ star:x.name, pal:p.name }); }));
     let text;
     if (spots.length){
       text = spots.map(s => {
@@ -451,10 +459,12 @@ function tellDecadal(chart, birthYear, T, L){
     current.majorStars.forEach(s => {
       if (isBright(s.brightness)) pros.push(s.name + '状态好，这十年' + governShort(current.name, T, L) + '走得顺');
       if (isDim(s.brightness)) cons.push(s.name + '偏弱，这十年' + governShort(current.name, T, L) + '要多费心');
-      if (s.mutagen === '禄') pros.push('化了禄，路好走、有甜头');
-      if (s.mutagen === '权') pros.push('化了权，你能拿到主导权');
-      if (s.mutagen === '科') pros.push('化了科，名声和贵人缘都不错');
-      if (s.mutagen === '忌') cons.push('化了忌，' + governShort(current.name, T, L) + '是这十年的功课');
+    });
+    mutStarsOf(current, L).forEach(s => {
+      if (s.mutagen === '禄') pros.push(s.name + '化了禄，路好走、有甜头');
+      if (s.mutagen === '权') pros.push(s.name + '化了权，你能拿到主导权');
+      if (s.mutagen === '科') pros.push(s.name + '化了科，名声和贵人缘都不错');
+      if (s.mutagen === '忌') cons.push(s.name + '化了忌，' + governShort(current.name, T, L) + '是这十年的功课');
     });
     current.minorStars.concat(current.adjectiveStars).forEach(s => {
       if ((L.GOOD_AUX || []).includes(s.name)) pros.push('有' + s.name + '照着，贵人会来帮');
@@ -487,17 +497,17 @@ function tellAdvice(chart, T, L){
   if (ming.majorStars.some(s => ['天机','天梁','巨门'].includes(s.name)))
     suit.push('适合靠脑子和专业吃饭——研究、分析、有壁垒的技术活，越深耕越值钱');
 
-  if (caibo.majorStars.some(s => ['破军','七杀','贪狼'].includes(s.name)) || caibo.majorStars.some(s => s.mutagen === '忌'))
+  if (caibo.majorStars.some(s => ['破军','七杀','贪狼'].includes(s.name)) || mutStarsOf(caibo, L).some(s => s.mutagen === '忌'))
     avoid.push('别碰短期投机、高杠杆和听消息重仓，你的财运最怕"快"字');
   if (allStars(caibo).some(n => ['地空','地劫'].includes(n)))
     avoid.push('财库有漏，先堵漏再谈赚——重资产押注和冲动消费都要收着点');
   const juJi = chart.palaces.find(p => p.majorStars.some(s => s.name === '巨门' && s.mutagen === '忌'));
   if (juJi) avoid.push('管住嘴，别和人争口舌——巨门化忌最怕祸从口出，有事好好说');
-  const jiE = chart.palaces.find(p => p.name === '疾厄' && p.majorStars.some(s => s.mutagen === '忌'));
+  const jiE = chart.palaces.find(p => p.name === '疾厄' && mutStarsOf(p, L).some(s => s.mutagen === '忌'));
   if (jiE) avoid.push('别熬夜、别生闷气，你的身体最记情绪的账，累了就歇');
   const puSha = chart.palaces.find(p => p.name === '仆役' && p.minorStars.concat(p.adjectiveStars).some(s => (L.BAD_AUX || []).includes(s.name)));
   if (puSha) avoid.push('朋友合伙、借贷担保要慎重——外人圈带煞，一牵扯利益容易翻脸');
-  const mingJi = ming.majorStars.some(s => s.mutagen === '忌');
+  const mingJi = mutStarsOf(ming, L).some(s => s.mutagen === '忌');
   if (mingJi) avoid.push('别在执念里死磕——越想抓紧越容易漏，换个赛道反而是出路');
   if (!avoid.length) avoid.push('没有特别明显的大坑，但也别贪快、别赌，稳字当头最安全');
   if (!suit.length) suit.push('方向不必定死，你的路比较宽，多试几种找到顺手的就好');
@@ -523,7 +533,7 @@ function tellLove(chart, T, L){
 
   let text = '先说你自己在感情里的样子：' + selfLine + '。';
   text += '夫妻宫' + (fStars.map(s => s.name).join('、') || '是空宫') + '，你容易被' + typeLine + '这类人吸引，' + styleLine + '。';
-  const fqJi = fq.majorStars.some(s => s.mutagen === '忌');
+  const fqJi = mutStarsOf(fq, L).some(s => s.mutagen === '忌');
   const fqSha = fq.minorStars.concat(fq.adjectiveStars).some(s => (L.BAD_AUX || []).includes(s.name));
   if (fqJi) text += '要提醒一句：夫妻宫带化忌，感情里最怕冷战和憋着不说。有事直接讲，别让对方猜。';
   else if (fqSha) text += '夫妻宫带煞星，亲密关系容易有点摩擦和急脾气。给彼此留点缓冲，反而更长久。';
@@ -548,6 +558,7 @@ function tellYear(chart, y, T, L, seed){
     money = wealth.length ? '钱方面：' + wealth.join('；') + '。' : '钱的事跟着这一年的整体节奏走，稳着来就好。';
     const warn = stars.filter(s => s.mutagen === '忌' || isDim(s.brightness))
       .map(s => s.name + (s.mutagen === '忌' ? '化忌，别在执念上钻牛角尖' : '偏弱，量力而行别硬撑'));
+    p.minorStars && p.minorStars.filter(s => s.mutagen === '忌').forEach(s => warn.push(s.name + '化忌，留意文书细节与沟通'));
     caution = warn.length ? '要留意的：' + warn.join('；') + '。' : '这一年没有特别明显的坑，按自己的节奏稳步走就行。';
     keywords = stars.map(s => (STAR_KEYWORD[s.name] || s.name)).filter(Boolean);
   } else {
@@ -590,10 +601,7 @@ function tellSummary(chart, birthYear, pats, T, L){
   let xingge;
   if (stars.length){
     xingge = stars.map(s => (STAR_VOICE[s.name] || {}).mid || (T.starNature[s.name] || '')).filter(Boolean).join('；') + '。';
-    xingge += stars.map(s => {
-      const bl = brightLabel(s.brightness);
-      return s.name + (isBright(s.brightness) ? '状态好，优点发挥得出来' : isDim(s.brightness) ? '偏弱，得靠后天打磨，别让它带偏' : '力量中等，看你后天怎么养');
-    }).join('；') + '。';
+    xingge += stars.map(s => s.name + (isBright(s.brightness) ? '状态好，优点发挥得出来' : isDim(s.brightness) ? '偏弱，得靠后天打磨，别让它带偏' : '力量中等，看你后天怎么养')).join('；') + '。';
   } else {
     const opp = L.findOpposite(chart, ming);
     xingge = '命宫是空宫，性格可塑性很强，会借对宫' + (opp.majorStars.map(s => s.name).join('、') || '星曜') + '的味道：' + (opp.majorStars.map(s => (STAR_VOICE[s.name] || {}).mid || (T.starNature[s.name] || '')).filter(Boolean).join('；') || '随缘而化') + '。';
@@ -616,27 +624,27 @@ function tellSummary(chart, birthYear, pats, T, L){
 
   let piyu = '';
   if (stars.length){
-    const hasJi = stars.some(s => ['禄','权','科'].includes(s.mutagen));
+    const hasGoodMut = stars.some(s => ['禄','权','科'].includes(s.mutagen));
     const hasJi4 = stars.some(s => s.mutagen === '忌');
     piyu += '你的命宫是' + stars.map(s => s.name).join('、');
-    if (hasJi) piyu += '，又逢化吉，底子稳，顺着自己的劲儿走容易有助力';
+    if (hasGoodMut) piyu += '，又逢化吉，底子稳，顺着自己的劲儿走容易有助力';
     else if (hasJi4) piyu += '，带着化忌，执念在哪儿，成长往往也在哪儿——摔过的跟头都算数';
     else piyu += '，气机平缓，底色干净，走哪条路都走得踏实';
     piyu += '。';
   }
   piyu += '身宫在' + palaceName(bodyPalace.name) + '，后天真正想经营好的，是「' + governShort(bodyPalace.name, T, L) + '」这一块。';
   const allMut = [];
-  chart.palaces.forEach(p => p.majorStars.forEach(x => { if (x.mutagen) allMut.push(x.mutagen + '（' + x.name + '在' + palaceName(p.name) + '）'); }));
+  chart.palaces.forEach(p => mutStarsOf(p, L).forEach(x => { allMut.push(x.mutagen + '（' + x.name + '在' + palaceName(p.name) + '）'); }));
   if (allMut.length) piyu += '你盘里的四化落在' + allMut.join('、') + '——化禄的地方进益、化权的地方能做主、化科的地方有名声、化忌的地方要学会放下。';
   if (pats.length){
-    const hasJi = pats.some(k => (T.patterns[k] || {}).type === '吉');
+    const hasJiPat = pats.some(k => (T.patterns[k] || {}).type === '吉');
     const hasXiong = pats.some(k => (T.patterns[k] || {}).type === '凶');
-    if (hasJi && !hasXiong) piyu += '命里有吉格，先天底子好，别骄傲也别懒，好牌要打出来才算数。';
-    else if (hasXiong && !hasJi) piyu += '命里有凶格也不是绝路——早知道、早避开，把被动变成主动才是本事。';
+    if (hasJiPat && !hasXiong) piyu += '命里有吉格，先天底子好，别骄傲也别懒，好牌要打出来才算数。';
+    else if (hasXiong && !hasJiPat) piyu += '命里有凶格也不是绝路——早知道、早避开，把被动变成主动才是本事。';
     else piyu += '吉凶都有，一辈子起伏比较分明：顺的时候攒力气，逆的时候沉住气，就能一步步走稳。';
   }
   const fd = chart.palaces.find(p => p.name === '福德');
-  if (fd.majorStars.some(s => s.mutagen === '忌')) piyu += '福德带化忌，精神上容易累，养心比养身更要紧，学着放下想不开的事。';
+  if (mutStarsOf(fd, L).some(s => s.mutagen === '忌')) piyu += '福德带化忌，精神上容易累，养心比养身更要紧，学着放下想不开的事。';
   else if (fd.majorStars.length) piyu += '福德宫有' + fd.majorStars.map(s => s.name).join('、') + '，你的精神世界挺有料，心里始终留着一块自留地。';
   piyu += '最后说句实在的：紫微斗数不是宿命论，它更像一张地图——路怎么走，方向盘一直在你自己手里。看清长处、避开短处，挑对自己想走的路，就很好了。';
 
