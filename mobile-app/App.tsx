@@ -29,7 +29,9 @@ const GLOSSARY = [
  ["辅弼杂曜","文昌、文曲、左辅、右弼等辅助星曜，会补充主星的解释。"],
  ["虚岁","传统计龄方式，出生即一岁，通常按农历新年递增。"]
 ];
-const PREVIEW_MODE = process.env.EXPO_PUBLIC_PREVIEW_MODE === "true";
+declare const __DEV__: boolean;
+// 内测包通过 EXPO_PUBLIC_PREVIEW_MODE=true 开放详解章；Expo Go / 开发模式默认开放，方便真机预览。
+const PREVIEW_MODE = process.env.EXPO_PUBLIC_PREVIEW_MODE === "true" || (typeof __DEV__ !== "undefined" && __DEV__);
 
 type Screen = "home" | "ziwei" | "report" | "xiaoliuren" | "settings" | "history";
 type Gender = "男" | "女";
