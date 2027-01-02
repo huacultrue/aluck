@@ -55,6 +55,99 @@ const STAR_KEYWORD = {
   '七杀':'冲劲、开创','破军':'变革、破立'
 };
 
+
+// 每颗主星：优势在什么场景发挥、容易卡在哪、一条能上手的小建议。
+// 总览和总结都从这里取话，避免到处重复同一句性格描述。
+const STAR_SCENE = {
+  '紫微': { shine:'需要有人拿主意、扛责任的场合，你站出来，局面就稳了一半', stuck:'太在意面子和认可时，容易把简单事想复杂', tip:'重要决定先听完别人的意见再拍板，你的权威感反而更足', where:'需要拍板和扛责任的场合' },
+  '天机': { shine:'局面越乱，你越能理出头绪，策划、分析、救火这类活很适合你', stuck:'想得太多、迟迟不动手，是你最常见的内耗', tip:'给每个想法设个截止时间，想完就先做一小步', where:'局面混乱、需要理清头绪的时候' },
+  '太阳': { shine:'需要露脸、带动气氛、替大家出头的场合，你的光藏不住', stuck:'总想着照顾所有人，最后累的是自己', tip:'付出之前先问一句"我还剩多少电"，留一分给自己', where:'需要露脸带动气氛的场合' },
+  '武曲': { shine:'目标明确、要拿结果的时候，你的执行力很少让人失望', stuck:'说话太直、认死理，容易把关系弄僵', tip:'提意见前先肯定对方一句，硬话软说，效果翻倍', where:'目标明确、要拿结果的时候' },
+  '天同': { shine:'需要耐心和好人缘的事，你做起来不费劲，别人也乐意配合', stuck:'太随和了，该争的时候容易往后退', tip:'把"我想要什么"提前写下来，关键时刻照着说出口', where:'需要耐心和好人缘的事上' },
+  '廉贞': { shine:'讲原则、拼专业、拼审美的地方，你认真起来很能打', stuck:'在感情和情绪里较劲，是你最耗自己的地方', tip:'情绪上头时先离开现场十分钟，回来再谈', where:'讲原则、拼专业的领域里' },
+  '天府': { shine:'管钱、管家、管团队这类要稳的活，交给你大家都放心', stuck:'求稳过头，容易眼看着机会从手边溜走', tip:'给自己留一小笔"试错预算"，小步试，不伤筋骨', where:'管钱管家管团队这类要稳的活上' },
+  '太阴': { shine:'需要细心、共情和长期积累的事，你做得比大多数人好', stuck:'心思太细，夜里容易反复琢磨白天的事', tip:'睡前把烦心事写在纸上，写完就关灯，别在脑子里开会', where:'需要细心和长期积累的事上' },
+  '贪狼': { shine:'新鲜事、新圈子、新玩法，你上手快，人缘也跟着来', stuck:'兴趣太广、什么都想要，精力容易被摊薄', tip:'同一时间只主攻一件事，其余的先记在清单里排队', where:'新鲜事和新圈子里' },
+  '巨门': { shine:'靠嘴和专业吃饭的场合——谈判、教学、写作、咨询，你都有优势', stuck:'疑心重、爱争辩，容易在嘴上吃亏', tip:'话到嘴边先停三秒，能用提问代替反驳就用提问', where:'靠嘴和专业吃饭的场合' },
+  '天相': { shine:'需要协调、把关、兜底的位置，你是团队里最让人安心的那个', stuck:'太顾及别人，自己的需求总排在最后', tip:'每周给自己留半天不被打扰的时间，天塌不下来', where:'需要协调把关的位置上' },
+  '天梁': { shine:'别人慌的时候你最稳，适合做顾问、做后盾、做那个说公道话的人', stuck:'操心命，什么事都想管，最后累垮自己', tip:'分清"我的事"和"别人的事"，后者点到为止就好', where:'别人慌乱、需要主心骨的时候' },
+  '七杀': { shine:'硬仗、开局、从零到一的事，你越有难度越来劲', stuck:'性子急、爱单干，容易把自己逼到孤军奋战', tip:'冲之前先找一个能商量的人，借力不丢人', where:'硬仗和从零开局的事上' },
+  '破军': { shine:'旧局面打不开的时候，你敢掀桌子重来，这份魄力很少见', stuck:'变化太频繁，刚稳住又想折腾，容易大起大落', tip:'每次大变动前先留好退路——存款或备选方案，至少留一样', where:'旧局面打不开、需要破局的时候' }
+};
+
+// 事业 / 赚钱 / 感情的人话版（替代标签式短语，同一颗星在不同章节说法也不重样）
+const CAREER_VOICE = {
+  '紫微':'你适合站在能拍板的位置上，管理、带团队、做决策这类活，越往上走越顺手',
+  '天机':'靠脑子吃饭是你的路子，策划、分析、咨询、技术这类越动脑越值钱的活适合你',
+  '太阳':'你适合站在台前，公众事务、传播、管理这类需要露脸和号召力的方向跟你合拍',
+  '武曲':'金融、技术、实业这类讲结果、拼执行的行业，你进去能站得住',
+  '天同':'氛围轻松、福利稳定的环境最养你，服务、文创、与人打交道的活做得开心也长久',
+  '廉贞':'越专业越吃香，法务、设计、精细化运营这类讲原则和审美的领域适合深耕',
+  '天府':'管理、行政、资源整合这类要稳、要会守的岗位，是你的主场',
+  '太阴':'文教、艺术、幕后策应这类安静但重要的活，你做起来细水长流',
+  '贪狼':'业务、市场、娱乐这类要开拓、要应酬的方向，你的能量才放得开',
+  '巨门':'法律、教培、传播、销售表达，凡是靠嘴和专业深度的活都适合你',
+  '天相':'辅佐、协调、把关这类位置你坐得稳，是领导最想留住的那种人',
+  '天梁':'教育、医疗、监察、顾问这类带点"照顾人"属性的工作，跟你的气质很合',
+  '七杀':'创业、销售、攻坚型岗位，越是没人敢接的硬仗，越能显出你',
+  '破军':'开创、变革、新兴行业适合你，守成的位置反而会把你憋坏'
+};
+const WEALTH_VOICE = {
+  '紫微':'你对大钱有感觉，小打小闹提不起劲，适合把格局做大、把账算长远',
+  '天机':'你的钱多半靠脑子赚，策划、中介、智囊类的活计比体力活更来财',
+  '太阳':'名声和人脉就是你的财路，越愿意亮相、越被看见，机会越往你这儿来',
+  '武曲':'你是天生的理财派，手头很少空着，稳扎稳打就能把钱攒厚',
+  '天同':'财运讲究一个顺，不贪快财反而稳，细水长流最适合你',
+  '廉贞':'你赚的是干净精致的钱，靠专业和口碑生财，糊涂钱你也看不上',
+  '天府':'你特别会存钱守财，财库稳当，年龄越大底子越厚',
+  '太阴':'你的财是慢慢攒出来的，储蓄、置产这类长线操作跟你最合拍',
+  '贪狼':'财路宽，应酬和人缘都能生财，但要防着赚得多、花得也快',
+  '巨门':'靠口才和专业深度赚钱，你的嘴和脑子就是提款机',
+  '天相':'财来得稳，你也不爱冒无谓的风险，守住就是赚到',
+  '天梁':'钱来得不算快，但贵人带财的路子不少，稳当比速度重要',
+  '七杀':'财在开拓里，越拼越有，但投机这条路对你来说风险偏高',
+  '破军':'赚钱的路子起伏大，适合在变化里找机会，赌博式的押注要避开'
+};
+const LOVE_SELF = {
+  '紫微':'在感情里你习惯当那个拿主意的人，被崇拜、被需要会让你很受用',
+  '天机':'你谈感情很看重聊不聊得来，精神上同频比什么都重要',
+  '太阳':'你爱得坦荡主动，愿意付出，也不藏着掖着',
+  '武曲':'你不太会说情话，但行动上从不含糊，靠谱就是你的浪漫',
+  '天同':'你喜欢温和甜蜜的相处，陪伴感对你来说比轰轰烈烈重要',
+  '廉贞':'你对感情认真又挑剔，爱恨分明，眼里揉不下沙子',
+  '天府':'你求稳，喜欢门当户对、细水长流的那种踏实感',
+  '太阴':'你的感情藏得深，表面安静，心里其实很在意对方的感受',
+  '贪狼':'你桃花缘不差，感情生活容易多姿多彩，关键是收得住心',
+  '巨门':'你在感情里爱讲理，话说开了什么都好，憋着最伤感情',
+  '天相':'你认真负责，答应的事就做到，是那种能过一辈子的人',
+  '天梁':'你谈感情像个长辈，成熟稳重，习惯照顾对方',
+  '七杀':'你的感情来得快也烈，喜欢就直说，就是脾气要收着点',
+  '破军':'你的感情经历容易有起伏，但每次重新开始你都更清楚自己要什么'
+};
+const ATTRACT = {
+  '紫微':'有气场、能主事的人','天机':'聪明、聊得来的人','太阳':'热情开朗、像小太阳一样的人',
+  '武曲':'务实能干、说话算数的人','天同':'温和好相处、过日子有滋味的人','廉贞':'有原则、有审美的人',
+  '天府':'稳重大气、会过日子的人','太阴':'温柔细腻、懂你情绪的人','贪狼':'多才多艺、生活有意思的人',
+  '巨门':'能说会道、有自己想法的人','天相':'稳重可靠、讲规矩的人','天梁':'成熟安稳、能给你安全感的人',
+  '七杀':'果断有冲劲、不拖泥带水的人','破军':'不走寻常路、敢折腾的人'
+};
+
+// 每宫一条能直接上手的小建议（解盘落到行动上，而不是只给结论）
+const PALACE_TIP = {
+  '命宫':'这段时间可以多留意：什么场合让你最有劲儿，就多往那种场合凑，顺着自己的底色走最省力。',
+  '兄弟':'和同辈、合伙人之间，钱和人情最好提前说清、落到纸面，亲兄弟明算账，关系反而长久。',
+  '夫妻':'感情里有话直说、别让对方猜，是你这盘最值得练的一件事。',
+  '子女':'对晚辈少一点安排、多一点倾听，你会发现关系松快很多。',
+  '财帛':'先把每月的固定支出和储蓄定下来，剩下的再谈机会，顺序别反。',
+  '疾厄':'作息和情绪是你身体的晴雨表，累了就歇，别等身体替你喊停；不舒服及时就医，别自己猜。',
+  '迁移':'换个环境、出去走走对你有好处，重要出行提前留好余地就行。',
+  '仆役':'交朋友看长期行动不看一时热乎，合伙借贷的事多留个心眼。',
+  '官禄':'把一件事做深、做出名声，比频繁换赛道更适合你这张盘。',
+  '田宅':'家里的事商量着来，置产这类大决定多看多比、不冲动。',
+  '福德':'给自己留一块不被打扰的时间——散步、听歌、发呆都行，心先安下来。',
+  '父母':'跟长辈和上司沟通，多解释一句、少顶一句，很多别扭就散了。'
+};
+
 // 空宫 / 年份的口语短语
 const PHRASE = {
   emptyOverall: ['这一年你手里没有主打星，节奏更受身边人和大环境影响，顺势借力会比硬来省心','流年落在空宫，主打一个"灵活"——别定死计划，跟着机会走反而顺'],
@@ -284,38 +377,57 @@ const STATE_WORD = {
 };
 
 // ============ 文案生成：十二宫详批 ============
-function tellStar(s, p, T, L, borrowedFrom){
-  const voice = STAR_VOICE[s.name] || { soft:s.name + '的能量', mid:s.name + '的特质', warn:s.name + '需要留意的样子' };
-  const state = isBright(s.brightness) ? voice.soft : isDim(s.brightness) ? voice.warn : voice.mid;
+function voiceOf(s){
+  const v = STAR_VOICE[s.name] || {};
+  return isBright(s.brightness) ? (v.soft || s.name + '的长处') : isDim(s.brightness) ? (v.warn || s.name + '要留意的地方') : (v.mid || s.name + '的特质');
+}
+
+function tellStar(s, p, T, L, borrowedFrom, idx, seen){
+  idx = idx || 0;
+  const state = voiceOf(s);
   const key = s.name + '|' + p.name;
   const seed = hash(key);
   const tier = isBright(s.brightness) ? 'bright' : isDim(s.brightness) ? 'dim' : 'mid';
   const stateWord = pick(STATE_WORD[tier], seed);
-  const opening = borrowedFrom
-    ? palaceName(p.name) + '为空宫，借对宫（' + palaceName(borrowedFrom) + '）的' + s.name + '来看：'
-    : pick(STAR_OPEN, seed + 1)(s.name, palaceName(p.name));
+  let opening;
+  if (borrowedFrom){
+    opening = idx === 0
+      ? palaceName(p.name) + '本身没坐主星，借对宫（' + palaceName(borrowedFrom) + '）的' + s.name + '来看：'
+      : '对宫的' + s.name + '也一起看：';
+  } else {
+    opening = pick(STAR_OPEN, seed + 1)(s.name, palaceName(p.name));
+  }
 
-  let body = opening + stateWord + '。它' + state + '。';
+  // 状态和性格合成一句说完，不再「它……。它……。」两句机器人腔
+  let body = opening + stateWord + '——说人话就是，' + state + '。';
 
-  // 落宫具体化：优先用星×宫批注；否则用这宫专属的落宫话术，避免各宫同句
+  // 落宫具体化：星×宫批注优先；兜底话术同宫只出现一次，第二颗星改说两星配合
   const note = T.starPalaceNote[key];
   if (note) body += note;
-  else body += (PALACE_FALLBACK[p.name] || ('放在' + palaceName(p.name) + '，这份特质就作用在「' + governShort(p.name, T, L) + '」上。'));
+  else if (idx === 0) body += (PALACE_FALLBACK[p.name] || ('放在' + palaceName(p.name) + '，这份特质就作用在「' + governShort(p.name, T, L) + '」上。'));
+  else body += pick([
+    '两颗星凑在' + palaceName(p.name) + '，性格是混着来的，哪个更强看当时场景。',
+    '它和同宫那颗星互相掺和，' + palaceName(p.name) + '这一块的味道就是这么调出来的。',
+    '放在一起看，' + palaceName(p.name) + '这块是两种特质叠加，不用只盯着一颗。'
+  ], seed);
 
-  // 四化口语：按宫位换说法，避免「这个宫的事」到处重复
+  // 四化口语：按宫位换说法
   if (s.mutagen && !borrowedFrom){
     const asp = PALACE_ASPECT[p.name] || {};
     const local = asp[{ '禄':'lu', '权':'quan', '科':'ke', '忌':'ji' }[s.mutagen]];
     body += local ? local + '。' : (T.mutText[s.mutagen] || '').replace(/^再加/, '');
   }
 
-  // 传统说法：按实际亮度选择「庙旺」或「落陷」断语，术语就近补白话解释
+  // 传统说法：开场轮换，术语就近补白话解释
   const mined = T.starBright && T.starBright[s.name];
   if (mined){
     const main = isDim(s.brightness)
       ? (mined['落陷'] || mined['庙旺'])
       : (mined['庙旺'] || mined['落陷']);
-    if (main) body += '补一句传统说法：' + glossTerms(main.replace(/。$/, '')) + '。';
+    if (main && !(seen && seen.has(s.name + '|' + main))){
+      if (seen) seen.add(s.name + '|' + main);
+      body += pick(['老话里有这么一句：','传统说法是这样讲的：','古人对这颗星的评价是：','顺带听一句老话：'], seed + 2) + glossTerms(main.replace(/。$/, '')) + '。';
+    }
   }
   return body.replace(/。。/g, '。');
 }
@@ -328,7 +440,7 @@ function fill(tpl, star, aux){
   return String(tpl || '').replace(/\{star\}/g, star || '').replace(/\{aux\}/g, aux || '');
 }
 
-function tellPalace(p, chart, T, L){
+function tellPalace(p, chart, T, L, seen){
   const g = governShort(p.name, T, L);
   const asp = PALACE_ASPECT[p.name] || {};
   const mutList = mutStarsOf(p, L);
@@ -339,10 +451,11 @@ function tellPalace(p, chart, T, L){
   const goodAuxList = p.minorStars.concat(p.adjectiveStars).filter(s => (L.GOOD_AUX || []).includes(s.name));
 
   const pros = [], cons = [];
-  p.majorStars.forEach(s => {
-    if (isBright(s.brightness)) pros.push(fill(asp.good || '{star}状态好', s.name));
-    if (isDim(s.brightness)) cons.push(fill(asp.weak || '{star}偏弱', s.name));
-  });
+  // 同宫多颗星状态相同只说一次，把星名并到一句里，避免「X状态好…Y状态好…」复读
+  const brightNames = p.majorStars.filter(s => isBright(s.brightness)).map(s => s.name);
+  const dimNames = p.majorStars.filter(s => isDim(s.brightness)).map(s => s.name);
+  if (brightNames.length) pros.push(fill(asp.good || '{star}状态好', brightNames.join('、')));
+  if (dimNames.length) cons.push(fill(asp.weak || '{star}偏弱', dimNames.join('、')));
   mutList.forEach(s => {
     if (s.mutagen === '禄') pros.push(fill(asp.lu || '{star}化禄，路子顺', s.name));
     if (s.mutagen === '权') pros.push(fill(asp.quan || '{star}化权，你能拿主导', s.name));
@@ -355,8 +468,8 @@ function tellPalace(p, chart, T, L){
 
   const opp = p.majorStars.length ? null : L.findOpposite(chart, p);
   const starTexts = p.majorStars.length
-    ? p.majorStars.map(s => tellStar(s, p, T, L, null))
-    : ((opp && opp.majorStars) || []).map(s => tellStar(s, p, T, L, opp.name));
+    ? p.majorStars.map((s, i) => tellStar(s, p, T, L, null, i, seen))
+    : ((opp && opp.majorStars) || []).map((s, i) => tellStar(s, p, T, L, opp.name, i, seen));
 
   // 收尾句：按「空宫 / 化忌 / 全弱 / 亮无煞 / 亮有煞 / 中等」取该宫专属话术
   const c = PALACE_CLOSING[p.name] || {};
@@ -370,18 +483,20 @@ function tellPalace(p, chart, T, L){
 
   const aux = p.minorStars.concat(p.adjectiveStars).filter(s => (L.AUX_TAG || {})[s.name]);
   const auxText = aux.length
-    ? '旁边还有 ' + aux.map(s => s.name + '（' + L.AUX_TAG[s.name] + '）').join('、') + ' 这几颗配角星，'
+    ? '旁边还坐着' + aux.map(s => s.name + '（管' + L.AUX_TAG[s.name] + '）').join('、') + '，'
       + pick([
-          '它们像调味料，会给这一宫添点味道。',
-          '作用力不算主角，却能让这段故事更有层次。',
-          '平时不显眼，关键时候会影响你做事的手感。'
-        ], hash(p.name)) + ''
+          '都是配角，但调味作用不小，这一块的味道会被它们带偏一点。',
+          '平时不抢戏，关键时候会影响你做事的手感。',
+          '主线还是主星说了算，它们负责添细节。'
+        ], hash(p.name))
     : '';
   const organText = (p.name === '疾厄' && T.organByBranch[p.earthlyBranch])
     ? '顺带一提，按子午流注的说法，' + p.earthlyBranch + '宫对应「' + T.organByBranch[p.earthlyBranch] + '」，这块是你先天比较敏感的地方，平时多照顾着点。'
     : '';
 
-  return { hasMajor: !!p.majorStars.length, starTexts, pros, cons, closing, auxText, organText };
+  // 落到行动上的一句（追加字段，旧调用方不读也不受影响）
+  const advice = PALACE_TIP[p.name] || '';
+  return { hasMajor: !!p.majorStars.length, starTexts, pros, cons, closing, auxText, organText, advice };
 }
 
 // ============ 文案生成：格局（把古文翻成大白话） ============
@@ -411,9 +526,12 @@ function tellPatterns(chart, T, L){
   };
   return {
     intro: '先看你命里有没有"特殊加成"。格局说白了就是几种典型的星曜组合，吉的加分、凶的提醒，但都要运气配合才应验——所以下面这些，当参考别当判决书。',
-    items: keys.map(k => {
+    items: keys.map((k, i) => {
       const p = T.patterns[k] || {};
-      return { name:p.name || k, type:p.type || '吉', text: PATTERN_PLAIN[k] || p.desc || '' };
+      const tip = (p.type === '凶')
+        ? pick(['所以你可以这样：提前知道短板在哪，绕着走、补着走，就不算被它拿捏。','落到实处就是：这类提醒当天气预报看，带伞出门，雨就淋不着你。'], hash(k) + i)
+        : pick(['所以你可以这样：底子是加分项，但要主动去用——机会来了别谦让过头。','落到实处就是：好牌在手，记得打出来，藏着不用等于没有。'], hash(k) + i);
+      return { name:p.name || k, type:p.type || '吉', text: (PATTERN_PLAIN[k] || p.desc || '') + tip };
     })
   };
 }
@@ -434,7 +552,13 @@ function tellSihua(chart, T, L){
     } else {
       text = '这一条在你盘上不突出，不用刻意找它，顺其自然就好。';
     }
-    return { key:k, title:'化' + k, text };
+    const tip = {
+      '禄':'所以你可以多往这块投入时间，顺风的时候把根基扎深一点。',
+      '权':'所以你可以主动争取话语权，但记得给别人留台阶，强势和体面能兼得。',
+      '科':'所以你可以把专业和口碑当资产经营，关键时候它们比关系还管用。',
+      '忌':'所以你可以把这块当长期功课：不较劲、不逃避，一点点松绑，成长往往就藏在这里。'
+    }[k];
+    return { key:k, title:'化' + k, text: text.replace(/。$/, '') + '。' + tip };
   });
   return { intro, lines };
 }
@@ -456,27 +580,28 @@ function tellDecadal(chart, birthYear, T, L){
   if (current){
     const stars = current.majorStars.length ? current.majorStars : (L.findOpposite(chart, current) || { majorStars:[] }).majorStars;
     const pros = [], cons = [];
-    current.majorStars.forEach(s => {
-      if (isBright(s.brightness)) pros.push(s.name + '状态好，这十年' + governShort(current.name, T, L) + '走得顺');
-      if (isDim(s.brightness)) cons.push(s.name + '偏弱，这十年' + governShort(current.name, T, L) + '要多费心');
+    const bn = current.majorStars.filter(x => isBright(x.brightness)).map(x => x.name);
+    const dn = current.majorStars.filter(x => isDim(x.brightness)).map(x => x.name);
+    if (bn.length) pros.push(bn.join('、') + '状态不错，这十年在「' + governShort(current.name, T, L) + '」上比较使得上劲');
+    if (dn.length) cons.push(dn.join('、') + '偏弱，这块要多花点耐心，别跟自己较劲');
+    mutStarsOf(current, L).forEach(x => {
+      if (x.mutagen === '禄') pros.push(x.name + '化了禄，路相对好走，也容易有甜头');
+      if (x.mutagen === '权') pros.push(x.name + '化了权，你有机会拿到主导权');
+      if (x.mutagen === '科') pros.push(x.name + '化了科，名声和贵人缘是加分项');
+      if (x.mutagen === '忌') cons.push(x.name + '化了忌，「' + governShort(current.name, T, L) + '」是这十年的功课，慢慢解');
     });
-    mutStarsOf(current, L).forEach(s => {
-      if (s.mutagen === '禄') pros.push(s.name + '化了禄，路好走、有甜头');
-      if (s.mutagen === '权') pros.push(s.name + '化了权，你能拿到主导权');
-      if (s.mutagen === '科') pros.push(s.name + '化了科，名声和贵人缘都不错');
-      if (s.mutagen === '忌') cons.push(s.name + '化了忌，' + governShort(current.name, T, L) + '是这十年的功课');
-    });
-    current.minorStars.concat(current.adjectiveStars).forEach(s => {
-      if ((L.GOOD_AUX || []).includes(s.name)) pros.push('有' + s.name + '照着，贵人会来帮');
-      if ((L.BAD_AUX || []).includes(s.name)) cons.push(s.name + '进来添乱，波动会多一点');
-    });
+    const goodAux = current.minorStars.concat(current.adjectiveStars).filter(x => (L.GOOD_AUX || []).includes(x.name)).map(x => x.name);
+    const badAux = current.minorStars.concat(current.adjectiveStars).filter(x => (L.BAD_AUX || []).includes(x.name)).map(x => x.name);
+    if (goodAux.length) pros.push('有' + goodAux.join('、') + '照着，关键时候容易有人搭把手');
+    if (badAux.length) cons.push(badAux.join('、') + '在旁边添变量，计划多留一点余地');
     const starLine = stars.length
-      ? stars.map(s => (T.starPalaceNote[s.name + '|' + current.name] || (STAR_VOICE[s.name] || {}).mid || s.name)).join(' ')
-      : '这一限没有主星，走势借对宫的星来看，重点跟着环境走。';
+      ? stars.map(x => (STAR_VOICE[x.name] || {}).mid || voiceOf(x)).join('；') + '。'
+      : '这一限没坐主星，走势更受环境和身边人影响，顺势借力比硬扛省心。';
     currentDetail = {
       title: '你当下的大限 · ' + current.decadal.range[0] + '–' + current.decadal.range[1] + '岁 · ' + palaceName(current.name),
-      text: '这十年，生活的重心落在「' + (T.palaceGovern[current.name] || governShort(current.name, T, L)) + '」。' + starLine,
-      pros, cons
+      text: '这十年，生活的重心会慢慢落到「' + governShort(current.name, T, L) + '」上。' + (current.majorStars.length ? '坐镇的是' + stars.map(x => x.name).join('、') + '：' : '') + starLine,
+      pros, cons,
+      advice: PALACE_TIP[current.name] || ''
     };
   }
   return { intro:'大限就是十年一换的"人生主题"。每十年走一个宫，主题变了，你该使劲的方向也跟着变。看看你现在正走哪一段：', items, currentDetail };
@@ -490,12 +615,14 @@ function tellAdvice(chart, T, L){
   const allStars = p => L.allStarNames(p);
   const SD = L.SD || {};
   const suit = [], avoid = [];
-  ming.majorStars.forEach(s => { if (SD[s.name] && !suit.includes(SD[s.name].career)) suit.push(SD[s.name].career); });
-  guanlu.majorStars.forEach(s => { if (SD[s.name] && !suit.includes(SD[s.name].career)) suit.push(SD[s.name].career); });
+  ming.majorStars.concat(guanlu.majorStars).forEach(s => {
+    const line = CAREER_VOICE[s.name];
+    if (line && !suit.includes(line)) suit.push(line + '。');
+  });
   if (caibo.majorStars.some(s => ['太阴','天府','武曲'].includes(s.name)) || allStars(caibo).includes('禄存'))
     suit.push('适合走长线积累的财路——储蓄、置产、稳健理财，让钱慢慢滚起来');
-  if (ming.majorStars.some(s => ['天机','天梁','巨门'].includes(s.name)))
-    suit.push('适合靠脑子和专业吃饭——研究、分析、有壁垒的技术活，越深耕越值钱');
+  if (!suit.length && ming.majorStars.some(s => ['天机','天梁','巨门'].includes(s.name)))
+    suit.push('适合靠脑子和专业吃饭——研究、分析、有壁垒的技术活，越深耕越值钱。');
 
   if (caibo.majorStars.some(s => ['破军','七杀','贪狼'].includes(s.name)) || mutStarsOf(caibo, L).some(s => s.mutagen === '忌'))
     avoid.push('别碰短期投机、高杠杆和听消息重仓，你的财运最怕"快"字');
@@ -519,25 +646,26 @@ function tellLove(chart, T, L){
   const ming = chart.palaces.find(p => p.name === '命宫');
   const fq = chart.palaces.find(p => p.name === '夫妻');
   const mStars = ming.majorStars;
+  const borrowed = !fq.majorStars.length;
   const fStars = fq.majorStars.length ? fq.majorStars : (L.findOpposite(chart, fq) || { majorStars:[] }).majorStars;
-  const SD = L.SD || {};
-  const selfLine = mStars.length
-    ? mStars.map(s => (SD[s.name] || {}).love || (STAR_VOICE[s.name] || {}).mid).filter(Boolean).join('，')
-    : '感情模式比较随缘，可塑性很强';
-  const typeLine = fStars.length
-    ? fStars.map(s => (T.starNature[s.name] || '').split('、')[0]).filter(Boolean).join('、')
-    : '随缘型';
-  const styleLine = fStars.length
-    ? fStars.map(s => (SD[s.name] || {}).love || (STAR_VOICE[s.name] || {}).mid).filter(Boolean).join('，')
-    : '感情节奏随缘';
 
-  let text = '先说你自己在感情里的样子：' + selfLine + '。';
-  text += '夫妻宫' + (fStars.map(s => s.name).join('、') || '是空宫') + '，你容易被' + typeLine + '这类人吸引，' + styleLine + '。';
+  let text = '先说说你自己谈感情的样子。';
+  text += mStars.length
+    ? mStars.map(s => LOVE_SELF[s.name] || voiceOf(s)).join('；') + '。'
+    : '你命宫没坐主星，感情模式比较有弹性，遇到什么样的人，就容易被带成什么节奏——所以选人对你格外重要。';
+  if (fStars.length){
+    text += '再看你容易被什么样的人吸引：' + fStars.map(s => ATTRACT[s.name] || (s.name + '气质的人')).join('，或者') + '，这类人往往一下子就能抓住你的注意力。';
+    if (borrowed) text += '（夫妻宫是空宫，这是借对宫的星来看的，所以更像一种倾向，不是定数。）';
+  } else {
+    text += '夫妻宫和对宫都比较安静，你的感情更讲究缘分和时机，急不来，也不用急。';
+  }
   const fqJi = mutStarsOf(fq, L).some(s => s.mutagen === '忌');
   const fqSha = fq.minorStars.concat(fq.adjectiveStars).some(s => (L.BAD_AUX || []).includes(s.name));
-  if (fqJi) text += '要提醒一句：夫妻宫带化忌，感情里最怕冷战和憋着不说。有事直接讲，别让对方猜。';
-  else if (fqSha) text += '夫妻宫带煞星，亲密关系容易有点摩擦和急脾气。给彼此留点缓冲，反而更长久。';
-  else text += '夫妻宫的星比较平稳，感情底子不错，用心经营就能细水长流。';
+  const fqLu = mutStarsOf(fq, L).some(s => s.mutagen === '禄');
+  if (fqJi) text += '有一句实在话：你这盘感情里最怕冷战和憋着不说。有事直接讲、别让对方猜，很多结当场就解开了。这只是传统说法给的提醒，日子怎么过还是看两个人怎么经营。';
+  else if (fqSha) text += '相处上提醒一句：亲密关系里容易有点急脾气和小摩擦，给彼此留点缓冲、吵架不过夜，感情反而更耐用。';
+  else if (fqLu) text += '感情底子相对顺，容易遇到对你好的人。顺的时候多珍惜、少折腾，就是最好的经营。';
+  else text += '整体看感情底子平稳，不轰轰烈烈也不冷淡，用心经营，细水长流对你来说不是难事。';
   return text;
 }
 
@@ -548,63 +676,129 @@ function tellYear(chart, y, T, L, seed){
   const p = chart.palaces.find(x => x.earthlyBranch === branch);
   const stars = p.majorStars;
   const ganzhi = L.ganzhiOfYear ? L.ganzhiOfYear(y).label : (['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'][((y-4)%10+10)%10] + branch);
-  const SD = L.SD || {};
+  const h = hash(y + '' + seed + p.name);
 
-  let open, money, caution, keywords;
+  let open, money, caution, keywords, advice;
   if (stars.length){
-    const voices = stars.map(s => (STAR_VOICE[s.name] || {}).mid || (T.starNature[s.name] || s.name)).filter(Boolean);
-    open = '这一年的重心落在你的「' + governShort(p.name, T, L) + '」上。' + voices.join('；') + '。';
-    const wealth = stars.map(s => (SD[s.name] || {}).wealth).filter(Boolean);
-    money = wealth.length ? '钱方面：' + wealth.join('；') + '。' : '钱的事跟着这一年的整体节奏走，稳着来就好。';
-    const warn = stars.filter(s => s.mutagen === '忌' || isDim(s.brightness))
-      .map(s => s.name + (s.mutagen === '忌' ? '化忌，别在执念上钻牛角尖' : '偏弱，量力而行别硬撑'));
-    p.minorStars && p.minorStars.filter(s => s.mutagen === '忌').forEach(s => warn.push(s.name + '化忌，留意文书细节与沟通'));
-    caution = warn.length ? '要留意的：' + warn.join('；') + '。' : '这一年没有特别明显的坑，按自己的节奏稳步走就行。';
-    keywords = stars.map(s => (STAR_KEYWORD[s.name] || s.name)).filter(Boolean);
+    const lead = stars[0];
+    open = pick([
+      '这一年，你的精力多半会花在「' + governShort(p.name, T, L) + '」上。',
+      '把这一年当成一集来看，主线是「' + governShort(p.name, T, L) + '」。',
+      '这一年的关键词落在「' + governShort(p.name, T, L) + '」，很多事都会绕着它转。'
+    ], h);
+    open += (STAR_SCENE[lead.name] ? STAR_SCENE[lead.name].shine + '，这一年这种感觉会更明显。' : voiceOf(lead) + '。');
+    if (stars.length > 1) open += '旁边还有' + stars.slice(1).map(x => x.name).join('、') + '一起发力，' + voiceOf(stars[1]) + '。';
+    money = '说到钱：' + stars.map(x => WEALTH_VOICE[x.name]).filter(Boolean).join('；') + '。这是传统说法看的倾向，具体怎么花怎么赚，还是看你自己的账本。';
+    const warn = stars.filter(x => x.mutagen === '忌' || isDim(x.brightness))
+      .map(x => x.mutagen === '忌'
+        ? x.name + '带化忌，这一年容易在某件事上钻牛角尖，卡住时先放一放'
+        : x.name + '状态偏弱，量力而行，别硬撑面子');
+    p.minorStars && p.minorStars.filter(x => x.mutagen === '忌').forEach(x => warn.push(x.name + '化忌，合同、文书、沟通这类细节多核对一遍'));
+    caution = warn.length
+      ? '提醒一句：' + warn.join('；') + '。'
+      : pick(['这一年没有特别明显的坑，按自己的节奏稳步走就行。','整体看这一年比较顺，别因为顺就把步子迈太大。'], h);
+    keywords = stars.map(x => (STAR_KEYWORD[x.name] || x.name)).filter(Boolean);
+    advice = (STAR_SCENE[lead.name] || {}).tip || PALACE_TIP[p.name] || '';
   } else {
-    const h = hash(y + '' + seed);
-    open = pick(PHRASE.emptyOverall, h);
-    money = pick(PHRASE.emptyMoney, h + 1);
-    caution = pick(PHRASE.emptyCaution, h + 2);
+    open = pick(PHRASE.emptyOverall, h) + '。';
+    money = '说到钱：' + pick(PHRASE.emptyMoney, h + 1) + '。';
+    caution = '提醒一句：' + pick(PHRASE.emptyCaution, h + 2) + '。';
     keywords = ['顺势','借力'];
+    advice = PALACE_TIP[p.name] || '这一年适合顺势而为，机会来了再发力。';
   }
-  const sha = p.minorStars.concat(p.adjectiveStars).filter(s => (L.BAD_AUX || []).includes(s.name));
-  if (sha.length) caution += ' 另外有' + sha.map(s => s.name).join('、') + '在旁边搅局，防个小突发、别太大意。';
+  const sha = p.minorStars.concat(p.adjectiveStars).filter(x => (L.BAD_AUX || []).includes(x.name));
+  if (sha.length) caution += '另外' + sha.map(x => x.name).join('、') + '在旁边添变量，行程和计划多留一点余地，防个小突发。';
 
   return {
     title: y + ' ' + ganzhi + '年 · 流年命宫在' + palaceName(p.name),
-    open, money, caution, keywords,
+    open, money, caution, keywords, advice,
     monthly: L.monthlyOutline ? L.monthlyOutline(chart, y) : []
   };
 }
 
 // ============ 文案生成：总结与批语 ============
-function tellSummary(chart, birthYear, pats, T, L){
+// 一句人话总览：底色 / 优势场景 / 容易卡在哪 / 一条小建议。
+// 这是追加字段 overview，旧调用方不读也不受影响。
+function tellOverview(chart, T, L){
+  const ming = chart.palaces.find(p => p.name === '命宫');
+  const bodyPalace = chart.palaces.find(p => p.isBodyPalace);
+  const stars = ming.majorStars.length ? ming.majorStars
+    : ((L.findOpposite(chart, ming) || {}).majorStars || []);
+  const lead = stars[0];
+  const scene = lead ? STAR_SCENE[lead.name] : null;
+
+  let headline;
+  if (lead && scene){
+    headline = '一句话形容你这张盘：' + (isDim(lead.brightness) ? (STAR_VOICE[lead.name] || {}).mid || voiceOf(lead) : voiceOf(lead)) + '。' + scene.shine + '——这是你最明显的底色。';
+    if (stars.length > 1) headline += '再加上' + stars[1].name + '的' + (STAR_KEYWORD[stars[1].name] || '特质') + '，两种味道混在一起，就是别人眼里的你。';
+    if (!ming.majorStars.length) headline += '（命宫是空宫，这是借对宫的星来看的，所以你受环境和身边人影响会比一般人明显。）';
+  } else {
+    headline = '你这张盘命宫比较安静，性格可塑性很强，周围是什么人、什么环境，你就容易长成什么样——选对圈子，对你比什么都重要。';
+  }
+
+  // 优势：命宫/官禄/财帛里状态最好的星所在的场景
+  let strength = '';
+  const focus = ['命宫','官禄','财帛'].map(n => chart.palaces.find(p => p.name === n)).filter(Boolean);
+  outer: for (const pal of focus){
+    for (const st of pal.majorStars){
+      if (isBright(st.brightness) && STAR_SCENE[st.name]){
+        strength = '你的高光时刻通常出现在' + (STAR_SCENE[st.name].where || '适合你的场合') + '，'
+          + (pal.name === '命宫' ? '这是性格自带的，不用刻意装，顺着劲儿选工作和圈子就对了。' : '尤其' + st.name + '落在' + palaceName(pal.name) + '，' + governShort(pal.name, T, L) + '这块是你的加分项，值得多投入。');
+        break outer;
+      }
+    }
+  }
+  if (!strength && scene) strength = '你的高光时刻通常出现在' + (scene.where || '适合你的场合') + '，状态好时多往这类场合凑。';
+  if (!strength) strength = '你的优势不在某一颗星特别亮，而在整体比较均衡、适应力强，换个环境也能慢慢站稳。';
+
+  // 卡点：优先化忌所在宫，其次命宫偏弱星
+  let stuck = '', tip = '';
+  let jiPalace = null, jiStar = null;
+  chart.palaces.forEach(pal => mutStarsOf(pal, L).forEach(x => { if (x.mutagen === '忌' && !jiPalace){ jiPalace = pal; jiStar = x; } }));
+  if (jiPalace){
+    stuck = '容易卡住你的地方在「' + governShort(jiPalace.name, T, L) + '」：' + jiStar.name + '化忌落在这里，传统说法认为这是你心里最放不下、容易反复琢磨的一块。不是坏事，更多是提醒你别在这儿跟自己死磕。';
+    tip = PALACE_TIP[jiPalace.name] || (scene && scene.tip) || '';
+  } else if (scene){
+    stuck = '容易卡住你的地方是：' + scene.stuck + '。';
+    tip = scene.tip + '。';
+  }
+  if (bodyPalace && bodyPalace.name !== '命宫')
+    headline += '另外，你后天真正想经营好的，是「' + governShort(bodyPalace.name, T, L) + '」这一块（身宫在' + palaceName(bodyPalace.name) + '）。';
+
+  return { headline, strength, stuck, tip,
+    text: [headline, strength, stuck, tip ? '给你一条小建议：' + tip : ''].filter(Boolean).join('') };
+}
+
+function tellSummary(chart, birthYear, pats, T, L, overview){
   const ming = chart.palaces.find(p => p.name === '命宫');
   const bodyPalace = chart.palaces.find(p => p.isBodyPalace);
   const stars = ming.majorStars;
   const starNames = stars.length ? stars.map(s => s.name).join('、') : '空宫（借对宫的星来看）';
+  overview = overview || tellOverview(chart, T, L);
 
-  let zonglun = '把你的盘连起来看：你是' + chart.fiveElementsClass + '，命宫坐' + starNames;
-  if (stars.length) zonglun += '（' + stars.map(s => s.name + (s.brightness || '')).join('、') + '）';
-  zonglun += '。';
-  zonglun += '身宫落在' + palaceName(bodyPalace.name) + '，说明这辈子你的重心会慢慢往「' + governShort(bodyPalace.name, T, L) + '」上靠，这块是你比较想看到结果的。';
+  // 总论先给人话，再补盘面信息，不再一上来报参数
+  let zonglun = overview.headline;
+  zonglun += '盘面上你是' + chart.fiveElementsClass + '，命宫坐' + starNames + '，身宫落在' + palaceName(bodyPalace.name) + '。';
   if (pats.length){
     const ji = pats.filter(k => (T.patterns[k] || {}).type === '吉').map(k => T.patterns[k].name);
     const xiong = pats.filter(k => (T.patterns[k] || {}).type === '凶').map(k => T.patterns[k].name);
-    if (ji.length) zonglun += '盘里有' + ji.join('、') + '，是先天的加分项。';
-    if (xiong.length) zonglun += '也有' + xiong.join('、') + '要留意——提前知道，就能避着点走。';
+    if (ji.length) zonglun += '盘里有' + ji.join('、') + '，算先天的加分项，好牌记得打出来。';
+    if (xiong.length) zonglun += '也有' + xiong.join('、') + '要留意，提前知道就能绕着走。';
   } else {
-    zonglun += '没有特别典型的格局，走势主要看行运和四化怎么走，灵活应变就好。';
+    zonglun += '没有特别典型的格局，这很常见——日子过得好不好，更多看行运和你自己的选择，灵活应变就好。';
   }
 
   let xingge;
+  const leadScene = stars.length ? STAR_SCENE[stars[0].name] : null;
   if (stars.length){
-    xingge = stars.map(s => (STAR_VOICE[s.name] || {}).mid || (T.starNature[s.name] || '')).filter(Boolean).join('；') + '。';
-    xingge += stars.map(s => s.name + (isBright(s.brightness) ? '状态好，优点发挥得出来' : isDim(s.brightness) ? '偏弱，得靠后天打磨，别让它带偏' : '力量中等，看你后天怎么养')).join('；') + '。';
+    xingge = stars.map(s => voiceOf(s)).join('；') + '。';
+    if (leadScene) xingge += '放到生活里看：' + leadScene.shine + '；反过来，' + leadScene.stuck + '，这是你需要自己留意的。';
+    xingge += stars.map(s => s.name + (isBright(s.brightness) ? '状态不错，长处藏不住' : isDim(s.brightness) ? '偏弱一点，得靠后天慢慢养，别让它带偏节奏' : '力量中等，走什么路看你后天怎么选')).join('；') + '。';
   } else {
     const opp = L.findOpposite(chart, ming);
-    xingge = '命宫是空宫，性格可塑性很强，会借对宫' + (opp.majorStars.map(s => s.name).join('、') || '星曜') + '的味道：' + (opp.majorStars.map(s => (STAR_VOICE[s.name] || {}).mid || (T.starNature[s.name] || '')).filter(Boolean).join('；') || '随缘而化') + '。';
+    const oppScene = opp.majorStars.length ? STAR_SCENE[opp.majorStars[0].name] : null;
+    xingge = '命宫是空宫，你的性格像块海绵，会借对宫' + (opp.majorStars.map(s => s.name).join('、') || '星曜') + '的味道：' + opp.majorStars.map(s => voiceOf(s)).join('；') + '。';
+    if (oppScene) xingge += '所以选对圈子对你特别重要——' + oppScene.shine + '，在对的环境里你整个人都会亮起来。';
   }
 
   const nowAge = new Date().getFullYear() - birthYear + 1;
@@ -612,15 +806,14 @@ function tellSummary(chart, birthYear, pats, T, L){
   const current = decList.find(p => nowAge >= p.decadal.range[0] && nowAge <= p.decadal.range[1]);
   const nextDec = decList.find(p => p.decadal.range[0] > nowAge);
   let dashi = '';
-  if (current) dashi += '你现在虚岁' + nowAge + '，正走' + palaceName(current.name) + '大限（' + current.decadal.range[0] + '–' + current.decadal.range[1] + '岁），这段日子的主题是「' + governShort(current.name, T, L) + '」。';
-  if (nextDec) dashi += '到' + nextDec.decadal.range[0] + '岁会换到' + palaceName(nextDec.name) + '大限，重心转向「' + governShort(nextDec.name, T, L) + '」，可以提前准备。';
+  if (current) dashi += '你现在虚岁' + nowAge + '，正走' + palaceName(current.name) + '大限（' + current.decadal.range[0] + '–' + current.decadal.range[1] + '岁），这十年的主线是「' + governShort(current.name, T, L) + '」，精力往这儿放比较顺。';
+  if (nextDec) dashi += '到' + nextDec.decadal.range[0] + '岁换到' + palaceName(nextDec.name) + '大限，重心会转向「' + governShort(nextDec.name, T, L) + '」，心里先有个谱就行，不用提前焦虑。';
   const cg = chart.palaces.find(p => p.name === '官禄');
   const cb = chart.palaces.find(p => p.name === '财帛');
   const cgStars = cg.majorStars.length ? cg.majorStars : (L.findOpposite(chart, cg) || { majorStars:[] }).majorStars;
   const cbStars = cb.majorStars.length ? cb.majorStars : (L.findOpposite(chart, cb) || { majorStars:[] }).majorStars;
-  const SD = L.SD || {};
-  dashi += '事业上，' + (cgStars.map(s => (SD[s.name] || {}).career).filter(Boolean).join('；') || '方向比较自由，跟着兴趣走') + '。';
-  dashi += '赚钱上，' + (cbStars.map(s => (SD[s.name] || {}).wealth).filter(Boolean).join('；') || '财路随缘，稳中求进') + '。';
+  dashi += '事业上，' + (cgStars.map(s => CAREER_VOICE[s.name]).filter(Boolean).join('；') || '方向比较自由，跟着兴趣和机会走') + '。';
+  dashi += '赚钱上，' + (cbStars.map(s => WEALTH_VOICE[s.name]).filter(Boolean).join('；') || '财路随缘，稳中求进') + '。这些都是传统说法看的倾向，当参考就好。';
 
   let piyu = '';
   if (stars.length){
@@ -635,7 +828,7 @@ function tellSummary(chart, birthYear, pats, T, L){
   piyu += '身宫在' + palaceName(bodyPalace.name) + '，后天真正想经营好的，是「' + governShort(bodyPalace.name, T, L) + '」这一块。';
   const allMut = [];
   chart.palaces.forEach(p => mutStarsOf(p, L).forEach(x => { allMut.push(x.mutagen + '（' + x.name + '在' + palaceName(p.name) + '）'); }));
-  if (allMut.length) piyu += '你盘里的四化落在' + allMut.join('、') + '——化禄的地方进益、化权的地方能做主、化科的地方有名声、化忌的地方要学会放下。';
+  if (allMut.length) piyu += '你盘里的四化落在' + allMut.join('、') + '——化禄的地方进益、化权的地方能做主、化科的地方有名声、化忌的地方学着放下。';
   if (pats.length){
     const hasJiPat = pats.some(k => (T.patterns[k] || {}).type === '吉');
     const hasXiong = pats.some(k => (T.patterns[k] || {}).type === '凶');
@@ -646,7 +839,8 @@ function tellSummary(chart, birthYear, pats, T, L){
   const fd = chart.palaces.find(p => p.name === '福德');
   if (mutStarsOf(fd, L).some(s => s.mutagen === '忌')) piyu += '福德带化忌，精神上容易累，养心比养身更要紧，学着放下想不开的事。';
   else if (fd.majorStars.length) piyu += '福德宫有' + fd.majorStars.map(s => s.name).join('、') + '，你的精神世界挺有料，心里始终留着一块自留地。';
-  piyu += '最后说句实在的：紫微斗数不是宿命论，它更像一张地图——路怎么走，方向盘一直在你自己手里。看清长处、避开短处，挑对自己想走的路，就很好了。';
+  if (overview.tip) piyu += '最后给你一条小建议：' + overview.tip;
+  piyu += '说到底，紫微斗数不是宿命论，它更像一张地图——路怎么走，方向盘一直在你自己手里。看清长处、避开短处，挑对自己想走的路，就很好了。';
 
   return { zonglun, xingge, dashi, piyu };
 }
@@ -655,17 +849,20 @@ function tellSummary(chart, birthYear, pats, T, L){
 function tell(chart, birthYear, T, L){
   const nowY = new Date().getFullYear();
   const pats = L.detectPatterns(chart);
+  const overview = tellOverview(chart, T, L);
+  const seenSayings = new Set();
   return {
-    palaces: chart.palaces.map(p => Object.assign({ name:p.name, heavenlyStem:p.heavenlyStem, earthlyBranch:p.earthlyBranch, isBodyPalace:p.isBodyPalace, isOriginalPalace:p.isOriginalPalace }, tellPalace(p, chart, T, L))),
+    overview,
+    palaces: chart.palaces.map(p => Object.assign({ name:p.name, heavenlyStem:p.heavenlyStem, earthlyBranch:p.earthlyBranch, isBodyPalace:p.isBodyPalace, isOriginalPalace:p.isOriginalPalace }, tellPalace(p, chart, T, L, seenSayings))),
     patterns: tellPatterns(chart, T, L),
     sihua: tellSihua(chart, T, L),
     decadal: tellDecadal(chart, birthYear, T, L),
     advice: tellAdvice(chart, T, L),
     love: tellLove(chart, T, L),
     yearly: [nowY, nowY + 1, nowY + 2].map(y => tellYear(chart, y, T, L, birthYear)),
-    summary: tellSummary(chart, birthYear, pats, T, L)
+    summary: tellSummary(chart, birthYear, pats, T, L, overview)
   };
 }
 
-return { tell, STAR_VOICE, STAR_KEYWORD, PATTERN_PLAIN, PALACE_CLOSING, PALACE_FALLBACK, PALACE_ASPECT, TERM_GLOSS, glossTerms, brightLabel, isBright, isDim, palaceName };
+return { tell, tellOverview, STAR_VOICE, STAR_SCENE, STAR_KEYWORD, PALACE_TIP, PATTERN_PLAIN, PALACE_CLOSING, PALACE_FALLBACK, PALACE_ASPECT, TERM_GLOSS, glossTerms, brightLabel, isBright, isDim, palaceName };
 });
