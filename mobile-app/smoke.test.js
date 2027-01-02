@@ -49,6 +49,11 @@ assert.equal(roundTrip.lunarDate.split("年")[1], "七月初七", "Lunar date mu
 
 console.log("Mobile smoke tests passed: solar chart, 12 palaces, narrative, serialization, and lunar round-trip.");
 
+// Regenerate the app icon first: the committed icon.png may be truncated,
+// and the binary cannot be repaired through text-only pushes. This also
+// ensures the later native prebuild step uses a valid icon.
+require("./scripts/generate-icon.js").generateIcon();
+
 ;(() => {
   const fs = require("node:fs");
   const path = require("node:path");
