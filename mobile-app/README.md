@@ -22,6 +22,12 @@ npm install
 npx expo start
 ```
 
+### iPhone 内测（无 Apple 开发者账号：Expo Go）
+1. 在 iPhone 上安装 Expo Go。
+2. 电脑与手机连同一 Wi-Fi 时运行 `npx expo start`，用 iPhone 相机扫终端二维码即可在 Expo Go 中打开；不在同一网络时运行 `npm run start:tunnel`。
+3. 开发模式（Expo Go）默认开放详解章，与 preview 内测包一致；production 包仍默认锁定。
+4. Expo Go 是预览容器，不是独立安装包：关闭开发服务后无法离线独立运行。将来注册 Apple Developer Program（年费）后，可切换到 EAS/TestFlight 内测与 App Store 上架，bundleId 已预置为 `cn.aluck.app`。
+
 ## 构建安装包
 
 首次使用 EAS 需要登录 Expo 并将项目关联到自己的 Expo 账号，然后执行：
@@ -48,6 +54,6 @@ Android preview profile 输出可侧载安装的 APK；iOS preview 使用内部�
 - 术数内容仅作传统民俗文化娱乐参考，不用于医疗、法律、财务或其他重大决策。
 
 ## 下一阶段
-1. 使用 Expo/EAS 账号生成 Android APK 和 iOS 内测包，并在真实设备验证日期与界面。
+1. Android 用 preview APK 侧载内测；iPhone 先用 Expo Go 预览，注册 Apple 开发者账号后再生成 TestFlight 内测包，并在真实设备验证日期与界面。
 2. 根据真实设备测试结果完善命盘分享卡片、主题切换和无障碍体验。
 3. 单独接入合规的支付/广告服务后，再打开 production 详解章。
