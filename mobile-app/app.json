@@ -14,7 +14,11 @@
     },
     "android": {
       "package": "cn.aluck.app",
-      "versionCode": 1
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#FAF7F1"
+      }
     },
     "extra": {
       "privacyMode": "local-first"
@@ -23,6 +27,8 @@
       "image": "./assets/icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#FAF7F1"
-    }
+    },
+    "scheme": "aluck",
+    "description": "幸运A · 东方命理娱乐与实用日历工具（本地计算）"
   }
 }
